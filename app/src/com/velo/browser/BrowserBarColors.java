@@ -238,7 +238,7 @@ final class BrowserBarColors {
     }
 
     private void styleBarButton(ImageView b, String icon, int fg, boolean dark) {
-        b.setImageDrawable(VeloIcons.stroke(ui, icon, 20, fg, 2.1f));
+        b.setImageDrawable(VeloIcons.stroke(ui, icon, 17, fg, 2.1f));
         b.setBackground(chipFor(fg, dark));
         VeloMotion.pressFeedback(b); // same listener each time: a soft press-in
     }
@@ -316,7 +316,7 @@ final class BrowserBarColors {
         }
         styleBarButton(ui.homeBtn, VeloIcons.HOME, pri, dark);
         ui.menuBtn.setScaleType(ImageView.ScaleType.CENTER);
-        ui.menuBtn.setImageDrawable(VeloIcons.stroke(ui, VeloIcons.MORE_VERT, 21, Color.WHITE, 2.4f));
+        ui.menuBtn.setImageDrawable(VeloIcons.stroke(ui, VeloIcons.MORE_VERT, 18, Color.WHITE, 2.4f));
         ui.menuBtn.setColorFilter(dark ? BarChip.HERO_ICON_DARK : BarChip.HERO_ICON_LIGHT,
                 android.graphics.PorterDuff.Mode.SRC_IN);
         ui.menuBtn.setBackground(BarChip.pressable(ui, BarChip.hero(ui, dark), dark));
