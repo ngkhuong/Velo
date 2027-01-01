@@ -1,6 +1,8 @@
 package com.velo.browser;
 
+import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.text.TextUtils;
 import android.webkit.ValueCallback;
 import android.widget.Toast;
@@ -9,11 +11,35 @@ import android.widget.Toast;
 final class BrowserMenus {
 
     private static final String TAG = "VeloBrowser";
+    private static final String ZOOM_PREFS = "velo_global_text_zoom_prefs";
+    private static final String KEY_ZOOM_GLOBAL = "global_enabled";
+    private static final String KEY_ZOOM_VALUE = "global_zoom";
 
     private final VeloBrowserActivity ui;
 
     BrowserMenus(VeloBrowserActivity ui) {
         this.ui = ui;
+    }
+
+    private SharedPreferences zoomPrefs() {
+        return ui.getSharedPreferences(ZOOM_PREFS, Context.MODE_PRIVATE);
+    }
+
+    private boolean isGlobalZoomEnabled() {
+        return zoomPrefs().getBoolean(KEY_ZOOM_GLOBAL, false);
+    }
+
+    private int getGlobalZoomValue(int fallback) {
+        return zoomPrefs().getInt(KEY_ZOOM_VALUE, fallback);
+    }
+
+    private void applyZoomToAllOpenTabs(boolean global, int globalZoom) {
+        for (BrowserTab o : ui.tabs) {
+            if (o != null && o.webView != null && !o.isNtp()) {
+                int z = global ? globalZoom : VeloSiteRules.textZoom(ui, o.url);
+                o.webView.getSettings().setTextZoom(z);
+            }
+        }
     }
 
     void showTabQuickMenu() {
@@ -89,6 +115,8 @@ final class BrowserMenus {
         }
         final BrowserTab cur = ui.activeTab();
         final boolean incognito = ui.isIncognitoMode();
+        final boolean globalZoomEnabled = isGlobalZoomEnabled();
+        final int siteZoom = cur != null ? VeloSiteRules.textZoom(ui, cur.url) : 100;
         SiteCardMenu.State st = new SiteCardMenu.State();
         st.incognito = incognito;
         st.onWebPage = cur != null && !cur.isNtp() && cur.webView != null
@@ -105,7 +133,8 @@ final class BrowserMenus {
         st.translated = cur != null && cur.translateTarget != null;
         st.webDark = cur != null ? ui.pageScripts.webDarkFor(cur.url) : VeloConfig.isWebDarkForced(ui);
         st.webDarkSite = cur != null && VeloSiteRules.darkOverride(ui, cur.url) != null;
-        st.textZoom = cur != null ? VeloSiteRules.textZoom(ui, cur.url) : 100;
+        st.textZoomGlobal = globalZoomEnabled;
+        st.textZoom = globalZoomEnabled ? getGlobalZoomValue(siteZoom) : siteZoom;
         st.blockedTotal = ShieldsEngine.getTotalBlockedCount();
         st.translateTarget = VeloConfig.getTranslateTarget(ui);
         VeloBrowserActivity.ClosedTab closed = ui.recentClosedTab();
@@ -230,16 +259,40 @@ final class BrowserMenus {
                     if (t == null) {
                         return 100;
                     }
-                    int now = VeloSiteRules.textZoom(ui, t.url);
+                    boolean global = isGlobalZoomEnabled();
+                    int now = global ? getGlobalZoomValue(VeloSiteRules.textZoom(ui, t.url))
+                            : VeloSiteRules.textZoom(ui, t.url);
                     int next = dir == 0 ? 100 : VeloSiteRules.stepZoom(now, dir);
-                    VeloSiteRules.setTextZoom(ui, t.url, next, incognito);
-                    String site = VeloSiteRules.siteKey(t.url);
-                    for (BrowserTab o : ui.tabs) {
-                        if (o.webView != null && !o.isNtp() && site.equals(VeloSiteRules.siteKey(o.url))) {
-                            o.webView.getSettings().setTextZoom(next);
+                    if (global) {
+                        zoomPrefs().edit()
+                                .putBoolean(KEY_ZOOM_GLOBAL, true)
+                                .putInt(KEY_ZOOM_VALUE, next)
+                                .apply();
+                        applyZoomToAllOpenTabs(true, next);
+                    } else {
+                        VeloSiteRules.setTextZoom(ui, t.url, next, incognito);
+                        String site = VeloSiteRules.siteKey(t.url);
+                        for (BrowserTab o : ui.tabs) {
+                            if (o.webView != null && !o.isNtp() && site.equals(VeloSiteRules.siteKey(o.url))) {
+                                o.webView.getSettings().setTextZoom(next);
+                            }
                         }
                     }
                     return next;
+                }
+
+                @Override
+                public void setTextZoomGlobal(boolean enabled) {
+                    BrowserTab t = sheetTab(cur);
+                    int currentZoom = t != null ? VeloSiteRules.textZoom(ui, t.url) : 100;
+                    SharedPreferences.Editor ed = zoomPrefs().edit().putBoolean(KEY_ZOOM_GLOBAL, enabled);
+                    int targetZoom = getGlobalZoomValue(currentZoom);
+                    if (enabled) {
+                        targetZoom = currentZoom;
+                        ed.putInt(KEY_ZOOM_VALUE, targetZoom);
+                    }
+                    ed.apply();
+                    applyZoomToAllOpenTabs(enabled, targetZoom);
                 }
 
                 @Override
