@@ -90,6 +90,7 @@ final class BrowserWebViews {
             CookieManager.getInstance().setAcceptCookie(true);
             CookieManager.getInstance().setAcceptThirdPartyCookies(wv, true);
         }
+        VeloAutofillHelper.configureWebView(wv, inc);
         ui.pageScripts.applyWebDarkSettings(wv, tab.url);
         wv.getSettings().setTextZoom(VeloSiteRules.textZoom(ui, tab.url));
         ui.pageScripts.applyDesktopUserAgent(tab);

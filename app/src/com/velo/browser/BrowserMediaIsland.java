@@ -393,10 +393,12 @@ final class BrowserMediaIsland {
             // above the page, under the full-screen layers (video, switcher, address editor)
             int idx = ui.rootStack.indexOfChild(ui.mainBarsColumn) + 1;
             ui.rootStack.addView(ui.readingIsland, Math.max(0, idx), lp);
+            IosLiquidGlass.setIsland(ui.rootStack, ui.readingIsland);
         } else {
             ui.readingIsland.setLayoutParams(lp);
         }
         updateReadingIsland();
+        IosLiquidGlass.refreshSoon(ui.rootStack);
         if (!alreadyShown) {
             ui.readingIsland.animate().cancel();
             long d = VeloMotion.duration(ui, VeloMotion.SMALL_MS, false);
@@ -447,8 +449,8 @@ final class BrowserMediaIsland {
             return;
         }
         boolean inc = ui.isIncognitoMode();
-        // Always bright luminous Liquid Glass pill with crisp dark text across all themes
-        ui.readingIsland.setColors(0xA6FFFFFF, 0xFF141824);
+        // Always bright luminous iOS 26 Liquid Glass pill with crisp dark text across all themes
+        ui.readingIsland.setColors(0x88FFFFFF, 0xFF11141E);
         if (isBackgroundReaderActive()) {
             boolean playing = ui.pageReader.isPlaying();
             int accent = VeloTheme.accent(ui, inc);

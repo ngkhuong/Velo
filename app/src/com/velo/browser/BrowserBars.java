@@ -36,6 +36,7 @@ final class BrowserBars {
 
         ui.rootStack = new FrameLayout(ui);
         ui.rootStack.setBackgroundColor(VeloTheme.bg(ui, inc));
+        VeloAutofillHelper.configureActivityRoot(ui.rootStack, inc);
         ui.rootStack.getViewTreeObserver().addOnGlobalLayoutListener(new android.view.ViewTreeObserver.OnGlobalLayoutListener() {
             private final android.graphics.Rect visRect = new android.graphics.Rect();
 
@@ -294,9 +295,9 @@ final class BrowserBars {
         ui.tabSplitBtn.setTag("velo_tab_split");
         ui.tabSplitBtn.setOrientation(LinearLayout.HORIZONTAL);
         ui.tabSplitBtn.setGravity(Gravity.CENTER_VERTICAL);
-        ui.tabSplitShape = VeloGlass.pane(ui, 99f, 0).forceGlass().clear().elevated();
+        ui.tabSplitShape = VeloGlass.pane(ui, 99f, 0).forceGlass().iosLive().clear().elevated();
         ui.tabSplitBtn.setBackground(ui.tabSplitShape);
-        ui.tabSplitBtn.setElevation(ui.dp(3));
+        ui.tabSplitBtn.setElevation(ui.dp(4));
         ui.tabSplitBtn.addView(ui.tabCounterBtn, new LinearLayout.LayoutParams(ui.dp(34), ui.dp(34)));
         ui.tabSplitDivider = new View(ui);
         LinearLayout.LayoutParams divLp = new LinearLayout.LayoutParams(Math.max(1, ui.dp(1)), ui.dp(16));
@@ -432,6 +433,9 @@ final class BrowserBars {
                         ui.pipLayoutHeightPx = cur.webView.getHeight();
                     }
                 }
+                if ((r - l) != (or - ol) || (b - t) != (ob - ot)) {
+                    IosLiquidGlass.refreshSoon(ui.rootStack);
+                }
                 if (ui.pipCropMode && ui.pip.isInPipCompat()) {
                     ui.pip.applyPipWebViewScaling();
                 } else if ((ui.pipWebViewScaled || ui.pip.isInPipCompat()) && ((r - l) != (or - ol) || (b - t) != (ob - ot))) {
@@ -495,6 +499,7 @@ final class BrowserBars {
 
         ui.rootStack.addView(ui.mainBarsColumn, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        IosLiquidGlass.attach(ui.rootStack, ui.viewportContainer, ui.topToolbar, ui.bottomNavToolbar);
 
         // Dedicated Fullscreen Video Container (100% pure video for WebChromeClient.onShowCustomView, Swipe-Seek & PiP)
         // Fullscreen web video: brightness / volume / seek gestures, double-tap seek, lock, rotate, speed
@@ -712,9 +717,9 @@ final class BrowserBars {
             hlp.rightMargin = ui.dp(2);
             lps.add(hlp);
         }
-        LinearLayout.LayoutParams pillLp = new LinearLayout.LayoutParams(0, ui.dp(38), 1f);
-        pillLp.leftMargin = ui.dp(3);
-        pillLp.rightMargin = ui.dp(3);
+        LinearLayout.LayoutParams pillLp = new LinearLayout.LayoutParams(0, ui.dp(40), 1f);
+        pillLp.leftMargin = ui.dp(4);
+        pillLp.rightMargin = ui.dp(4);
         ui.capsuleFrame.setMinimumWidth(ui.dp(112));
         items.add(ui.capsuleFrame);
         lps.add(pillLp);
@@ -731,10 +736,10 @@ final class BrowserBars {
         lps.add(nlp);
         items.add(ui.menuBtn);
         lps.add(new LinearLayout.LayoutParams(ui.dp(48), ui.dp(48)));
-        ui.homeBtn.setElevation(ui.dp(2.5f));
-        ui.tabCounterBtn.setElevation(ui.dp(2.5f));
-        ui.newTabBtn.setElevation(ui.dp(2.5f));
-        ui.menuBtn.setElevation(ui.dp(3f));
+        ui.homeBtn.setElevation(ui.dp(3.5f));
+        ui.tabCounterBtn.setElevation(ui.dp(3.5f));
+        ui.newTabBtn.setElevation(ui.dp(3.5f));
+        ui.menuBtn.setElevation(ui.dp(4f));
         if (left) {
             Collections.reverse(items);
             Collections.reverse(lps);
@@ -923,9 +928,8 @@ final class BrowserBars {
                         ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
             }
         }
-        ui.topToolbar.setPadding(ui.dp(8), ui.dp(5), ui.dp(8), ui.dp(5));
-        ui.bottomNavToolbar.setPadding(merged && !yt ? ui.dp(8) : ui.dp(8), ui.dp(merged && !yt ? 4 : 4),
-                merged && !yt ? ui.dp(8) : ui.dp(8), ui.dp(merged && !yt ? 4 : 4));
+        ui.topToolbar.setPadding(ui.dp(10), ui.dp(6), ui.dp(10), ui.dp(6));
+        ui.bottomNavToolbar.setPadding(ui.dp(10), ui.dp(6), ui.dp(10), ui.dp(8));
         ui.viewportContainer.setPadding(0, 0, 0, 0);
         ui.ytStatusSpacer.setPadding(0, 0, 0, 0);
         WindowInsetsApplier.applySplitBrowserBarsInsets(ui.rootStack, (yt || merged) ? ui.ytStatusSpacer : ui.topToolbar,
@@ -941,6 +945,7 @@ final class BrowserBars {
         if (ui.omniboxPillShape != null) {
             ui.barColors.applyBarForeground(); // the tab count changes look between the split button and a plain button
         }
+        IosLiquidGlass.refreshSoon(ui.rootStack);
         refreshToolbarForActiveTab();
     }
 
@@ -1024,6 +1029,7 @@ final class BrowserBars {
         boolean hasVid = cur.webView != null && VeloVideoBridge.isVideoAvailable(cur.webView);
         ui.videoChipBtn.setVisibility(hasVid ? View.VISIBLE : View.GONE);
         ui.island.refreshDspUiControls();
+        IosLiquidGlass.refreshSoon(ui.rootStack);
     }
 
     /** Site icon in the capsule: favicon / letter badge on secure pages, a red warning on plain http. */

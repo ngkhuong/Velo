@@ -185,10 +185,11 @@ public final class NewTabPageView extends ScrollView {
             }
             VeloGlass.room(this, true).from(0f, 92f).restWhile(covered);
         } else {
-            backdrop = new VeloWarpBackdrop(getResources().getDisplayMetrics().density, dark).on(ctx);
-            VeloGlass.room(this, incognito).from(0f, VeloConfig.isBottomToolbar(ctx) ? 36f : 92f).over(backdrop).restWhile(covered);
+            // Google Chrome Android clean surface canvas (pure white light / Material You dark)
+            backdrop = null;
+            setBackgroundColor(dark ? 0xFF1F1F1F : 0xFFFFFFFF);
             if (android.os.Build.VERSION.SDK_INT >= 23) {
-                setForeground(backdrop.meteorLayer());
+                setForeground(null);
             }
         }
         container.removeAllViews();
@@ -204,17 +205,20 @@ public final class NewTabPageView extends ScrollView {
     }
 
     private void buildNormalBody(final Context ctx, final boolean dark) {
-        // Top row: account chip (right)
+        final int chromeSurface = dark ? 0xFF282A2E : 0xFFEDF2FA;
+        final int chromeInk = dark ? 0xFFE3E3E3 : 0xFF1F1F1F;
+
+        // Chrome Android top row: minimal Google account chip on the right
         LinearLayout topAccountRow = new LinearLayout(ctx);
         topAccountRow.setOrientation(LinearLayout.HORIZONTAL);
         topAccountRow.setGravity(Gravity.END | Gravity.CENTER_VERTICAL);
         boolean gSigned = VeloGoogleSyncManager.isGoogleSignedIn(ctx);
         String gEmail = VeloGoogleSyncManager.getAccountEmail(ctx);
         String chipLabel = gSigned
-                ? (!TextUtils.isEmpty(gEmail) ? gEmail : "Đã đăng nhập Google")
-                : "Đăng nhập Google";
-        if (chipLabel.length() > 24) {
-            chipLabel = chipLabel.substring(0, 23) + "…";
+                ? (!TextUtils.isEmpty(gEmail) ? gEmail : "Đã đăng nhập")
+                : "Đăng nhập";
+        if (chipLabel.length() > 22) {
+            chipLabel = chipLabel.substring(0, 21) + "…";
         }
         LinearLayout gChip = new LinearLayout(ctx);
         gChip.setTag("ntp_google_sync_btn");
@@ -222,30 +226,29 @@ public final class NewTabPageView extends ScrollView {
         gChip.setGravity(Gravity.CENTER_VERTICAL);
         gChip.setPadding(VeloTheme.dp(ctx, 4), VeloTheme.dp(ctx, 4),
                 VeloTheme.dp(ctx, 12), VeloTheme.dp(ctx, 4));
-        gChip.setBackground(VeloTheme.ripple(ctx, VeloTheme.surface(ctx, false), 18f, dark));
+        gChip.setBackground(VeloTheme.ripple(ctx, chromeSurface, 99f, dark));
         TextView avatar = VeloTheme.text(ctx,
                 gSigned && !TextUtils.isEmpty(gEmail) ? monogram(gEmail, "") : "",
                 12f, 0xFFFFFFFF, true);
         avatar.setGravity(Gravity.CENTER);
         if (gSigned && !TextUtils.isEmpty(gEmail)) {
-            avatar.setBackground(VeloTheme.gradient(0xFF3557E8, 0xFF7B5CF0, VeloTheme.dp(ctx, 13)));
+            avatar.setBackground(VeloTheme.gradient(0xFF1A73E8, 0xFF4285F4, VeloTheme.dp(ctx, 14)));
         } else {
             avatar.setBackground(new android.graphics.drawable.LayerDrawable(new android.graphics.drawable.Drawable[]{
-                    VeloTheme.rounded(ctx, VeloTheme.accentSoft(ctx, false), 13f, 0, 0),
-                    VeloIcons.stroke(ctx, VeloIcons.USER, 16, VeloTheme.accent(ctx, false))}));
+                    VeloTheme.rounded(ctx, dark ? 0xFF394457 : 0xFFD3E3FD, 14f, 0, 0),
+                    VeloIcons.stroke(ctx, VeloIcons.USER, 15, dark ? 0xFFA8C7FA : 0xFF0B57D0)}));
             ((android.graphics.drawable.LayerDrawable) avatar.getBackground()).setLayerInset(1,
                     VeloTheme.dp(ctx, 5), VeloTheme.dp(ctx, 5), VeloTheme.dp(ctx, 5), VeloTheme.dp(ctx, 5));
         }
-        gChip.addView(avatar, new LinearLayout.LayoutParams(VeloTheme.dp(ctx, 26), VeloTheme.dp(ctx, 26)));
-        TextView gTv = VeloTheme.text(ctx, chipLabel, 12.5f, VeloTheme.textPrimary(ctx, false), true);
+        gChip.addView(avatar, new LinearLayout.LayoutParams(VeloTheme.dp(ctx, 28), VeloTheme.dp(ctx, 28)));
+        TextView gTv = VeloTheme.text(ctx, chipLabel, 12.5f, chromeInk, true);
         gTv.setPadding(VeloTheme.dp(ctx, 8), 0, 0, 0);
         gTv.setSingleLine(true);
         gTv.setEllipsize(TextUtils.TruncateAt.END);
         gChip.addView(gTv);
         if (playFx) {
-            // 1.1.7: a small analog clock on the left (redraws once a minute)
-            VeloPlayFx.ClockView clock = new VeloPlayFx.ClockView(ctx, VeloTheme.surface(ctx, false),
-                    VeloTheme.textPrimary(ctx, false), VeloTheme.accent(ctx, false));
+            VeloPlayFx.ClockView clock = new VeloPlayFx.ClockView(ctx, chromeSurface,
+                    chromeInk, VeloTheme.accent(ctx, false));
             topAccountRow.addView(clock, new LinearLayout.LayoutParams(VeloTheme.dp(ctx, 30), VeloTheme.dp(ctx, 30)));
             topAccountRow.addView(new View(ctx), new LinearLayout.LayoutParams(0, 1, 1f));
         }
@@ -260,7 +263,7 @@ public final class NewTabPageView extends ScrollView {
         container.addView(topAccountRow, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
-        // Modern K34 / BROWSER typography wordmark
+        // Centered K34 / BROWSER wordmark (Chrome Android hero proportions)
         LinearLayout brandCol = new LinearLayout(ctx);
         brandCol.setOrientation(LinearLayout.VERTICAL);
         brandCol.setGravity(Gravity.CENTER_HORIZONTAL);
@@ -274,7 +277,7 @@ public final class NewTabPageView extends ScrollView {
         k34Title.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 52f);
         k34Title.setTypeface(android.graphics.Typeface.create("sans-serif-black", android.graphics.Typeface.BOLD));
         k34Title.setTextColor(cStart);
-        k34Title.setLetterSpacing(0.04f);
+        k34Title.setLetterSpacing(0.03f);
         k34Title.setIncludeFontPadding(false);
         k34Title.setGravity(Gravity.CENTER);
         k34Title.addOnLayoutChangeListener(new OnLayoutChangeListener() {
@@ -295,9 +298,9 @@ public final class NewTabPageView extends ScrollView {
         brandCol.addView(k34Title, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
-        TextView subTitle = VeloTheme.text(ctx, "BROWSER", 12f,
-                dark ? 0xB8C7D6F5 : 0xB0334466, true);
-        subTitle.setLetterSpacing(0.46f);
+        TextView subTitle = VeloTheme.text(ctx, "BROWSER", 11.5f,
+                dark ? 0xB8C7D6F5 : 0x99334466, true);
+        subTitle.setLetterSpacing(0.48f);
         subTitle.setGravity(Gravity.CENTER);
         LinearLayout.LayoutParams subLp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -321,36 +324,24 @@ public final class NewTabPageView extends ScrollView {
         logoView = brandCol;
         LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        blp.topMargin = VeloTheme.dp(ctx, 28);
-        blp.bottomMargin = VeloTheme.dp(ctx, 26);
+        blp.topMargin = VeloTheme.dp(ctx, 36);
+        blp.bottomMargin = VeloTheme.dp(ctx, 24);
         container.addView(brandCol, blp);
         tiltFar = brandCol;
         shimmerPending = false;
 
+        // Chrome Android Material You full-pill search box
         container.addView(buildSearchCapsule(ctx, dark));
 
-        // 1.1.6 "Xem tiếp": half-watched videos, one swipeable row
-        View cw = buildContinueWatching(ctx, dark);
-        if (cw != null) {
-            LinearLayout.LayoutParams cwlp = new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            cwlp.topMargin = VeloTheme.dp(ctx, 18);
-            container.addView(cw, cwlp);
-        }
-
-        // Shortcuts card: 4x2 squircle tiles
+        // Chrome Android 4x2 circular shortcuts directly on the clean canvas (no card box)
         List<BrowserStorage.ShortcutItem> items = storage != null
                 ? storage.loadShortcuts() : new ArrayList<BrowserStorage.ShortcutItem>();
         LinearLayout gridWrap = new LinearLayout(ctx);
         gridWrap.setOrientation(LinearLayout.VERTICAL);
-        gridWrap.setPadding(VeloTheme.dp(ctx, 6), VeloTheme.dp(ctx, 16), VeloTheme.dp(ctx, 6), VeloTheme.dp(ctx, 14));
-        gridWrap.setBackground(VeloTheme.panel(ctx, VeloTheme.surface(ctx, false), 24f, 0, 0));
-        if (dark) {
-            gridWrap.setForeground(VeloActionLight.rim(ctx, 24f, true));
-        }
+        gridWrap.setPadding(VeloTheme.dp(ctx, 2), VeloTheme.dp(ctx, 4), VeloTheme.dp(ctx, 2), VeloTheme.dp(ctx, 4));
         LinearLayout.LayoutParams gwlp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        gwlp.topMargin = VeloTheme.dp(ctx, 22);
+        gwlp.topMargin = VeloTheme.dp(ctx, 24);
 
         int cols = shortcutColumns(effectiveWidthDp());
         int maxShortcuts = Math.min(cols * 2 - 1, items.size());
@@ -364,7 +355,7 @@ public final class NewTabPageView extends ScrollView {
                 LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(
                         ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
                 if (i > 0) {
-                    rlp.topMargin = VeloTheme.dp(ctx, 12);
+                    rlp.topMargin = VeloTheme.dp(ctx, 16);
                 }
                 gridWrap.addView(currentRow, rlp);
             }
@@ -381,10 +372,19 @@ public final class NewTabPageView extends ScrollView {
         container.addView(gridWrap, gwlp);
         tiltNear = gridWrap;
 
+        // "Xem tiếp": half-watched videos, one clean Material You swipeable row below shortcuts
+        View cw = buildContinueWatching(ctx, dark);
+        if (cw != null) {
+            LinearLayout.LayoutParams cwlp = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            cwlp.topMargin = VeloTheme.dp(ctx, 24);
+            container.addView(cw, cwlp);
+        }
+
         View spacer = new View(ctx);
         container.addView(spacer, new LinearLayout.LayoutParams(1, 0, 1f));
 
-        // Privacy status: two compact cards
+        // Subtle Chrome Material You privacy status strip at bottom
         LinearLayout statusRow = new LinearLayout(ctx);
         statusRow.setOrientation(LinearLayout.HORIZONTAL);
         long blocked = ShieldsEngine.getTotalBlockedCount();
@@ -414,7 +414,8 @@ public final class NewTabPageView extends ScrollView {
 
         LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        slp.topMargin = VeloTheme.dp(ctx, 22);
+        slp.topMargin = VeloTheme.dp(ctx, 24);
+        slp.bottomMargin = VeloTheme.dp(ctx, 8);
         container.addView(statusRow, slp);
     }
 
@@ -432,27 +433,24 @@ public final class NewTabPageView extends ScrollView {
         LinearLayout card = new LinearLayout(ctx);
         card.setOrientation(LinearLayout.HORIZONTAL);
         card.setGravity(Gravity.CENTER_VERTICAL);
-        card.setPadding(VeloTheme.dp(ctx, 12), VeloTheme.dp(ctx, 12), VeloTheme.dp(ctx, 10), VeloTheme.dp(ctx, 12));
-        card.setBackground(VeloTheme.ripple(ctx, VeloTheme.surface(ctx, false), 18f, dark));
-        if (dark) {
-            card.setForeground(VeloActionLight.rim(ctx, 18f, true));
-        }
+        card.setPadding(VeloTheme.dp(ctx, 12), VeloTheme.dp(ctx, 11), VeloTheme.dp(ctx, 10), VeloTheme.dp(ctx, 11));
+        card.setBackground(VeloTheme.ripple(ctx, dark ? 0xFF282A2E : 0xFFF3F6FC, 20f, dark));
         ImageView ic = new ImageView(ctx);
-        ic.setImageDrawable(VeloIcons.chipLayer(ctx, icon, 34, 8,
-                VeloTheme.accent(ctx, false), VeloTheme.accentSoft(ctx, false)));
-        card.addView(ic, new LinearLayout.LayoutParams(VeloTheme.dp(ctx, 34), VeloTheme.dp(ctx, 34)));
+        ic.setImageDrawable(VeloIcons.chipLayer(ctx, icon, 32, 8,
+                dark ? 0xFFA8C7FA : 0xFF0B57D0, dark ? 0xFF394457 : 0xFFD3E3FD));
+        card.addView(ic, new LinearLayout.LayoutParams(VeloTheme.dp(ctx, 32), VeloTheme.dp(ctx, 32)));
         LinearLayout col = new LinearLayout(ctx);
         col.setOrientation(LinearLayout.VERTICAL);
         col.setPadding(VeloTheme.dp(ctx, 10), 0, 0, 0);
-        TextView v = VeloTheme.text(ctx, value, 14.5f, VeloTheme.textPrimary(ctx, false), true);
+        TextView v = VeloTheme.text(ctx, value, 13.5f, dark ? 0xFFE3E3E3 : 0xFF1F1F1F, true);
         card.setTag(STATUS_VALUE_TAG, v);
         v.setSingleLine(true);
         v.setEllipsize(TextUtils.TruncateAt.END);
         col.addView(v);
-        TextView l = VeloTheme.text(ctx, label, 11.5f, VeloTheme.textSecondary(ctx, false), false);
+        TextView l = VeloTheme.text(ctx, label, 11f, dark ? 0xFFC4C7C5 : 0xFF444746, false);
         l.setSingleLine(true);
         l.setEllipsize(TextUtils.TruncateAt.END);
-        l.setPadding(0, VeloTheme.dp(ctx, 3), 0, 0);
+        l.setPadding(0, VeloTheme.dp(ctx, 2), 0, 0);
         col.addView(l);
         card.addView(col, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         card.setOnClickListener(click);
@@ -624,37 +622,39 @@ public final class NewTabPageView extends ScrollView {
         LinearLayout pill = new LinearLayout(ctx);
         pill.setOrientation(LinearLayout.HORIZONTAL);
         pill.setGravity(Gravity.CENTER_VERTICAL);
-        int h = VeloTheme.dp(ctx, 54);
+        int h = VeloTheme.dp(ctx, 52);
         pill.setMinimumHeight(h);
-        pill.setPadding(VeloTheme.dp(ctx, 16), 0, VeloTheme.dp(ctx, 8), 0);
+        pill.setPadding(VeloTheme.dp(ctx, 20), 0, VeloTheme.dp(ctx, 8), 0);
         int bgColor = incognito ? VeloTheme.INCOGNITO_OMNIBOX
-                : (dark ? VeloTheme.omniboxBg(ctx, false) : VeloTheme.surfaceElevated(ctx, false));
-        pill.setBackground(VeloTheme.ripple(ctx, bgColor, 27f, dark));
-        final VeloActionLight.OrbitBorder pillLight = new VeloActionLight.OrbitBorder(ctx, 27f,
-                VeloTheme.accent(ctx, incognito), dark, dark);
-        pill.setForeground(pillLight);
-        if (android.os.Build.VERSION.SDK_INT >= 21 && !dark && !incognito) {
-            pill.setElevation(VeloTheme.dp(ctx, 3));
-            pill.setOutlineProvider(android.view.ViewOutlineProvider.BACKGROUND);
-        }
-        pill.setContentDescription("Tìm kiếm hoặc nhập địa chỉ web");
+                : (dark ? 0xFF282A2E : 0xFFEDF2FA);
+        pill.setBackground(VeloTheme.ripple(ctx, bgColor, 26f, dark));
+        pill.setContentDescription("Tìm kiếm hoặc nhập URL");
 
-        ImageView searchIc = new ImageView(ctx);
-        searchIc.setImageDrawable(VeloIcons.stroke(ctx, VeloIcons.SEARCH, 20,
-                VeloTheme.textSecondary(ctx, incognito)));
-        pill.addView(searchIc, new LinearLayout.LayoutParams(VeloTheme.dp(ctx, 20), VeloTheme.dp(ctx, 20)));
-
-        TextView hint = VeloTheme.text(ctx, "Tìm kiếm hoặc nhập địa chỉ web", 15f,
-                VeloTheme.textSecondary(ctx, incognito), false);
+        int hintCol = incognito ? VeloTheme.textSecondary(ctx, true) : (dark ? 0xFFC4C7C5 : 0xFF444746);
+        TextView hint = VeloTheme.text(ctx, "Tìm kiếm hoặc nhập URL", 16f, hintCol, false);
         hint.setSingleLine(true);
         hint.setEllipsize(TextUtils.TruncateAt.END);
-        hint.setPadding(VeloTheme.dp(ctx, 12), 0, VeloTheme.dp(ctx, 8), 0);
+        hint.setPadding(0, 0, VeloTheme.dp(ctx, 8), 0);
         pill.addView(hint, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
 
+        ImageView mic = new ImageView(ctx);
+        mic.setImageDrawable(VeloIcons.stroke(ctx, VeloIcons.MIC, 20, hintCol));
+        int mp = VeloTheme.dp(ctx, 10);
+        mic.setPadding(mp, mp, mp, mp);
+        mic.setBackground(VeloTheme.ripple(ctx, 0, 99f, dark));
+        mic.setContentDescription("Tìm bằng giọng nói");
+        mic.setOnClickListener(new OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (listener != null) listener.onOpenVoiceSearch();
+            }
+        });
+        pill.addView(mic, new LinearLayout.LayoutParams(VeloTheme.dp(ctx, 40), VeloTheme.dp(ctx, 40)));
+
         if (!incognito) {
-            // 1.2.3: Trợ lý Velo orb (tap: talk; the mic beside it stays voice search)
+            // Trợ lý K34 orb positioned where Lens sits in Chrome Android
             ImageView orb = new ImageView(ctx);
-            orb.setImageDrawable(VeloAssistantFx.avatar(ctx, 26, VeloAssistantFx.PALETTE_ASSISTANT));
+            orb.setImageDrawable(VeloAssistantFx.avatar(ctx, 24, VeloAssistantFx.PALETTE_ASSISTANT));
             orb.setScaleType(ImageView.ScaleType.CENTER);
             orb.setContentDescription("Trợ lý K34");
             orb.setBackground(VeloTheme.ripple(ctx, 0, 99f, dark));
@@ -668,24 +668,9 @@ public final class NewTabPageView extends ScrollView {
             pill.addView(orb, new LinearLayout.LayoutParams(VeloTheme.dp(ctx, 40), VeloTheme.dp(ctx, 40)));
         }
 
-        ImageView mic = new ImageView(ctx);
-        mic.setImageDrawable(VeloIcons.stroke(ctx, VeloIcons.MIC, 20,
-                VeloTheme.accent(ctx, incognito)));
-        int mp = VeloTheme.dp(ctx, 10);
-        mic.setPadding(mp, mp, mp, mp);
-        mic.setContentDescription("Tìm bằng giọng nói");
-        mic.setOnClickListener(new OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                if (listener != null) listener.onOpenVoiceSearch();
-            }
-        });
-        pill.addView(mic, new LinearLayout.LayoutParams(VeloTheme.dp(ctx, 40), VeloTheme.dp(ctx, 40)));
-
         pill.setOnClickListener(new OnClickListener() {
             @Override
             public void onClick(View v) {
-                pillLight.surge();
                 warpOut();
                 if (listener != null) listener.onOpenSearchOverlay();
             }
@@ -705,21 +690,27 @@ public final class NewTabPageView extends ScrollView {
         int fg = dark
                 ? TILE_ACCENTS_DARK[index % TILE_ACCENTS_DARK.length]
                 : TILE_ACCENTS_LIGHT[index % TILE_ACCENTS_LIGHT.length];
-        int circleBg = blend(VeloTheme.surfaceElevated(ctx, false), fg, dark ? 0.22f : 0.12f);
+        int chromeCircleBg = dark ? 0xFF282A2E : 0xFFEDF2FA;
+        int innerBadgeBg = blend(dark ? 0xFF1F1F1F : 0xFFFFFFFF, fg, dark ? 0.28f : 0.16f);
 
-        TextView badge = VeloTheme.text(ctx, monogram(item.title, item.url), 19f, fg, true);
+        FrameLayout circle = new FrameLayout(ctx);
+        circle.setBackground(VeloTheme.ripple(ctx, chromeCircleBg, 99f, dark));
+        int sz = VeloTheme.dp(ctx, 48);
+
+        TextView badge = VeloTheme.text(ctx, monogram(item.title, item.url), 14.5f, fg, true);
         badge.setGravity(Gravity.CENTER);
-        badge.setBackground(VeloTheme.ripple(ctx, circleBg, 17f, dark));
-        int sz = VeloTheme.dp(ctx, 52);
-        col.addView(badge, new LinearLayout.LayoutParams(sz, sz));
-        tileViews.add(badge);
+        badge.setBackground(VeloTheme.rounded(ctx, innerBadgeBg, 99f, 0, 0));
+        int bsz = VeloTheme.dp(ctx, 28);
+        circle.addView(badge, new FrameLayout.LayoutParams(bsz, bsz, Gravity.CENTER));
+        col.addView(circle, new LinearLayout.LayoutParams(sz, sz));
+        tileViews.add(circle);
 
         String lblText = item.title.isEmpty() ? UrlClassifier.formatDisplayHost(item.url) : item.title;
-        TextView lbl = VeloTheme.text(ctx, lblText, 12f, VeloTheme.textPrimary(ctx, false), false);
+        TextView lbl = VeloTheme.text(ctx, lblText, 12f, dark ? 0xFFE3E3E3 : 0xFF1F1F1F, false);
         lbl.setSingleLine(true);
         lbl.setEllipsize(TextUtils.TruncateAt.END);
         lbl.setGravity(Gravity.CENTER);
-        lbl.setPadding(0, VeloTheme.dp(ctx, 7), 0, 0);
+        lbl.setPadding(0, VeloTheme.dp(ctx, 8), 0, 0);
         col.addView(lbl, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
@@ -737,10 +728,10 @@ public final class NewTabPageView extends ScrollView {
             }
         };
         col.setOnClickListener(openClick);
-        badge.setOnClickListener(openClick);
+        circle.setOnClickListener(openClick);
         VeloMotion.pressFeedback(col);
         col.setOnLongClickListener(editLong);
-        badge.setOnLongClickListener(editLong);
+        circle.setOnLongClickListener(editLong);
         return col;
     }
 
@@ -752,18 +743,18 @@ public final class NewTabPageView extends ScrollView {
                 VeloTheme.dp(ctx, 4), VeloTheme.dp(ctx, 4));
 
         ImageView plus = new ImageView(ctx);
-        plus.setImageDrawable(VeloIcons.stroke(ctx, VeloIcons.PLUS, 20, VeloTheme.textSecondary(ctx, false)));
-        int p = VeloTheme.dp(ctx, 14);
+        plus.setImageDrawable(VeloIcons.stroke(ctx, VeloIcons.PLUS, 20, dark ? 0xFFC4C7C5 : 0xFF444746));
+        int p = VeloTheme.dp(ctx, 13);
         plus.setPadding(p, p, p, p);
-        plus.setBackground(VeloTheme.ripple(ctx, VeloTheme.surfaceElevated(ctx, false), 17f, dark));
+        plus.setBackground(VeloTheme.ripple(ctx, dark ? 0xFF282A2E : 0xFFEDF2FA, 99f, dark));
         plus.setContentDescription("Thêm lối tắt");
-        int sz = VeloTheme.dp(ctx, 52);
+        int sz = VeloTheme.dp(ctx, 48);
         col.addView(plus, new LinearLayout.LayoutParams(sz, sz));
 
-        TextView lbl = VeloTheme.text(ctx, "Thêm lối tắt", 12f, VeloTheme.textSecondary(ctx, false), false);
+        TextView lbl = VeloTheme.text(ctx, "Thêm lối tắt", 12f, dark ? 0xFFC4C7C5 : 0xFF444746, false);
         lbl.setSingleLine(true);
         lbl.setGravity(Gravity.CENTER);
-        lbl.setPadding(0, VeloTheme.dp(ctx, 7), 0, 0);
+        lbl.setPadding(0, VeloTheme.dp(ctx, 8), 0, 0);
         col.addView(lbl);
 
         OnClickListener addClick = new OnClickListener() {
@@ -1015,6 +1006,7 @@ public final class NewTabPageView extends ScrollView {
         super.onScrollChanged(l, t, oldl, oldt);
         noteInteraction();
         updateFocal();
+        IosLiquidGlass.requestCapture(this);
     }
 
     /** Logo centre in content coordinates (relative to this ScrollView's child). */

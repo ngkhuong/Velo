@@ -189,6 +189,9 @@ public final class VeloPasswordBridge {
         if (!canOfferSave(pageUrl, incognito) || act.isFinishing() || sheetOpen) {
             return;
         }
+        if (VeloConfig.isGoogleAutofillEnabled(act)) {
+            return;
+        }
         final String origin = VeloVaultStore.originOf(pageUrl);
         if (VeloConfig.isPasswordSaveBlocked(act, origin)) {
             return;
@@ -306,6 +309,9 @@ public final class VeloPasswordBridge {
     private void offerFill(final String pageUrl) {
         if (sheetOpen || act.isFinishing() || pageUrl == null || !pageUrl.startsWith("https://")
                 || pageUrl.equals(pickerDismissedForUrl)) {
+            return;
+        }
+        if (VeloConfig.isGoogleAutofillEnabled(act)) {
             return;
         }
         final String origin = VeloVaultStore.originOf(pageUrl);

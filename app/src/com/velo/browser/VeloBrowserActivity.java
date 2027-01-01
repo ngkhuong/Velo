@@ -831,6 +831,7 @@ public class VeloBrowserActivity extends Activity implements VeloVideoBridge.Vid
 
     void onPageScrolledForBars(int y, int oldY) {
         barsHider().onPageScrolled(y, oldY);
+        IosLiquidGlass.requestCapture(rootStack);
     }
 
     void showBars(boolean animate) {
@@ -2844,6 +2845,7 @@ public class VeloBrowserActivity extends Activity implements VeloVideoBridge.Vid
 
     @Override
     protected void onDestroy() {
+        IosLiquidGlass.detach(rootStack);
         VeloAssistantActivity.detachBrowser(assistantBridge);
         tabSleep.stopIdleChecks();
         VeloMediaService.setUiObserver(null);

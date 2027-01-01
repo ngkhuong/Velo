@@ -374,6 +374,7 @@ final class BrowserPageClient extends WebViewClient {
         ui.endCacheFirst(tab);
         if (tab == ui.activeTab()) {
             ui.barsHider().pageSettled(); // 1.2.5: page box sized while the page is still
+            IosLiquidGlass.refreshSoon(ui.rootStack);
         }
         if (tab.isNtp()) {
             if (tab == ui.activeTab()) {

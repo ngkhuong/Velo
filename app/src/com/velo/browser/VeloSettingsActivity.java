@@ -831,7 +831,34 @@ public class VeloSettingsActivity extends Activity implements SettingsKit.Drawer
                             VeloGoogleSyncActivity.launch(a);
                         }
                     });
-            final TextView vSub = link(gAccount, VeloIcons.LOCK, "Mật khẩu", vaultLine(), new View.OnClickListener() {
+            final TextView afSub = link(gAccount, VeloIcons.UNLOCK, "Dịch vụ Tự động điền (Google)",
+                    VeloAutofillHelper.statusSummary(this), new View.OnClickListener() {
+                        @Override
+                        public void onClick(View v) {
+                            VeloAutofillHelper.openAutofillServiceSettings(a);
+                        }
+                    });
+            toggle(gAccount, "Tự động điền & Mật khẩu Google",
+                    "Cho phép Google tự động điền tài khoản, mật khẩu và lưu mật khẩu trực tiếp trên các trang web (tự tắt khi ẩn danh).",
+                    VeloConfig.isGoogleAutofillEnabled(this), new CompoundButton.OnCheckedChangeListener() {
+                        @Override
+                        public void onCheckedChanged(CompoundButton b, boolean checked) {
+                            VeloConfig.setGoogleAutofillEnabled(a, checked);
+                            afSub.setText(VeloAutofillHelper.statusSummary(a));
+                            Toast.makeText(a, checked
+                                    ? "Đã bật Tự động điền & Mật khẩu Google (áp dụng cho tab mới)"
+                                    : "Đã tắt Tự động điền Google — chuyển về két K34",
+                                    Toast.LENGTH_SHORT).show();
+                        }
+                    });
+            link(gAccount, VeloIcons.LOCK, "Trình quản lý mật khẩu Google",
+                    "Xem và quản lý toàn bộ mật khẩu đã lưu tại passwords.google.com", new View.OnClickListener() {
+                        @Override
+                        public void onClick(View v) {
+                            VeloAutofillHelper.openGooglePasswordManager(a);
+                        }
+                    });
+            final TextView vSub = link(gAccount, VeloIcons.LOCK, "Mật khẩu K34 (cục bộ)", vaultLine(), new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
                     VeloVaultActivity.launch(a);
@@ -938,6 +965,7 @@ public class VeloSettingsActivity extends Activity implements SettingsKit.Drawer
                 @Override
                 public void run() {
                     gSub.setText(VeloGoogleSyncManager.getSettingsSubtitle(a));
+                    afSub.setText(VeloAutofillHelper.statusSummary(a));
                     vSub.setText(vaultLine());
                     aiSub.setText(VeloGemini.statusLine(a));
                     asSub.setText(VeloAssistant.statusLine(a));

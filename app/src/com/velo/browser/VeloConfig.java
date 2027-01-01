@@ -162,6 +162,17 @@ public final class VeloConfig {
         prefs(ctx).edit().putInt("velo_motion_mode", mode >= 0 && mode <= 2 ? mode : 0).apply();
     }
 
+    private static final String KEY_GOOGLE_AUTOFILL = "google_autofill_v234";
+
+    /** Integrates Android system Google Autofill & Google Password Manager on normal tabs (default ON). */
+    public static boolean isGoogleAutofillEnabled(Context ctx) {
+        return prefs(ctx).getBoolean(KEY_GOOGLE_AUTOFILL, true);
+    }
+
+    public static void setGoogleAutofillEnabled(Context ctx, boolean enabled) {
+        prefs(ctx).edit().putBoolean(KEY_GOOGLE_AUTOFILL, enabled).apply();
+    }
+
     /** Origins (scheme://host[:port]) where the user chose "never save passwords". */
     public static boolean isPasswordSaveBlocked(Context ctx, String origin) {
         return origin != null && prefs(ctx).getStringSet("velo_pw_never", java.util.Collections.<String>emptySet())

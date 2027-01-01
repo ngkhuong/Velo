@@ -50,7 +50,7 @@ final class BarChip extends Drawable implements Drawable.Callback {
         rim.setStrokeWidth(Math.max(1f, 0.9f * density));
         fill.setColor(0xFFFFFFFF);
         rim.setColor(0);
-        glass = mask ? null : VeloGlass.pane(ctx, 99f, 0).forceGlass().clear().elevated();
+        glass = mask ? null : VeloGlass.pane(ctx, 99f, 0).forceGlass().iosLive().clear().elevated();
         if (glass != null) {
             glass.setCallback(this);
         }
@@ -58,14 +58,14 @@ final class BarChip extends Drawable implements Drawable.Callback {
 
     /** Clear lens for a button drawn in the bar's ink colour {@code fg}. */
     static BarChip tone(Context ctx, int fg) {
-        BarChip c = new BarChip(ctx, 34f * ctx.getResources().getDisplayMetrics().density, false);
+        BarChip c = new BarChip(ctx, 36f * ctx.getResources().getDisplayMetrics().density, false);
         c.setInk(fg);
         return c;
     }
 
     /** Coloured lens for the main button. */
     static BarChip hero(Context ctx, boolean dark) {
-        BarChip c = new BarChip(ctx, 34f * ctx.getResources().getDisplayMetrics().density, false);
+        BarChip c = new BarChip(ctx, 36f * ctx.getResources().getDisplayMetrics().density, false);
         c.hero = true;
         if (c.glass == null) {
             c.gradient = dark ? HERO_DARK : HERO_LIGHT;
@@ -74,14 +74,16 @@ final class BarChip extends Drawable implements Drawable.Callback {
             return c;
         }
         int color = dark ? HERO_GLASS_DARK : HERO_GLASS_LIGHT;
-        c.glass.setTint(VeloGlass.strong(color));
-        c.halo.setColor((color & 0x00FFFFFF) | 0x2E000000);
+        c.glass.floating(dark ? VeloGlass.DARK : VeloGlass.LIGHT);
+        c.glass.setTint((color & 0x00FFFFFF) | 0xB8000000);
+        c.glass.outline(Math.max(1f, 0.85f * c.density), dark ? 0x44FFFFFF : 0x38FFFFFF);
+        c.halo.setColor((color & 0x00FFFFFF) | 0x26000000);
         return c;
     }
 
     /** Pure rule (unit-tested): milk in the glass, thin on dark bars (light ink), thicker on pale ones. */
     static int glassTint(int ink) {
-        return PageTint.luminance(ink) > 0.4 ? 0x1CFFFFFF : 0x61FFFFFF;
+        return PageTint.luminance(ink) > 0.4 ? 0x26FFFFFF : 0x6AFFFFFF;
     }
 
     /** Pure rules (unit-tested): ink tones for the frosted disc and its rim. */

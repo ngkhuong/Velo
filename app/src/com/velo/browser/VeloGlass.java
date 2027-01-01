@@ -451,6 +451,7 @@ final class VeloGlass {
         private boolean lively;
         private BooleanSupplier covered;
         private boolean grounded;
+        private boolean transparentSurface;
         private Shader rim;
         private float rimH;
         private Drawable over;
@@ -492,6 +493,13 @@ final class VeloGlass {
                 flat = c;
                 invalidateSelf();
             }
+            return this;
+        }
+
+        /** Floating iOS Liquid Glass bar: container paints nothing so live page shows between modules. */
+        Backdrop transparent() {
+            transparentSurface = true;
+            invalidateSelf();
             return this;
         }
 
@@ -595,6 +603,9 @@ final class VeloGlass {
 
         @Override
         public void draw(Canvas canvas) {
+            if (transparentSurface) {
+                return;
+            }
             box.set(getBounds());
             if (box.isEmpty()) {
                 return;
@@ -775,9 +786,13 @@ final class VeloGlass {
         private final RectF box = new RectF();
         private final Matrix matrix = new Matrix();
         private Object lens;
+        private Object iosLens;
         /** Default look: just the tint as a plain rounded shape unless forceGlass() is called. */
         private boolean solid;
+        private boolean iosLive;
         private boolean elevatedShadow;
+        private final int[] hostLoc = new int[2];
+        private final int[] vpLoc = new int[2];
         private BitmapShader still;
         private Bitmap stillOf;
         private int tint;
@@ -831,6 +846,17 @@ final class VeloGlass {
         /** Adds a subtle floating shadow alpha to the view outline (iOS Liquid Glass cards/pills). */
         Pane elevated() {
             elevatedShadow = true;
+            return this;
+        }
+
+        /** Enables real iOS 26 live-viewport refracting Liquid Glass optics. */
+        Pane iosLive() {
+            iosLive = true;
+            solid = false;
+            if (iosLens == null) {
+                iosLens = IosLiquidGlass.newShader();
+            }
+            invalidateSelf();
             return this;
         }
 
@@ -959,6 +985,25 @@ final class VeloGlass {
                     edge.setStrokeWidth(strokePx);
                     edge.setColor(stroke);
                     canvas.drawRoundRect(box, r, r, edge);
+                }
+                return;
+            }
+            if (iosLive) {
+                View h = host();
+                IosLiquidGlass.LiveSurface surf = IosLiquidGlass.fromView(h);
+                float corner = corner();
+                int m = room != null ? room.mode : mode;
+                float blur = haze > 0.5f ? 0.68f : 0.44f;
+                IosLiquidGlass.drawLive(canvas, h, surf, iosLens, box, corner, dp, tint, blur,
+                        m != LIGHT, alpha, paint, edge, matrix, hostLoc, vpLoc);
+                if (strokePx > 0 && Color.alpha(stroke) != 0) {
+                    float in = strokePx * 0.5f;
+                    edge.setStyle(Paint.Style.STROKE);
+                    edge.setShader(null);
+                    edge.setStrokeWidth(strokePx);
+                    edge.setColor(stroke);
+                    canvas.drawRoundRect(box.left + in, box.top + in, box.right - in, box.bottom - in,
+                            Math.max(0f, corner - in), Math.max(0f, corner - in), edge);
                 }
                 return;
             }

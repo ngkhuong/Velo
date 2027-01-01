@@ -524,7 +524,7 @@ final class CapsuleBar {
             text.setTypeface(boldTypeface());
             dim.setTextSize(10.5f * density);
             dim.setFontFeatureSettings("tnum");
-            bg = VeloGlass.pane(ctx, 99f, 0).forceGlass().elevated();
+            bg = VeloGlass.pane(ctx, 99f, 0).forceGlass().iosLive().elevated();
             waves = new BarWaves(this, new BarWaves.Water[]{bg}, BarWaves.CALM_FRAME_MS, new BarWaves.Stage() {
                 @Override
                 public boolean inFront() {
@@ -599,10 +599,10 @@ final class CapsuleBar {
             }
             this.fillColor = fillColor;
             this.textColor = textColor;
-            // Always bright crystal Liquid Glass regardless of theme mode
+            // Always bright crystal iOS 26 Liquid Glass regardless of theme mode
             bg.floating(VeloGlass.LIGHT)
-                    .setTint(0xA6FFFFFF);
-            bg.outline(Math.max(1f, 0.9f * density), 0x260F172A);
+                    .setTint(0x88FFFFFF);
+            bg.outline(Math.max(1f, 0.9f * density), 0x220F172A);
             rimTrack.setColor(alpha(textColor, 0x22));
             text.setColor(textColor);
             dim.setColor(alpha(textColor, 0xA6));
@@ -696,11 +696,11 @@ final class CapsuleBar {
 
         @Override
         protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
-            float pad = 12f * density;
+            float pad = 13f * density;
             float lead = mediaMode ? 15f * density : 8f * density;
             float w = pad + lead + 7f * density + hostWidth + posWidth + pad;
             setMeasuredDimension(resolveSize(Math.round(w), widthMeasureSpec),
-                    resolveSize(Math.round((mediaMode ? 26f : 24f) * density), heightMeasureSpec));
+                    resolveSize(Math.round((mediaMode ? 28f : 26f) * density), heightMeasureSpec));
         }
 
         @Override

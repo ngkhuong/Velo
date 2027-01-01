@@ -41,16 +41,18 @@ final class BrowserBarColors {
         int sec = VeloTheme.textSecondary(ui, inc);
 
         ui.rootStack.setBackgroundColor(VeloTheme.bg(ui, inc));
-        // iOS-style floating Liquid Glass capsule pill in every theme mode
-        ui.omniboxPillShape = VeloGlass.pane(ui, 99f, pillFill(pageTint().pillColor())).forceGlass().elevated();
+        IosLiquidGlass.setFallbackColor(ui.rootStack, VeloTheme.bg(ui, inc));
+        // Real iOS 26 live-refracting Liquid Glass capsule pill in every theme mode
+        ui.omniboxPillShape = VeloGlass.pane(ui, 99f, pillFill(pageTint().pillColor())).forceGlass().iosLive().elevated();
         applyPillStroke();
         ui.omniboxPill.setBackground(new android.graphics.drawable.RippleDrawable(
                 android.content.res.ColorStateList.valueOf(dark ? 0x22FFFFFF : 0x14000000), ui.omniboxPillShape, null));
-        ui.capsuleFrame.setElevation(ui.dp(3));
+        ui.capsuleFrame.setElevation(ui.dp(4));
         // bar / pill / divider backgrounds, status bar, then icons and text
         pageTint().reapply();
         applyBarForeground();
         updateSystemBars();
+        IosLiquidGlass.refreshSoon(ui.rootStack);
 
         ui.videoChipBtn.setImageDrawable(VeloIcons.chipLayer(ui, VeloIcons.VIDEO, 24, 5,
                 acc, VeloTheme.accentSoft(ui, inc)));
@@ -205,18 +207,20 @@ final class BrowserBarColors {
             ui.omniboxPillShape.floating(pageTint().barDark() ? VeloGlass.DARK : VeloGlass.LIGHT);
             ui.omniboxPillShape.setTint(pillFill(pill));
         }
-        int hairline = (divider & 0x00FFFFFF) | 0x26000000;
-        ui.toolbarBottomDivider.setBackgroundColor(hairline);
+        ui.toolbarBottomDivider.setBackgroundColor(Color.TRANSPARENT);
         if (ui.bottomToolbarTopDivider != null) {
-            ui.bottomToolbarTopDivider.setBackgroundColor(hairline);
+            ui.bottomToolbarTopDivider.setBackgroundColor(Color.TRANSPARENT);
         }
         if (!ui.ytModeApplied && ui.activeCustomVideoView == null && !ui.pip.isInPipCompat()) {
             Window w = ui.getWindow();
             if (w.getStatusBarColor() != bar) {
                 w.setStatusBarColor(bar);
             }
-            if (VeloConfig.isBottomToolbar(ui) && w.getNavigationBarColor() != bar) {
-                w.setNavigationBarColor(bar);
+            if (VeloConfig.isBottomToolbar(ui)) {
+                int navCol = VeloTheme.bg(ui, ui.isIncognitoMode());
+                if (w.getNavigationBarColor() != navCol) {
+                    w.setNavigationBarColor(navCol);
+                }
             }
         }
     }
@@ -255,9 +259,9 @@ final class BrowserBarColors {
         if (barGlass[0] != null && barGlass[0].mode == mode) {
             return;
         }
-        barGlass[0] = VeloGlass.room(ui.topToolbar, mode, 0f).from(0f, 36f).lively();
+        barGlass[0] = VeloGlass.room(ui.topToolbar, mode, 0f).from(0f, 36f).lively().transparent();
         barGlass[1] = VeloGlass.room(ui.bottomNavToolbar, mode, 0f)
-                .from(0f, ui.getResources().getConfiguration().screenHeightDp - 24f).lively();
+                .from(0f, ui.getResources().getConfiguration().screenHeightDp - 24f).lively().transparent();
     }
 
     /**
@@ -272,14 +276,14 @@ final class BrowserBarColors {
 
     private int pillFill(int pill) {
         boolean darkBar = pageTint().barDark();
-        return darkBar ? ((pill & 0x00FFFFFF) | 0x7A000000) : 0x9EFFFFFF;
+        return darkBar ? 0x72181C26 : 0x78FFFFFF;
     }
 
     /** Crisp specular glass rim around the floating address pill across all themes. */
     private void applyPillStroke() {
         if (ui.omniboxPillShape != null) {
-            ui.omniboxPillShape.outline(Math.max(1, ui.dp(0.9f)),
-                    pageTint().barDark() ? 0x38FFFFFF : 0x220F172A);
+            ui.omniboxPillShape.outline(Math.max(1, ui.dp(0.85f)),
+                    pageTint().barDark() ? 0x34FFFFFF : 0x1C0F172A);
         }
     }
 
@@ -552,10 +556,10 @@ final class BrowserBarColors {
             ui.ytStatusSpacer.setBackgroundColor(barColor); // single bottom bar: the spacer under the status bar
         }
         w.setStatusBarColor(barColor);
-        w.setNavigationBarColor(bottomBar ? barColor : pageBg);
+        w.setNavigationBarColor(pageBg);
         // Rebuild the flags from scratch: leaving fullscreen video must also drop the
         // HIDE_NAVIGATION / FULLSCREEN / IMMERSIVE flags, not just toggle the light-bar bits.
-        w.getDecorView().setSystemUiVisibility(computeBrowserSystemUiFlags(barDark, bottomBar ? barDark : dark,
+        w.getDecorView().setSystemUiVisibility(computeBrowserSystemUiFlags(barDark, dark,
                 Build.VERSION.SDK_INT));
     }
 
