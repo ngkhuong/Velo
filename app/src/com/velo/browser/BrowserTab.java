@@ -88,6 +88,11 @@ final class BrowserTab {
     long docStartUptime;
     /** 1.3.1: target page before entering accounts.google.com, reopened if sign-in hands over. */
     String preSignInUrl;
+    /** Clear parked about:blank / pre-NTP WebView history once the next real page commits. */
+    boolean clearHistoryAfterNextPage;
+    /** Last back press time and URL, used to break JS history-trap redirects. */
+    long lastBackAtMs;
+    String lastBackFromUrl;
 
     BrowserTab(String id, String url, String title, boolean desktopMode) {
         this.id = id != null && !id.isEmpty() ? id : UUID.randomUUID().toString();

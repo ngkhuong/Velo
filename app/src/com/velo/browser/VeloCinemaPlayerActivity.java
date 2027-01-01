@@ -1168,7 +1168,7 @@ public class VeloCinemaPlayerActivity extends Activity {
             if (dm != null) {
                 DownloadManager.Request req = new DownloadManager.Request(Uri.parse(url));
                 req.setTitle(fileName);
-                req.setDescription("Tải video từ Velo Browser");
+                req.setDescription("Tải video từ K34 Browser");
                 req.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
                 if (!TextUtils.isEmpty(referer)) {
                     req.addRequestHeader("Referer", referer);

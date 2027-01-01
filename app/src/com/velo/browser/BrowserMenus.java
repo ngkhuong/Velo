@@ -445,7 +445,7 @@ final class BrowserMenus {
                 break;
             case OverflowMenu.ACTION_ASSISTANT:
                 if (ui.isIncognitoMode()) {
-                    Toast.makeText(ui, "Trợ lý Velo không dùng trong tab ẩn danh", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(ui, "Trợ lý K34 không dùng trong tab ẩn danh", Toast.LENGTH_SHORT).show();
                 } else {
                     VeloAssistantActivity.launch(ui, false);
                 }

@@ -162,7 +162,7 @@ final class MenuTools {
             case MEDIA:
                 return "Âm thanh";
             case ASSISTANT:
-                return "Trợ lý Velo";
+                return "Trợ lý K34";
             case OPEN_APP:
                 return appName != null ? "Mở trong " + appName : "Mở trong ứng dụng";
             case DESKTOP:

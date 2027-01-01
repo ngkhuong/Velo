@@ -242,7 +242,7 @@ public final class VeloDownloadNotifier {
         ensureManagerAndChannels(ctx);
         Notification.Builder b = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
                 ? new Notification.Builder(ctx, CHANNEL_PROGRESS) : new Notification.Builder(ctx);
-        return b.setSmallIcon(android.R.drawable.stat_sys_download).setContentTitle("Velo").build();
+        return b.setSmallIcon(android.R.drawable.stat_sys_download).setContentTitle("K34").build();
     }
 
     /** Android's own DownloadManager keeps those running by itself. */

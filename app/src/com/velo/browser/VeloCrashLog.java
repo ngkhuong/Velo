@@ -116,9 +116,9 @@ public final class VeloCrashLog {
         StringBuilder sb = new StringBuilder();
         try {
             PackageInfo pi = ctx.getPackageManager().getPackageInfo(ctx.getPackageName(), 0);
-            sb.append("Velo ").append(pi.versionName).append(" (").append(pi.versionCode).append(")");
+            sb.append("K34 ").append(pi.versionName).append(" (").append(pi.versionCode).append(")");
         } catch (Throwable skipped) {
-            sb.append("Velo ?");
+            sb.append("K34 ?");
         }
         sb.append(" · ").append(Build.MANUFACTURER).append(' ').append(Build.MODEL)
                 .append(" · Android ").append(Build.VERSION.RELEASE).append(" (API ").append(Build.VERSION.SDK_INT).append(')');

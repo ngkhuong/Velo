@@ -662,7 +662,7 @@ final class FullscreenVideoLayer extends FrameLayout {
         dspBtn.setOrientation(LinearLayout.HORIZONTAL);
         dspBtn.setGravity(Gravity.CENTER_VERTICAL);
         dspBtn.setPadding(dp(10), dp(6), dp(11), dp(6));
-        dspBtn.setContentDescription("Âm thanh Velo");
+        dspBtn.setContentDescription("Âm thanh K34");
         dspBtnIcon = new ImageView(act);
         dspBtn.addView(dspBtnIcon, new LinearLayout.LayoutParams(dp(16), dp(16)));
         dspBtnText = new TextView(act);
@@ -863,7 +863,7 @@ final class FullscreenVideoLayer extends FrameLayout {
         controls.setGravity(Gravity.CENTER_HORIZONTAL);
         controls.setPadding(dp(6), dp(6), dp(6), dp(6));
         controls.setBackground(VeloTheme.rounded(act, 0xB0141517, 22f, 1, 0x24FFFFFF));
-        playerChip = chip(VeloIcons.VIDEO, "Trình phát Velo", new OnClickListener() {
+        playerChip = chip(VeloIcons.VIDEO, "Trình phát K34", new OnClickListener() {
             @Override
             public void onClick(View v) {
                 usePageControls(false);

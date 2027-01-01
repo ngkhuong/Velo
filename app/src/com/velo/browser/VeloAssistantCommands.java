@@ -197,6 +197,7 @@ public final class VeloAssistantCommands {
     };
 
     private static final String[] PREFIXES = {
+            "k34 oi", "hey k34", "hi k34", "ok k34", "okay k34", "k34",
             "velo oi", "ve lo oi", "hey velo", "hi velo", "ok velo", "okay velo", "velo", "tro ly oi", "lam on",
             "lam on hay", "ban oi", "ban hay", "ban giup minh", "ban giup toi", "giup minh", "giup toi", "hay",
             "cho minh", "cho toi", "minh muon", "toi muon", "please", "vui long"

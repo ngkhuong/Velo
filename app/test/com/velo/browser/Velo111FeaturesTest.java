@@ -364,7 +364,8 @@ public class Velo111FeaturesTest {
         assert VeloWordmark.parseSvg(null) == null;
         String ntp = new String(java.nio.file.Files.readAllBytes(
                 new File("app/src/com/velo/browser/NewTabPageView.java").toPath()), java.nio.charset.StandardCharsets.UTF_8);
-        assert ntp.contains("VeloWordmark.drawable(") && !ntp.contains("\"velo_logo\"") : "NTP shows the vector letters";
+        assert ntp.contains("\"K34\"") && ntp.contains("\"BROWSER\"") && !ntp.contains("\"velo_logo\"")
+                : "NTP shows K34 Browser typography wordmark";
     }
 
     static void youtubeQualityCaps() {

@@ -398,7 +398,17 @@ public class Velo139Test {
         assert VeloUpdateManager.shouldNotify("1.4.1", "1.4.0", "1.4.0") && !VeloUpdateManager.shouldNotify("", "", "");
         String u = Velo113FeaturesTest.src("VeloUpdateManager.java");
         String auto = Velo113FeaturesTest.body(u, u.indexOf("static void autoCheckForUpdates("));
-        assert auto.indexOf("EXTRA_SHOW_UPDATE") < auto.indexOf("VeloUpdateJob.schedule(");
+        assert auto.contains("VeloUpdateJob.cancel(") && !auto.contains("fetchLatestReleaseSync(")
+                : "personal K34 build disables automatic OTA checks";
+        // Back navigation returns to Home in a single press across about:blank and redirects.
+        java.util.List<String> afterNtp = java.util.Arrays.asList("about:blank", "https://example.com/");
+        assert BrowserTabGestures.computeBackSteps(afterNtp, afterNtp, 1, false) == 0 : "about:blank boundary -> Home";
+        java.util.List<String> withOld = java.util.Arrays.asList("https://old.com/", "about:blank", "https://new.com/");
+        assert BrowserTabGestures.computeBackSteps(withOld, withOld, 2, false) == 0 : "pre-NTP pages never resurface";
+        java.util.List<String> redir = java.util.Arrays.asList("about:blank", "http://example.com", "https://example.com/");
+        assert BrowserTabGestures.computeBackSteps(redir, redir, 2, false) == 0 : "http->https redirect skipped to Home";
+        java.util.List<String> twoPages = java.util.Arrays.asList("https://a.com/", "https://b.com/");
+        assert BrowserTabGestures.computeBackSteps(twoPages, twoPages, 1, false) == -1 : "normal back goes 1 step";
     }
 
     static void wiring() throws Exception {

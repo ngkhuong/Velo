@@ -29,7 +29,7 @@ final class BrowserPageTools {
         }
         final String url = cur.url;
         if (VeloGemini.isSensitive(url)) {
-            Toast.makeText(ui, "Velo không gửi trang ngân hàng, thanh toán hay đăng nhập tới Gemini",
+            Toast.makeText(ui, "K34 không gửi trang ngân hàng, thanh toán hay đăng nhập tới Gemini",
                     Toast.LENGTH_LONG).show();
             return;
         }

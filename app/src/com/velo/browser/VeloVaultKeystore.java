@@ -345,7 +345,7 @@ public final class VeloVaultKeystore {
     private static void biometricPrompt(final Activity act, final Cipher cipher, String reason,
                                         final CipherCallback cb) {
         BiometricPrompt.Builder b = new BiometricPrompt.Builder(act)
-                .setTitle("Kho mật khẩu Velo")
+                .setTitle("Kho mật khẩu K34")
                 .setSubtitle(reason);
         if (Build.VERSION.SDK_INT >= 30) {
             b.setAllowedAuthenticators(android.hardware.biometrics.BiometricManager.Authenticators.BIOMETRIC_STRONG
@@ -388,7 +388,7 @@ public final class VeloVaultKeystore {
     @SuppressWarnings("deprecation")
     private static void confirmKeyguard(Activity act, String reason, Runnable onOk, CipherCallback cb) {
         KeyguardManager km = (KeyguardManager) act.getSystemService(Context.KEYGUARD_SERVICE);
-        Intent i = km != null ? km.createConfirmDeviceCredentialIntent("Kho mật khẩu Velo", reason) : null;
+        Intent i = km != null ? km.createConfirmDeviceCredentialIntent("Kho mật khẩu K34", reason) : null;
         if (i == null) {
             cb.onError("Máy chưa đặt khoá màn hình", false);
             return;

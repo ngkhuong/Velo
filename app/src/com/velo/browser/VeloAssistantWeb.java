@@ -1229,7 +1229,7 @@ public final class VeloAssistantWeb {
         java.text.SimpleDateFormat f = new java.text.SimpleDateFormat("HH:mm dd/MM/yyyy", Locale.ROOT);
         f.setTimeZone(VeloAssistant.VN_TIME);
         String label = kind == NEWS ? " tin" : kind == LIVE ? " nguồn dữ liệu trực tuyến" : " nguồn web";
-        b.append("[DỮ LIỆU TRA CỨU THỰC TẾ — Velo vừa đọc ").append(docs.size()).append(label)
+        b.append("[DỮ LIỆU TRA CỨU THỰC TẾ — K34 vừa đọc ").append(docs.size()).append(label)
                 .append(" lúc ").append(f.format(new java.util.Date(nowMs))).append("]\n\n");
         int n = 0;
         for (Doc d : docs) {

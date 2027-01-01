@@ -27,7 +27,7 @@ public final class VeloAssistantTile extends TileService {
         Tile t = getQsTile();
         if (t != null) {
             t.setState(Tile.STATE_INACTIVE);
-            t.setLabel("Trợ lý Velo");
+            t.setLabel("Trợ lý K34");
             if (Build.VERSION.SDK_INT >= 29) {
                 t.setSubtitle("Chạm để nói");
             }
@@ -68,7 +68,7 @@ public final class VeloAssistantTile extends TileService {
     /** Pins a "Trợ lý Velo" icon on the home screen (one tap → talk). */
     public static void requestPinShortcut(Context ctx) {
         if (Build.VERSION.SDK_INT < 26) {
-            Toast.makeText(ctx, "Giữ biểu tượng Velo › Trợ lý Velo, rồi kéo ra màn hình chính", Toast.LENGTH_LONG).show();
+            Toast.makeText(ctx, "Giữ biểu tượng K34 › Trợ lý K34, rồi kéo ra màn hình chính", Toast.LENGTH_LONG).show();
             return;
         }
         try {
@@ -79,8 +79,8 @@ public final class VeloAssistantTile extends TileService {
             }
             Intent i = voiceIntent(ctx);
             ShortcutInfo info = new ShortcutInfo.Builder(ctx, SHORTCUT_ID)
-                    .setShortLabel("Velo AI")
-                    .setLongLabel("Trợ lý Velo")
+                    .setShortLabel("K34 AI")
+                    .setLongLabel("Trợ lý K34")
                     .setIcon(Icon.createWithResource(ctx, ctx.getResources().getIdentifier("velo_assistant_shortcut", "drawable", ctx.getPackageName())))
                     .setIntent(i)
                     .build();

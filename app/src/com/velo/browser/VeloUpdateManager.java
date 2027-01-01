@@ -430,44 +430,10 @@ public final class VeloUpdateManager {
     }
 
     public static void checkForUpdatesInteractive(final Activity act) {
-        if (act == null || act.isFinishing()) {
-            return;
+        // OTA updates disabled in this personal K34 build.
+        if (act != null) {
+            VeloUpdateJob.cancel(act.getApplicationContext());
         }
-        final String curVer = getCurrentInstalledVersion(act);
-        Toast.makeText(act, "Đang kiểm tra bản cập nhật từ GitHub...", Toast.LENGTH_SHORT).show();
-        final Handler ui = new Handler(Looper.getMainLooper());
-
-        Thread t = VeloExecutors.newThread("VeloOtaCheck", new Runnable() {
-            @Override
-            public void run() {
-                try {
-                    Process.setThreadPriority(Process.THREAD_PRIORITY_BACKGROUND);
-                } catch (RuntimeException e) {
-                    VeloLog.w(TAG, "Thread priority skipped", e);
-                }
-                final ReleaseInfo info = fetchLatestReleaseSync(curVer);
-                ui.post(new Runnable() {
-                    @Override
-                    public void run() {
-                        if (act.isFinishing()) {
-                            return;
-                        }
-                        if (info == null) {
-                            Toast.makeText(act, "Không thể kết nối GitHub để kiểm tra cập nhật", Toast.LENGTH_SHORT).show();
-                            return;
-                        }
-                        if (!info.hasUpdate || TextUtils.isEmpty(info.downloadUrl)) {
-                            Toast.makeText(act, "Bạn đang dùng phiên bản mới nhất (v" + normalizeVersion(curVer) + ")",
-                                    Toast.LENGTH_SHORT).show();
-                            return;
-                        }
-                        showUpdateAvailableDialog(act, curVer, info);
-                    }
-                });
-            }
-        });
-        t.setDaemon(true);
-        t.start();
     }
 
     private static ReleaseInfo fetchLatestReleaseSync(String currentVersion) {
@@ -547,47 +513,9 @@ public final class VeloUpdateManager {
         return !v.equals(normalizeVersion(skippedVersion)) && !v.equals(normalizeVersion(notifiedVersion));
     }
 
-    /** (1.3.9) From {@link VeloUpdateJob}, on a background thread: Velo is usually closed now. */
+    /** Background OTA checks are disabled in this personal K34 build. */
     static void checkInBackground(Context app) {
-        ReleaseInfo info = fetchLatestReleaseSync(getCurrentInstalledVersion(app));
-        android.content.SharedPreferences p = app.getSharedPreferences(OTA_PREFS, Context.MODE_PRIVATE);
-        if (info == null || !info.hasUpdate || TextUtils.isEmpty(info.downloadUrl)
-                || !shouldNotify(info.version, p.getString(KEY_SKIPPED_VERSION, ""), p.getString(KEY_NOTIFIED_VERSION, ""))) {
-            return;
-        }
-        android.app.NotificationManager nm =
-                (android.app.NotificationManager) app.getSystemService(Context.NOTIFICATION_SERVICE);
-        if (nm == null || !nm.areNotificationsEnabled()) {
-            return; // not marked as told: it comes once the user allows notifications
-        }
-        android.app.Notification.Builder b;
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            android.app.NotificationChannel ch = new android.app.NotificationChannel(CHANNEL_UPDATES,
-                    "Bản cập nhật Velo", android.app.NotificationManager.IMPORTANCE_DEFAULT);
-            ch.setDescription("Báo khi có phiên bản Velo mới");
-            nm.createNotificationChannel(ch);
-            b = new android.app.Notification.Builder(app, CHANNEL_UPDATES);
-        } else {
-            b = new android.app.Notification.Builder(app);
-        }
-        Intent open = new Intent(app, VeloBrowserActivity.class).putExtra(EXTRA_SHOW_UPDATE, true)
-                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-        String notes = releaseNotesToPlain(info.releaseNotes);
-        String text = "Chạm để xem và cập nhật";
-        b.setSmallIcon(android.R.drawable.stat_sys_download_done)
-                .setContentTitle("Đã có Velo " + info.version)
-                .setContentText(text)
-                .setStyle(new android.app.Notification.BigTextStyle().bigText(notes.isEmpty() ? text
-                        : (notes.length() > 400 ? notes.substring(0, 400) + "…" : notes)))
-                .setAutoCancel(true)
-                .setContentIntent(android.app.PendingIntent.getActivity(app, NOTIF_UPDATE, open,
-                        android.app.PendingIntent.FLAG_UPDATE_CURRENT | android.app.PendingIntent.FLAG_IMMUTABLE));
-        try {
-            nm.notify(NOTIF_UPDATE, b.build());
-            p.edit().putString(KEY_NOTIFIED_VERSION, info.version).apply();
-        } catch (RuntimeException e) {
-            VeloLog.w(TAG, "update notification skipped", e);
-        }
+        VeloUpdateJob.cancel(app);
     }
 
     /** Android 13+: without this permission no update notification can appear. Asked once, never again. */
@@ -598,79 +526,11 @@ public final class VeloUpdateManager {
         }
     }
 
-    /** Quietly checks GitHub (rate limited) and shows the update popup when a newer version exists. */
+    /** Automatic OTA checks are disabled in this personal K34 build. */
     public static void autoCheckForUpdates(final Activity act) {
-        if (act == null || act.isFinishing()) {
-            return;
+        if (act != null) {
+            VeloUpdateJob.cancel(act.getApplicationContext());
         }
-        final android.content.SharedPreferences p = act.getSharedPreferences(OTA_PREFS, Context.MODE_PRIVATE);
-        Intent why = act.getIntent();
-        if (why != null && why.getBooleanExtra(EXTRA_SHOW_UPDATE, false)) {
-            why.removeExtra(EXTRA_SHOW_UPDATE); // once: the same intent comes back when the activity is rebuilt
-            if ((why.getFlags() & Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) == 0) { // nor from the recents list
-                checkForUpdatesInteractive(act);
-                return;
-            }
-        }
-        VeloUpdateJob.schedule(act.getApplicationContext());
-        askForNotificationsOnce(act, p);
-        long now = System.currentTimeMillis();
-        long last = p.getLong(KEY_LAST_AUTO_CHECK, 0L);
-        if (now >= last && now - last < AUTO_CHECK_INTERVAL_MS) {
-            return;
-        }
-        long lastFail = p.getLong(KEY_LAST_AUTO_FAIL, 0L);
-        if (now >= lastFail && now - lastFail < AUTO_RETRY_AFTER_FAIL_MS) {
-            return; // offline or GitHub rate limit: don't hit the network on every return to the app
-        }
-        if (!AUTO_CHECK_BUSY.compareAndSet(false, true)) {
-            return;
-        }
-        final String curVer = getCurrentInstalledVersion(act);
-        final Handler ui = new Handler(Looper.getMainLooper());
-        Thread t = VeloExecutors.newThread("VeloOtaAutoCheck", new Runnable() {
-            @Override
-            public void run() {
-                try {
-                    Process.setThreadPriority(Process.THREAD_PRIORITY_BACKGROUND);
-                } catch (RuntimeException e) {
-                    VeloLog.w(TAG, "Thread priority skipped", e);
-                }
-                final ReleaseInfo info;
-                try {
-                    info = fetchLatestReleaseSync(curVer);
-                } finally {
-                    AUTO_CHECK_BUSY.set(false);
-                }
-                if (info == null) {
-                    // Offline / rate limited: retry after a short pause, not on every onResume.
-                    p.edit().putLong(KEY_LAST_AUTO_FAIL, System.currentTimeMillis()).apply();
-                    return;
-                }
-                p.edit().putLong(KEY_LAST_AUTO_CHECK, System.currentTimeMillis()).apply();
-                if (!info.hasUpdate || TextUtils.isEmpty(info.downloadUrl)) {
-                    return;
-                }
-                if (!shouldPromptAutomatically(info.version, p.getString(KEY_SKIPPED_VERSION, ""),
-                        p.getString(KEY_LAST_PROMPT_VERSION, ""), p.getLong(KEY_LAST_PROMPT_MS, 0L),
-                        System.currentTimeMillis())) {
-                    return;
-                }
-                ui.post(new Runnable() {
-                    @Override
-                    public void run() {
-                        if (act.isFinishing() || (Build.VERSION.SDK_INT >= 17 && act.isDestroyed())) {
-                            return;
-                        }
-                        p.edit().putString(KEY_LAST_PROMPT_VERSION, info.version)
-                                .putLong(KEY_LAST_PROMPT_MS, System.currentTimeMillis()).apply();
-                        showUpdateAvailableDialog(act, curVer, info);
-                    }
-                });
-            }
-        });
-        t.setDaemon(true);
-        t.start();
     }
 
     /** GitHub release notes (Markdown) as plain bullet text for the popup. */
@@ -773,7 +633,7 @@ public final class VeloUpdateManager {
         int pad = VeloTheme.dp(act, 22);
         body.setPadding(pad, VeloTheme.dp(act, 18), pad, VeloTheme.dp(act, 16));
 
-        TextView title = VeloTheme.text(act, "Velo v" + info.version + " đã sẵn sàng", 20f,
+        TextView title = VeloTheme.text(act, "K34 v" + info.version + " đã sẵn sàng", 20f,
                 VeloTheme.textPrimary(act, false), true);
         title.setGravity(android.view.Gravity.CENTER);
         body.addView(title, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT,
@@ -914,7 +774,7 @@ public final class VeloUpdateManager {
         box.setPadding(pad, VeloTheme.dp(act, 16), pad, VeloTheme.dp(act, 8));
 
         final TextView statusTv = VeloTheme.text(act,
-                "Đang tải Velo v" + info.version + " từ GitHub...",
+                "Đang tải K34 v" + info.version + " từ GitHub...",
                 13.5f, VeloTheme.textPrimary(act, false), false);
         box.addView(statusTv);
 
@@ -1080,7 +940,7 @@ public final class VeloUpdateManager {
             pendingInstallApk = apkFile;
             new AlertDialog.Builder(act)
                     .setTitle("Cấp quyền cài đặt cập nhật")
-                    .setMessage("Android yêu cầu cho phép Velo cài đặt gói cập nhật từ nguồn này một lần duy nhất. Bật công tắc rồi quay lại để cài đặt tự động.")
+                    .setMessage("Android yêu cầu cho phép K34 cài đặt gói cập nhật từ nguồn này một lần duy nhất. Bật công tắc rồi quay lại để cài đặt tự động.")
                     .setPositiveButton("Mở cài đặt quyền", new DialogInterface.OnClickListener() {
                         @Override
                         public void onClick(DialogInterface d, int w) {

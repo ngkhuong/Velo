@@ -162,7 +162,7 @@ public final class VeloBookmarkBackup {
     }
 
     public static String fileName(long nowMs) {
-        return "velo-bookmarks-" + new java.text.SimpleDateFormat("yyyyMMdd", Locale.US).format(new java.util.Date(nowMs))
+        return "k34-bookmarks-" + new java.text.SimpleDateFormat("yyyyMMdd", Locale.US).format(new java.util.Date(nowMs))
                 + ".html";
     }
 

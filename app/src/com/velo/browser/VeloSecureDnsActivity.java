@@ -398,7 +398,7 @@ public class VeloSecureDnsActivity extends Activity {
             activateOrRequestVpn();
             return;
         }
-        statusTv.setText("Đang kiểm tra đường DNS thực tế của Velo qua " + ep.label + "...");
+        statusTv.setText("Đang kiểm tra đường DNS thực tế của K34 qua " + ep.label + "...");
         VeloExecutors.net(new Runnable() {
             @Override
             public void run() {
@@ -425,7 +425,7 @@ public class VeloSecureDnsActivity extends Activity {
                     @Override
                     public void run() {
                         if (viaTunnel && finalIp != null) {
-                            statusTv.setText("Đang hoạt động: truy vấn của Velo được mã hóa qua " + ep.label
+                            statusTv.setText("Đang hoạt động: truy vấn của K34 được mã hóa qua " + ep.label
                                     + " (vnexpress.net -> " + finalIp + ", " + dt + " ms).");
                         } else if (viaTunnel) {
                             statusTv.setText("Đường hầm DNS có trả lời nhưng " + ep.label

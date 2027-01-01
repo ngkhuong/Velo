@@ -482,4 +482,117 @@ final class BrowserTabGestures {
         sheet.show();
         return true;
     }
+
+    /** Computes the negative back-step count for {@code cur}, or 0 when Back should return straight to Home. */
+    static int backStepsFor(BrowserTab cur) {
+        if (cur == null || cur.webView == null) {
+            return 0;
+        }
+        android.webkit.WebBackForwardList list;
+        try {
+            list = cur.webView.copyBackForwardList();
+        } catch (RuntimeException e) {
+            return cur.webView.canGoBack() ? -1 : 0;
+        }
+        if (list == null || list.getSize() <= 1 || list.getCurrentIndex() <= 0) {
+            return 0;
+        }
+        int sz = list.getSize();
+        int idx = list.getCurrentIndex();
+        List<String> urls = new ArrayList<String>(sz);
+        List<String> origs = new ArrayList<String>(sz);
+        for (int i = 0; i < sz; i++) {
+            android.webkit.WebHistoryItem item = list.getItemAtIndex(i);
+            urls.add(item != null ? item.getUrl() : null);
+            origs.add(item != null ? item.getOriginalUrl() : null);
+        }
+        String curUrl = urls.get(idx);
+        long now = android.os.SystemClock.uptimeMillis();
+        boolean rapidRepeat = cur.lastBackAtMs > 0L && (now - cur.lastBackAtMs) < 1600L
+                && curUrl != null && normUrlForBack(curUrl).equals(normUrlForBack(cur.lastBackFromUrl));
+        int steps = computeBackSteps(urls, origs, idx, rapidRepeat);
+        cur.lastBackAtMs = steps < 0 ? now : 0L;
+        cur.lastBackFromUrl = steps < 0 ? curUrl : null;
+        return steps;
+    }
+
+    static boolean isBlankOrHomeUrl(String u) {
+        if (u == null) {
+            return true;
+        }
+        String t = u.trim();
+        return t.isEmpty() || t.startsWith("about:") || t.startsWith("velo://newtab");
+    }
+
+    static String normUrlForBack(String u) {
+        if (u == null) {
+            return "";
+        }
+        String s = u.trim();
+        if (s.startsWith("https://")) {
+            s = s.substring(8);
+        } else if (s.startsWith("http://")) {
+            s = s.substring(7);
+        }
+        int hash = s.indexOf('#');
+        if (hash >= 0) {
+            s = s.substring(0, hash);
+        }
+        while (s.endsWith("/")) {
+            s = s.substring(0, s.length() - 1);
+        }
+        return s.toLowerCase(java.util.Locale.ROOT);
+    }
+
+    private static boolean sameBackEntry(String u, String o, String curUrl, String curOrig) {
+        String nu = normUrlForBack(u);
+        String nc = normUrlForBack(curUrl);
+        if (!nu.isEmpty() && nu.equals(nc)) {
+            return true;
+        }
+        if (curOrig != null) {
+            String nco = normUrlForBack(curOrig);
+            if (!nco.isEmpty() && nu.equals(nco)) {
+                return true;
+            }
+        }
+        if (o != null) {
+            String no = normUrlForBack(o);
+            if (!no.isEmpty() && no.equals(nc)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Pure back-navigation resolver (unit-tested): returns a negative step count (e.g. -1, -2) to jump
+     * over redirects / duplicate history entries, or 0 when Back should return directly to the Home page
+     * (e.g. at the first page of a tab, or immediately after a parked about:blank Home boundary).
+     */
+    static int computeBackSteps(List<String> urls, List<String> origUrls, int currentIndex, boolean rapidRepeatFromSameUrl) {
+        if (urls == null || currentIndex <= 0 || currentIndex >= urls.size()) {
+            return 0;
+        }
+        String curUrl = urls.get(currentIndex);
+        if (isBlankOrHomeUrl(curUrl)) {
+            return 0;
+        }
+        String curOrig = (origUrls != null && currentIndex < origUrls.size()) ? origUrls.get(currentIndex) : null;
+        for (int i = currentIndex - 1; i >= 0; i--) {
+            String u = urls.get(i);
+            if (isBlankOrHomeUrl(u)) {
+                return 0; // parked Home/NTP boundary: return straight to Home in one back press
+            }
+            String o = (origUrls != null && i < origUrls.size()) ? origUrls.get(i) : null;
+            if (sameBackEntry(u, o, curUrl, curOrig)) {
+                continue; // skip redirect or duplicate entry
+            }
+            if (rapidRepeatFromSameUrl && i == currentIndex - 1) {
+                continue; // previous site bounced back immediately: skip the trapping entry
+            }
+            return i - currentIndex;
+        }
+        return 0;
+    }
 }

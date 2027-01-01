@@ -87,7 +87,6 @@ public class Velo115FeaturesTest {
                 "VeloConfig.setYoutubeAppMode(", "VeloConfig.setVideoBarEnabled(", "VeloConfig.setBgPlayEnabled(",
                 "VeloConfig.setBlockPopupsEnabled(", "VeloConfig.setBlockAutoRedirectsEnabled(",
                 "VeloShieldsActivity.launch(", "VeloSecureDnsActivity.launch(", "VeloDownloadsActivity.launch(",
-                "VeloUpdateManager.checkForUpdatesInteractive(",
                 "VeloGoogleSyncActivity.launch(", "VeloVaultActivity.launch(", "VeloDefaultBrowser.request("}) {
             assert set.contains(call) : "missing " + call;
         }

@@ -174,7 +174,7 @@ public final class VeloGeminiSheet {
                 .setTitle("Gửi trang tới Gemini?")
                 .setMessage("Nội dung trang đang xem sẽ được gửi tới Google Gemini để tóm tắt và trả lời câu hỏi. "
                         + "Với key miễn phí, Google có thể dùng dữ liệu này để cải thiện sản phẩm.\n\n"
-                        + "Velo không gửi gì khi bạn chưa bấm, không gửi từ tab ẩn danh, trang ngân hàng hay trang "
+                        + "K34 không gửi gì khi bạn chưa bấm, không gửi từ tab ẩn danh, trang ngân hàng hay trang "
                         + "đăng nhập.")
                 .setPositiveButton("Đồng ý", new DialogInterface.OnClickListener() {
                     @Override
@@ -194,10 +194,10 @@ public final class VeloGeminiSheet {
         LinearLayout sheet = sheetRoot(act);
         sheet.addView(header(act, "Kết nối Gemini", "Miễn phí bằng tài khoản Google của bạn"));
         TextView body = VeloTheme.text(act,
-                "1. Mở Google AI Studio (đã đăng nhập sẵn trong Velo).\n"
+                "1. Mở Google AI Studio (đã đăng nhập sẵn trong K34).\n"
                         + "2. Bấm \"Create API key\" rồi bấm Sao chép.\n"
-                        + "3. Quay lại Velo: key được nhận tự động.\n\n"
-                        + "Key được mã hóa trên máy. Velo không dùng cookie đăng nhập Google cho AI.",
+                        + "3. Quay lại K34: key được nhận tự động.\n\n"
+                        + "Key được mã hóa trên máy. K34 không dùng cookie đăng nhập Google cho AI.",
                 13.5f, VeloTheme.textSecondary(act, false), false);
         body.setLineSpacing(0f, 1.25f);
         body.setPadding(0, VeloTheme.dp(act, 10), 0, VeloTheme.dp(act, 6));
@@ -300,7 +300,7 @@ public final class VeloGeminiSheet {
                     public void run() {
                         if (err == null) {
                             clearClipboardIfKey(app, key);
-                            Toast.makeText(app, "Đã kết nối Gemini. Gọi Trợ lý Velo hoặc mở menu › Hỏi về trang.",
+                            Toast.makeText(app, "Đã kết nối Gemini. Gọi Trợ lý K34 hoặc mở menu › Hỏi về trang.",
                                     Toast.LENGTH_LONG).show();
                             if (onConnected != null) {
                                 onConnected.run();

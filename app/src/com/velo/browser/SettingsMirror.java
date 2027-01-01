@@ -95,7 +95,7 @@ final class SettingsMirror extends View {
         zone.setPathEffect(new android.graphics.DashPathEffect(new float[]{4f * d, 3f * d}, 0f));
         slop = android.view.ViewConfiguration.get(ctx).getScaledTouchSlop();
         setClickable(true);
-        setContentDescription("Xem trước giao diện Velo");
+        setContentDescription("Xem trước giao diện K34");
         setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_YES);
     }
 

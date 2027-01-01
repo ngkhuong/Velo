@@ -146,7 +146,7 @@ public class VeloSettingsActivity extends Activity implements SettingsKit.Drawer
             if (locationSwitch != null) {
                 locationSwitch.setChecked(false);
             }
-            Toast.makeText(this, "Chưa có quyền vị trí. Có thể cấp trong Cài đặt máy › Ứng dụng › Velo",
+            Toast.makeText(this, "Chưa có quyền vị trí. Có thể cấp trong Cài đặt máy › Ứng dụng › K34",
                     Toast.LENGTH_LONG).show();
         }
         locationSwitch = null;
@@ -290,7 +290,6 @@ public class VeloSettingsActivity extends Activity implements SettingsKit.Drawer
     @Override
     protected void onResume() {
         super.onResume();
-        VeloUpdateManager.resumePendingInstallIfPermitted(this);
         // Coming back from Google / Vault / DNS / default-app screens: refresh their status lines
         // in place, so the open drawer and the scroll position stay where they were.
         for (Runnable r : heroRefreshers) {
@@ -361,8 +360,8 @@ public class VeloSettingsActivity extends Activity implements SettingsKit.Drawer
         emptyView.setVisibility(View.GONE);
         body.addView(emptyView);
 
-        TextView about = VeloTheme.text(this, "Velo " + VeloUpdateManager.getCurrentInstalledVersion(this)
-                + " • com.velo.browser", 12f, VeloTheme.textSecondary(this, incognito), false);
+        TextView about = VeloTheme.text(this, "K34 Browser " + VeloUpdateManager.getCurrentInstalledVersion(this),
+                12f, VeloTheme.textSecondary(this, incognito), false);
         about.setGravity(Gravity.CENTER);
         about.setPadding(0, dp(22), 0, dp(4));
         body.addView(about);
@@ -529,13 +528,10 @@ public class VeloSettingsActivity extends Activity implements SettingsKit.Drawer
         LinearLayout row = new LinearLayout(this);
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.CENTER_VERTICAL);
-        ImageView mark = new ImageView(this);
-        int wmTop = VeloTheme.textPrimary(this, incognito);
-        mark.setImageDrawable(VeloWordmark.drawable(this, wmTop, PageTint.blend(wmTop, acc, 0.45f)));
-        mark.setScaleType(ImageView.ScaleType.FIT_START);
-        mark.setContentDescription("Velo");
-        int markH = dp(22);
-        row.addView(mark, new LinearLayout.LayoutParams(Math.round(markH * VeloWordmark.aspect(this)), markH));
+        TextView brand = VeloTheme.text(this, "K34", 22f, VeloTheme.textPrimary(this, incognito), true);
+        brand.setTypeface(android.graphics.Typeface.create("sans-serif", android.graphics.Typeface.BOLD));
+        brand.setLetterSpacing(0.06f);
+        row.addView(brand);
         TextView ver = VeloTheme.text(this, "v" + VeloUpdateManager.getCurrentInstalledVersion(this), 11.5f, acc, true);
         ver.setPadding(dp(8), dp(4), dp(8), dp(4));
         ver.setBackground(VeloTheme.panel(this, VeloTheme.accentSoft(this, incognito), 10f, 0, 0));
@@ -547,7 +543,7 @@ public class VeloSettingsActivity extends Activity implements SettingsKit.Drawer
 
         TextView hint = VeloTheme.text(this, incognito
                         ? "Đang ẩn danh: tài khoản, mật khẩu và trình duyệt mặc định chỉnh ở tab thường."
-                        : "Gương bên cạnh là Velo của bạn. Kéo thanh trong gương lên/xuống hoặc chạm vào gương để đổi vị trí thanh.",
+                        : "Gương bên cạnh là K34 của bạn. Kéo thanh trong gương lên/xuống hoặc chạm vào gương để đổi vị trí thanh.",
                 12.5f, VeloTheme.textSecondary(this, incognito), false);
         hint.setPadding(0, dp(10), dp(6), 0);
         hint.setLineSpacing(dp(1.5f), 1f);
@@ -573,14 +569,6 @@ public class VeloSettingsActivity extends Activity implements SettingsKit.Drawer
             });
             col.addView(def, chipLp(12));
         }
-        TextView upd = heroChip(VeloIcons.REFRESH, "Kiểm tra cập nhật");
-        upd.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                VeloUpdateManager.checkForUpdatesInteractive(VeloSettingsActivity.this);
-            }
-        });
-        col.addView(upd, chipLp(incognito ? 12 : 8));
         card.addView(col, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
 
         mirror = new SettingsMirror(this, acc);
@@ -871,37 +859,37 @@ public class VeloSettingsActivity extends Activity implements SettingsKit.Drawer
                         }
                     });
             // 1.2.3 Trợ lý Velo
-            final TextView asSub = link(gAccount, VeloIcons.ASSISTANT, "Trợ lý Velo", VeloAssistant.statusLine(this),
+            final TextView asSub = link(gAccount, VeloIcons.ASSISTANT, "Trợ lý K34", VeloAssistant.statusLine(this),
                     new View.OnClickListener() {
                         @Override
                         public void onClick(View v) {
                             VeloAssistantActivity.launch(a, false);
                         }
                     });
-            link(gAccount, VeloIcons.SETTINGS, "Đặt Velo làm trợ lý mặc định",
-                    "Giữ nút Home / nút nguồn hoặc vuốt từ góc dưới màn hình để gọi Velo ở bất cứ đâu",
+            link(gAccount, VeloIcons.SETTINGS, "Đặt K34 làm trợ lý mặc định",
+                    "Giữ nút Home / nút nguồn hoặc vuốt từ góc dưới màn hình để gọi K34 ở bất cứ đâu",
                     new View.OnClickListener() {
                         @Override
                         public void onClick(View v) {
                             VeloAssistant.openAssistantSettings(a);
                         }
                     });
-            link(gAccount, VeloIcons.HOME, "Thêm Trợ lý Velo ra màn hình chính",
-                    "Một chạm là nói chuyện. Cũng có ô \"Trợ lý Velo\" trong Cài đặt nhanh (kéo thanh thông báo)",
+            link(gAccount, VeloIcons.HOME, "Thêm Trợ lý K34 ra màn hình chính",
+                    "Một chạm là nói chuyện. Cũng có ô \"Trợ lý K34\" trong Cài đặt nhanh (kéo thanh thông báo)",
                     new View.OnClickListener() {
                         @Override
                         public void onClick(View v) {
                             VeloAssistantTile.requestPinShortcut(a);
                         }
                     });
-            toggle(gAccount, "Trò chuyện liên tục", "Hỏi bằng giọng nói: Velo trả lời xong sẽ nghe tiếp, đến khi bạn im lặng hoặc nói \"thôi\".",
+            toggle(gAccount, "Trò chuyện liên tục", "Hỏi bằng giọng nói: K34 trả lời xong sẽ nghe tiếp, đến khi bạn im lặng hoặc nói \"thôi\".",
                     VeloAssistant.isContinuous(this), new CompoundButton.OnCheckedChangeListener() {
                         @Override
                         public void onCheckedChanged(CompoundButton b, boolean checked) {
                             VeloAssistant.setContinuous(a, checked);
                         }
                     });
-            toggle(gAccount, "Tự đọc câu trả lời", "Khi bạn hỏi bằng giọng nói, Velo đọc to câu trả lời.",
+            toggle(gAccount, "Tự đọc câu trả lời", "Khi bạn hỏi bằng giọng nói, K34 đọc to câu trả lời.",
                     VeloAssistant.isAutoSpeak(this), new CompoundButton.OnCheckedChangeListener() {
                         @Override
                         public void onCheckedChanged(CompoundButton b, boolean checked) {
@@ -928,7 +916,7 @@ public class VeloSettingsActivity extends Activity implements SettingsKit.Drawer
                             VeloAssistant.setLocationOn(a, checked);
                         }
                     });
-            choice(gAccount, "Phong cách trả lời", "Chọn cá tính cho Trợ lý Velo (Chuẩn mực, Dễ thương, Giang hồ, Cà khịa). Cả 4 chế độ đều giữ chuẩn nguyên tắc thông tin chính xác 100%, không bịa số liệu.",
+            choice(gAccount, "Phong cách trả lời", "Chọn cá tính cho Trợ lý K34 (Chuẩn mực, Dễ thương, Giang hồ, Cà khịa). Cả 4 chế độ đều giữ chuẩn nguyên tắc thông tin chính xác 100%, không bịa số liệu.",
                     VeloAssistant.STYLE_LABELS, new SettingsKit.Chips(this, incognito,
                             VeloAssistant.STYLE_LABELS, VeloAssistant.getAnswerStyle(this), new SettingsKit.OnPick() {
                                 @Override
@@ -1156,7 +1144,7 @@ public class VeloSettingsActivity extends Activity implements SettingsKit.Drawer
                     }
                 });
         final TextView[] dspSubRef = {null};
-        dspSubRef[0] = link(gVideo, VeloIcons.EQ, "Âm thanh Velo (XEQ)", VeloAudioDsp.summaryLine(this),
+        dspSubRef[0] = link(gVideo, VeloIcons.EQ, "Âm thanh K34 (XEQ)", VeloAudioDsp.summaryLine(this),
                 new View.OnClickListener() {
                     @Override
                     public void onClick(View v) {
@@ -1190,7 +1178,7 @@ public class VeloSettingsActivity extends Activity implements SettingsKit.Drawer
                     }
                 });
         toggle(gPrivacy, "Khoá tab ẩn danh", IncognitoLock.isDeviceSecure(this)
-                        ? "Mở tab ẩn danh bằng vân tay, khuôn mặt hoặc mã khoá máy. Rời Velo quá 30 giây sẽ khoá lại."
+                        ? "Mở tab ẩn danh bằng vân tay, khuôn mặt hoặc mã khoá máy. Rời K34 quá 30 giây sẽ khoá lại."
                         : "Cần đặt khoá màn hình của máy (vân tay, khuôn mặt, mã PIN) để dùng.",
                 IncognitoLock.isEnabled(this), new CompoundButton.OnCheckedChangeListener() {
                     @Override
@@ -1238,7 +1226,7 @@ public class VeloSettingsActivity extends Activity implements SettingsKit.Drawer
                             VeloClearData.show(a, false, null);
                         }
                     });
-            choice(gPrivacy, "Xoá dữ liệu khi thoát", "Khi đóng hẳn Velo (thoát hoặc vuốt khỏi đa nhiệm). Tab đang mở luôn được giữ.", VeloClearData.EXIT_LABELS,
+            choice(gPrivacy, "Xoá dữ liệu khi thoát", "Khi đóng hẳn K34 (thoát hoặc vuốt khỏi đa nhiệm). Tab đang mở luôn được giữ.", VeloClearData.EXIT_LABELS,
                     new SettingsKit.Segmented(this, incognito, VeloClearData.EXIT_LABELS, VeloClearData.exitMode(this),
                             new SettingsKit.OnPick() {
                                 @Override
@@ -1311,17 +1299,10 @@ public class VeloSettingsActivity extends Activity implements SettingsKit.Drawer
             public void onClick(View v) {
                 android.content.ClipboardManager cm = (android.content.ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
                 if (cm != null) {
-                    cm.setPrimaryClip(android.content.ClipData.newPlainText("Velo",
-                            "Velo v" + VeloUpdateManager.getCurrentInstalledVersion(a) + " · mở app: " + VeloStartupStats.summary(a)));
+                    cm.setPrimaryClip(android.content.ClipData.newPlainText("K34",
+                            "K34 v" + VeloUpdateManager.getCurrentInstalledVersion(a) + " · mở app: " + VeloStartupStats.summary(a)));
                     android.widget.Toast.makeText(a, "Đã chép số đo", android.widget.Toast.LENGTH_SHORT).show();
                 }
-            }
-        });
-        link(gApp, VeloIcons.REFRESH, "Cập nhật ứng dụng", "Đang dùng v" + VeloUpdateManager.getCurrentInstalledVersion(this)
-                + " • chạm để kiểm tra bản mới", new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                VeloUpdateManager.checkForUpdatesInteractive(a);
             }
         });
 
@@ -1377,7 +1358,7 @@ public class VeloSettingsActivity extends Activity implements SettingsKit.Drawer
         row.addView(tank, tlp);
         d.addRow(row);
         toggle(d, "Tự dọn thông minh",
-                "Khi Velo chạy nền (tối đa 12 giờ/lần): xoá tệp tạm, làm trống bộ nhớ đệm khi vượt giới hạn "
+                "Khi K34 chạy nền (tối đa 12 giờ/lần): xoá tệp tạm, làm trống bộ nhớ đệm khi vượt giới hạn "
                         + "theo dung lượng trống của máy, xoá dữ liệu lớn của trang đã 45 ngày không mở. "
                         + "Không bao giờ đụng tới đăng nhập, tab đang mở, dấu trang.",
                 VeloCacheJanitor.isEnabled(this), new CompoundButton.OnCheckedChangeListener() {
@@ -1505,7 +1486,7 @@ public class VeloSettingsActivity extends Activity implements SettingsKit.Drawer
         gPrivacy.setSummary(SettingsSpec.summary(2,
                 blocks == 2 ? "Chặn popup & chuyển hướng" : blocks == 1 ? "Chặn một phần" : "Không chặn popup",
                 VeloConfig.isDnsEnabled(this) ? "DNS bảo mật bật" : "DNS thường"));
-        gApp.setSummary(SettingsSpec.summary(2, "Tải xuống, biểu tượng, cập nhật",
+        gApp.setSummary(SettingsSpec.summary(2, "Tải xuống, biểu tượng",
                 "v" + VeloUpdateManager.getCurrentInstalledVersion(this)));
     }
 

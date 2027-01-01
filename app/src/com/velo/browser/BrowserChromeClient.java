@@ -368,7 +368,7 @@ final class BrowserChromeClient extends WebChromeClient {
                             public void run() {
                                 callback.invoke(origin, false, false);
                                 Toast.makeText(ui,
-                                        "Velo chưa được cấp quyền Vị trí", Toast.LENGTH_SHORT).show();
+                                        "K34 chưa được cấp quyền Vị trí", Toast.LENGTH_SHORT).show();
                             }
                         });
                     }
@@ -461,7 +461,7 @@ final class BrowserChromeClient extends WebChromeClient {
                     public void run() {
                         refuse.run();
                         Toast.makeText(ui,
-                                "Velo chưa được cấp quyền Camera / Micro", Toast.LENGTH_SHORT).show();
+                                "K34 chưa được cấp quyền Camera / Micro", Toast.LENGTH_SHORT).show();
                     }
                 });
             }

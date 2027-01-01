@@ -70,7 +70,7 @@ public final class VeloSheets {
         LinearLayout titleCol = new LinearLayout(act);
         titleCol.setOrientation(LinearLayout.VERTICAL);
         titleCol.setPadding(VeloTheme.dp(act, 12), 0, 0, 0);
-        String statusTitle = isNtp ? "Trang Tab mới Velo"
+        String statusTitle = isNtp ? "Trang Tab mới K34"
                 : (isHttps ? "Kết nối an toàn (HTTPS)" : (isLoopback ? "Máy chủ cục bộ (Loopback)" : "Kết nối không mã hóa"));
         titleCol.addView(VeloTheme.text(act, statusTitle, 16f, VeloTheme.textPrimary(act, incognito), true));
         TextView fullUrlTv = VeloTheme.text(act, isNtp ? "velo://newtab" : currentUrl, 12f,

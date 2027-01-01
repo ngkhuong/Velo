@@ -208,10 +208,10 @@ public final class SiteCardMenu {
         return new Hint(HINT_NONE, "", "");
     }
 
-    /** Monogram for the card: first letter of the host without www./m., upper-case; "V" when none. */
+    /** Monogram for the card: first letter of the host without www./m., upper-case; "K" when none. */
     static String monogram(String host) {
         if (host == null) {
-            return "V";
+            return "K";
         }
         String h = host.trim().toLowerCase(Locale.ROOT);
         if (h.startsWith("www.")) {
@@ -225,7 +225,7 @@ public final class SiteCardMenu {
                 return String.valueOf(c).toUpperCase(Locale.ROOT);
             }
         }
-        return "V";
+        return "K";
     }
 
     /** Stable colour for a host that has no page colour yet. */
@@ -393,8 +393,8 @@ public final class SiteCardMenu {
 
             FrameLayout mono = new FrameLayout(ctx);
             mono.setBackground(VeloTheme.panel(ctx, tint, 13f, 0, 0));
-            TextView letter = VeloTheme.text(ctx, st.onWebPage ? monogram(hostName) : "V", 18f,
-                    PageTint.foregroundFor(tint), true);
+            TextView letter = VeloTheme.text(ctx, st.onWebPage ? monogram(hostName) : "K34",
+                    st.onWebPage ? 18f : 13f, PageTint.foregroundFor(tint), true);
             letter.setGravity(Gravity.CENTER);
             mono.addView(letter, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
                     ViewGroup.LayoutParams.MATCH_PARENT));
@@ -403,7 +403,7 @@ public final class SiteCardMenu {
             LinearLayout col = new LinearLayout(ctx);
             col.setOrientation(LinearLayout.VERTICAL);
             col.setPadding(dp(12), 0, 0, 0);
-            String head = st.onWebPage ? hostName : (st.incognito ? "Tab ẩn danh" : "Trang chủ Velo");
+            String head = st.onWebPage ? hostName : (st.incognito ? "Tab ẩn danh" : "Trang chủ K34");
             TextView t1 = VeloTheme.text(ctx, head, 15f, textPri, true);
             t1.setSingleLine(true);
             t1.setEllipsize(TextUtils.TruncateAt.END);

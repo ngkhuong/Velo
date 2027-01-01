@@ -290,7 +290,7 @@ public final class VeloVaultActivity extends Activity {
         final EditText pw1 = field("Mật khẩu chính (tối thiểu " + MIN_MASTER_LEN + " ký tự)", true, null);
         final EditText pw2 = field("Nhập lại mật khẩu chính", true, null);
         TextView warn = para("Quên cả mật khẩu chính lẫn mã khôi phục thì dữ liệu trong kho mất vĩnh viễn — "
-                + "Velo không thể lấy lại.", 13f, 0xFFD93025);
+                + "K34 không thể lấy lại.", 13f, 0xFFD93025);
         warn.setPadding(0, dp(12), 0, 0);
         final ProgressBar pb = spinner();
         final TextView create = button("Tạo kho", true, null);
@@ -697,7 +697,7 @@ public final class VeloVaultActivity extends Activity {
         }
         if (shown == 0) {
             TextView empty = VeloTheme.text(this, all.isEmpty()
-                    ? "Chưa có mật khẩu nào. Velo sẽ hỏi lưu khi bạn đăng nhập trên một trang HTTPS, "
+                    ? "Chưa có mật khẩu nào. K34 sẽ hỏi lưu khi bạn đăng nhập trên một trang HTTPS, "
                     + "hoặc chạm + để thêm, ⋮ để nhập từ tệp CSV."
                     : "Không tìm thấy", 14f, sec(), false);
             empty.setGravity(Gravity.CENTER);

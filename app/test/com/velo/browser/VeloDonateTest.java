@@ -52,10 +52,8 @@ public class VeloDonateTest {
     private static void testSettingsEntry() throws Exception {
         String ntp = new String(Files.readAllBytes(Paths.get(
                 "app/src/com/velo/browser/NewTabPageView.java")), StandardCharsets.UTF_8);
-        int donate = ntp.indexOf("topAccountRow.addView(buildDonateChip(ctx, dark));");
-        int google = ntp.indexOf("topAccountRow.addView(gChip);");
-        assert donate > 0 && google == donate + "topAccountRow.addView(buildDonateChip(ctx, dark));".length() + 9
-                : "donate chip sits right next to the Google chip on the home page";
+        assert !ntp.contains("buildDonateChip") && !ntp.contains("VeloDonate")
+                : "donate chip removed from personal K34 home page";
         String settings = new String(Files.readAllBytes(Paths.get(
                 "app/src/com/velo/browser/VeloSettingsActivity.java")), StandardCharsets.UTF_8);
         assert !settings.contains("VeloDonate") : "no donate entry in Settings";

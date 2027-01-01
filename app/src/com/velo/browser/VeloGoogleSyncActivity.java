@@ -323,7 +323,7 @@ public class VeloGoogleSyncActivity extends Activity {
 
         bodyRef.addView(makeActionCard(VeloIcons.REFRESH,
                 "Khôi phục từ bản sao lưu",
-                "Chọn tệp velo-google-sync.json trên Google Drive để lấy lại lịch sử duyệt web, lịch sử tìm kiếm & dấu trang, rồi đồng bộ tiếp.",
+                "Chọn tệp sao lưu đồng bộ trên Google Drive để lấy lại lịch sử duyệt web, lịch sử tìm kiếm & dấu trang, rồi đồng bộ tiếp.",
                 new View.OnClickListener() {
                     @Override
                     public void onClick(View v) {
@@ -591,7 +591,7 @@ public class VeloGoogleSyncActivity extends Activity {
                 .setMessage("Google đã chặn đăng nhập trong trình duyệt này ở cả hai chế độ.\n\n"
                         + "Sao lưu & khôi phục lịch sử duyệt web, tìm kiếm và dấu trang KHÔNG cần đăng nhập: "
                         + "dùng mục \"Sao lưu lên Google Drive\" bên dưới (Drive dùng sẵn tài khoản Google trên điện thoại).\n\n"
-                        + "Hãy gửi ảnh chụp màn hình lỗi để Velo được sửa tiếp.")
+                        + "Hãy gửi ảnh chụp màn hình lỗi để K34 được sửa tiếp.")
                 .setPositiveButton("Đã hiểu", null)
                 .show();
     }
@@ -658,9 +658,9 @@ public class VeloGoogleSyncActivity extends Activity {
     private void offerDriveSyncSetup() {
         new AlertDialog.Builder(this)
                 .setTitle("Bật đồng bộ qua Google Drive?")
-                .setMessage("Velo lưu lịch sử, dấu trang và lối tắt vào một tệp trong Google Drive của bạn để "
+                .setMessage("K34 lưu lịch sử, dấu trang và lối tắt vào một tệp trong Google Drive của bạn để "
                         + "mang sang máy khác.\n\n• Máy đầu tiên: chọn \"Tạo tệp mới\".\n"
-                        + "• Máy mới: chọn \"Dùng tệp có sẵn\" rồi chọn velo-google-sync.json.")
+                        + "• Máy mới: chọn \"Dùng tệp có sẵn\" rồi chọn tệp đồng bộ đã lưu trên Google Drive.")
                 .setPositiveButton("Tạo tệp mới", new DialogInterface.OnClickListener() {
                     @Override
                     public void onClick(DialogInterface d, int w) {
@@ -777,7 +777,7 @@ public class VeloGoogleSyncActivity extends Activity {
             Intent driveIntent = new Intent(intent);
             driveIntent.setPackage(GOOGLE_DRIVE_PKG);
             try {
-                Toast.makeText(this, "Chọn tệp velo-google-sync.json trên Google Drive của bạn",
+                Toast.makeText(this, "Chọn tệp sao lưu đồng bộ trên Google Drive của bạn",
                         Toast.LENGTH_LONG).show();
                 startActivityForResult(driveIntent, REQ_RESTORE_EXISTING_DRIVE_SYNC);
                 return;

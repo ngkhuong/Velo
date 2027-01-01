@@ -58,7 +58,7 @@ public class Velo112FeaturesTest {
         assert SiteCardMenu.monogram("www.zingnews.vn").equals("Z");
         assert SiteCardMenu.monogram("m.facebook.com").equals("F");
         assert SiteCardMenu.monogram("123.vn").equals("1");
-        assert SiteCardMenu.monogram("").equals("V") && SiteCardMenu.monogram(null).equals("V");
+        assert SiteCardMenu.monogram("").equals("K") && SiteCardMenu.monogram(null).equals("K");
         assert SiteCardMenu.monogram("đà.vn").equals("Đ");
         assert SiteCardMenu.readingMinutes(0) == 0 && SiteCardMenu.readingMinutes(50) == 1
                 && SiteCardMenu.readingMinutes(2200) == 10;

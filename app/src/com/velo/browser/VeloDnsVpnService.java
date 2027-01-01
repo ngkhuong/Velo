@@ -324,7 +324,7 @@ public class VeloDnsVpnService extends VpnService {
         teardown();
         try {
             Builder builder = new Builder()
-                    .setSession("Velo DNS (" + ep.label + ")")
+                    .setSession("K34 DNS (" + ep.label + ")")
                     .setMtu(4096)
                     .addAddress(TUN_ADDR, 30)
                     .addDnsServer(VIRTUAL_DNS)

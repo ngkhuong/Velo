@@ -592,7 +592,7 @@ public final class VeloAssistantActivity extends Activity {
         col.setOrientation(LinearLayout.VERTICAL);
         col.setPadding(dp(11), 0, dp(6), 0);
         TextView title = VeloTheme.text(this, page != null ? (page.youtubeUrl != null ? "Hỏi về video" : "Hỏi về trang")
-                : "Trợ lý Velo", 17.5f, fg(), true);
+                : "Trợ lý K34", 17.5f, fg(), true);
         title.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
         title.setSingleLine(true);
         VeloAssistantFx.gradientText(title, dark
@@ -667,7 +667,7 @@ public final class VeloAssistantActivity extends Activity {
         }
         int st = VeloAssistant.getAnswerStyle(this);
         String vTag = VeloAssistant.isMaleVoiceForStyle(st) ? "Giọng nam" : "Giọng nữ";
-        return "Velo AI • " + VeloAssistant.STYLE_LABELS[st] + " (" + vTag + ") • Chạm quả cầu để nói";
+        return "K34 AI • " + VeloAssistant.STYLE_LABELS[st] + " (" + vTag + ") • Chạm quả cầu để nói";
     }
 
     private View buildEmptyState() {
@@ -723,7 +723,7 @@ public final class VeloAssistantActivity extends Activity {
             tic.setImageDrawable(VeloIcons.stroke(this, VeloIcons.SETTINGS, 18, VeloTheme.accent(this, false)));
             tip.addView(tic, new LinearLayout.LayoutParams(dp(18), dp(18)));
             TextView tt = VeloTheme.text(this,
-                    "Chạm để chọn lại Velo làm Trợ lý mặc định 1 lần (bỏ hẳn vòng sáng trắng khi giữ nút nguồn)",
+                    "Chạm để chọn lại K34 làm Trợ lý mặc định 1 lần (bỏ hẳn vòng sáng trắng khi giữ nút nguồn)",
                     12.5f, fg(), false);
             tt.setPadding(dp(10), 0, 0, 0);
             tip.addView(tt, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
@@ -882,7 +882,7 @@ public final class VeloAssistantActivity extends Activity {
         inputPill.setBackground(VeloTheme.panel(this, VeloGlass.pick(this, VeloTheme.omniboxBg(this, false), dark ? 0xFF1C1F2A : 0xFFF2F4F9), 25f, 1,
                 dark ? 0x22FFFFFF : 0x14000000));
         input = new EditText(this);
-        input.setHint(page != null ? (page.youtubeUrl != null ? "Hỏi về video này…" : "Hỏi về trang này…") : "Hỏi Velo bất cứ điều gì…");
+        input.setHint(page != null ? (page.youtubeUrl != null ? "Hỏi về video này…" : "Hỏi về trang này…") : "Hỏi K34 bất cứ điều gì…");
         input.setTextSize(15.5f);
         input.setTextColor(fg());
         input.setHintTextColor(fg2());
@@ -960,7 +960,7 @@ public final class VeloAssistantActivity extends Activity {
                 ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.CENTER_VERTICAL));
 
         orb = new VeloAssistantFx.Orb(this, VeloAssistantFx.PALETTE_ASSISTANT, true);
-        orb.setContentDescription("Nói với Velo");
+        orb.setContentDescription("Nói với K34");
         orb.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -1047,7 +1047,7 @@ public final class VeloAssistantActivity extends Activity {
             VeloAssistantFx.BLUE, VeloAssistantFx.PINK, 0xFFF59E0B, VeloAssistantFx.VIOLET
     };
     private static final String[] STYLE_ICONS = {
-            VeloIcons.ASSISTANT, VeloDonate.HEART_ICON, VeloIcons.SHIELD, VeloIcons.SPARK
+            VeloIcons.ASSISTANT, VeloIcons.HEART, VeloIcons.SHIELD, VeloIcons.SPARK
     };
 
     private void styleChips() {
@@ -1073,7 +1073,7 @@ public final class VeloAssistantActivity extends Activity {
     private void showStylePicker() {
         final android.app.Dialog d = VeloGeminiSheet.bottomDialog(this);
         LinearLayout sheet = VeloGeminiSheet.sheetRoot(this);
-        sheet.addView(VeloGeminiSheet.header(this, VeloIcons.SPARK, "Chế độ cá tính Velo",
+        sheet.addView(VeloGeminiSheet.header(this, VeloIcons.SPARK, "Chế độ cá tính K34",
                 "4 cá tính & giọng nam/nữ tự động • Số liệu luôn chuẩn 100%"));
         int cur = VeloAssistant.getAnswerStyle(this);
         for (int i = 0; i < VeloAssistant.STYLE_LABELS.length; i++) {
@@ -1163,7 +1163,7 @@ public final class VeloAssistantActivity extends Activity {
             handsFree = false;
         }
         styleChips();
-        Toast.makeText(this, on ? "Trò chuyện liên tục: nói xong, Velo trả lời rồi nghe tiếp"
+        Toast.makeText(this, on ? "Trò chuyện liên tục: nói xong, K34 trả lời rồi nghe tiếp"
                 : "Đã tắt trò chuyện liên tục", Toast.LENGTH_SHORT).show();
     }
 
@@ -1453,7 +1453,7 @@ public final class VeloAssistantActivity extends Activity {
         // no in-app recogniser: the system voice typing screen, if any
         try {
             Intent i = VeloAssistantEar.intent();
-            i.putExtra(RecognizerIntent.EXTRA_PROMPT, "Nói với Velo");
+            i.putExtra(RecognizerIntent.EXTRA_PROMPT, "Nói với K34");
             awaitingResult = true;
             startActivityForResult(i, REQ_SYSTEM_SPEECH);
         } catch (ActivityNotFoundException e) {
@@ -1723,14 +1723,14 @@ public final class VeloAssistantActivity extends Activity {
                 Intent i = new Intent(AlarmClock.ACTION_SET_ALARM);
                 i.putExtra(AlarmClock.EXTRA_HOUR, c.hour);
                 i.putExtra(AlarmClock.EXTRA_MINUTES, c.minute);
-                i.putExtra(AlarmClock.EXTRA_MESSAGE, "Velo");
+                i.putExtra(AlarmClock.EXTRA_MESSAGE, "K34");
                 i.putExtra(AlarmClock.EXTRA_SKIP_UI, true);
                 return phoneAction(i, c, "Máy chưa có ứng dụng Đồng hồ nhận lệnh đặt báo thức.");
             }
             case VeloAssistantCommands.TIMER: {
                 Intent i = new Intent(AlarmClock.ACTION_SET_TIMER);
                 i.putExtra(AlarmClock.EXTRA_LENGTH, c.seconds());
-                i.putExtra(AlarmClock.EXTRA_MESSAGE, "Velo");
+                i.putExtra(AlarmClock.EXTRA_MESSAGE, "K34");
                 i.putExtra(AlarmClock.EXTRA_SKIP_UI, true);
                 return phoneAction(i, c, "Máy chưa có ứng dụng Đồng hồ nhận lệnh hẹn giờ.");
             }
@@ -1810,7 +1810,7 @@ public final class VeloAssistantActivity extends Activity {
             case VeloAssistantCommands.READ_PAGE: {
                 Browser b = browser();
                 if (b == null) {
-                    answerLocal("Bạn mở một trang trong Velo trước, rồi gọi mình đọc nhé.");
+                    answerLocal("Bạn mở một trang trong K34 trước, rồi gọi mình đọc nhé.");
                     return true;
                 }
                 confirm(c, null);
@@ -2863,7 +2863,7 @@ public final class VeloAssistantActivity extends Activity {
             if (b == null) {
                 busy = false;
                 turns.remove(turns.size() - 1);
-                msg.error("Không có trang nào đang mở trong Velo.", null);
+                msg.error("Không có trang nào đang mở trong K34.", null);
                 setIdle(null);
                 return;
             }
@@ -2897,8 +2897,8 @@ public final class VeloAssistantActivity extends Activity {
                     if (p == null || TextUtils.isEmpty(p.url)) {
                         busy = false;
                         turns.remove(turns.size() - 1);
-                        msg.error("Không có trang nào đang mở trong Velo (hoặc trang đang mở là tab ẩn danh, ngân hàng, "
-                                + "đăng nhập: Velo không gửi những trang đó).", null);
+                        msg.error("Không có trang nào đang mở trong K34 (hoặc trang đang mở là tab ẩn danh, ngân hàng, "
+                                + "đăng nhập: K34 không gửi những trang đó).", null);
                         setIdle(null);
                         return;
                     }
@@ -3249,7 +3249,7 @@ public final class VeloAssistantActivity extends Activity {
                                 if (!turns.isEmpty() && turns.get(turns.size() - 1).user) {
                                     turns.remove(turns.size() - 1);
                                 }
-                                msg.error("Trợ lý Velo gặp sự cố kết nối tạm thời. Bấm Thử lại nhé.", prompt);
+                                msg.error("Trợ lý K34 gặp sự cố kết nối tạm thời. Bấm Thử lại nhé.", prompt);
                                 handsFree = false;
                                 setIdle(null);
                             }
@@ -3320,9 +3320,9 @@ public final class VeloAssistantActivity extends Activity {
 
     private static String whereAreYou(Context app) {
         return "Mình chưa biết bạn đang ở đâu. Bạn cho mình tên khu vực (ví dụ: gần hồ Gươm), "
-                + (VeloAssistantPlace.incognitoVisible(app) ? "vì ở chế độ ẩn danh Velo không dùng vị trí."
+                + (VeloAssistantPlace.incognitoVisible(app) ? "vì ở chế độ ẩn danh K34 không dùng vị trí."
                 : VeloAssistantPlace.usable(app) ? "hoặc bật định vị của máy rồi hỏi lại nhé."
-                : "hoặc bật \"Cho trợ lý dùng vị trí\" trong Cài đặt của Velo nhé.");
+                : "hoặc bật \"Cho trợ lý dùng vị trí\" trong Cài đặt của K34 nhé.");
     }
 
     /** The line that says a place was used (pin sign), or that Hà Nội was assumed. */
@@ -3622,7 +3622,7 @@ public final class VeloAssistantActivity extends Activity {
                 public void onClick(View v) {
                     ClipboardManager cm = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
                     if (cm != null) {
-                        cm.setPrimaryClip(ClipData.newPlainText("Velo", VeloGeminiSheet.render(md).text));
+                        cm.setPrimaryClip(ClipData.newPlainText("K34", VeloGeminiSheet.render(md).text));
                         Toast.makeText(VeloAssistantActivity.this, "Đã sao chép", Toast.LENGTH_SHORT).show();
                     }
                 }

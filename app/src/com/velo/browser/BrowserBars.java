@@ -142,7 +142,7 @@ final class BrowserBars {
         // 1.2.1: Auto-detected DSP Sound Tuning Chip inside Omnibox (surfaces on audio/video or when DSP is ON)
         ui.dspBarBtn = new ImageView(ui);
         ui.dspBarBtn.setTag("velo_dsp_chip");
-        ui.dspBarBtn.setContentDescription("Âm thanh Velo");
+        ui.dspBarBtn.setContentDescription("Âm thanh K34");
         ui.dspBarBtn.setVisibility(View.GONE);
         ui.dspBarBtn.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -459,11 +459,7 @@ final class BrowserBars {
             public void onClick(View v) {
                 BrowserTab cur = ui.activeTab();
                 if (cur != null && !cur.isNtp()) {
-                    if (cur.webView != null && cur.webView.canGoBack()) {
-                        cur.webView.goBack();
-                    } else {
-                        ui.openUrlInCurrentTab(UrlClassifier.NTP_URL);
-                    }
+                    ui.navigateBackOrHome(cur);
                     refreshToolbarForActiveTab();
                 }
             }
@@ -553,7 +549,7 @@ final class BrowserBars {
         ui.ytDspBtn = new ImageView(ui);
         ui.ytDspBtn.setTag("velo_yt_dsp_btn");
         ui.ytDspBtn.setPadding(ysp, ysp, ysp, ysp);
-        ui.ytDspBtn.setContentDescription("Âm thanh Velo");
+        ui.ytDspBtn.setContentDescription("Âm thanh K34");
         ui.ytDspBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {

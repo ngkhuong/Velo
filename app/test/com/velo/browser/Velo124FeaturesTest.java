@@ -206,7 +206,7 @@ public class Velo124FeaturesTest {
         assert back.get(0).title.equals("Báo \"A\" & <B>") && back.get(0).url.equals("https://a.vn/x?a=1&b=2");
         assert back.get(0).addedAtMs == 1_700_000_000_000L;
         assert back.get(1).title.equals("https://b.vn/") : "no title -> the address";
-        assert VeloBookmarkBackup.fileName(0L).matches("velo-bookmarks-\\d{8}\\.html");
+        assert VeloBookmarkBackup.fileName(0L).matches("k34-bookmarks-\\d{8}\\.html");
         assert VeloBookmarkBackup.toHtml(null).contains("<DL><p>");
     }
 

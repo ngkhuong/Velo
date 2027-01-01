@@ -373,15 +373,15 @@ public class VeloBrowserActivity extends Activity implements VeloVideoBridge.Vid
                             return;
                         }
                         new android.app.AlertDialog.Builder(VeloBrowserActivity.this)
-                                .setTitle("Velo vừa gặp sự cố")
-                                .setMessage("Lần dùng trước Velo bị dừng đột ngột. Gửi báo cáo lỗi (chỉ gồm thông tin "
+                                .setTitle("K34 vừa gặp sự cố")
+                                .setMessage("Lần dùng trước K34 bị dừng đột ngột. Gửi báo cáo lỗi (chỉ gồm thông tin "
                                         + "kỹ thuật, không có lịch sử duyệt web) để lỗi được sửa nhanh hơn?")
                                 .setPositiveButton("Gửi báo cáo", new android.content.DialogInterface.OnClickListener() {
                                     @Override
                                     public void onClick(android.content.DialogInterface d, int w) {
                                         Intent send = new Intent(Intent.ACTION_SEND);
                                         send.setType("text/plain");
-                                        send.putExtra(Intent.EXTRA_SUBJECT, "Velo - báo cáo lỗi");
+                                        send.putExtra(Intent.EXTRA_SUBJECT, "K34 - báo cáo lỗi");
                                         send.putExtra(Intent.EXTRA_TEXT, report);
                                         try {
                                             startActivity(Intent.createChooser(send, "Gửi báo cáo lỗi"));
@@ -1734,7 +1734,7 @@ public class VeloBrowserActivity extends Activity implements VeloVideoBridge.Vid
         lastSignInRefusalMs = now;
         String back = resolveGoogleSignInReturnUrl(url, tab != null ? tab.url : null,
                 tab != null ? tab.preSignInUrl : null);
-        Toast.makeText(this, "Mở màn hình đăng nhập Google của Velo...", Toast.LENGTH_SHORT).show();
+        Toast.makeText(this, "Mở màn hình đăng nhập Google của K34...", Toast.LENGTH_SHORT).show();
         VeloGoogleSyncActivity.launchSignIn(this, back);
         if (view != null && view.canGoBack()) {
             view.goBack();
@@ -1792,13 +1792,17 @@ public class VeloBrowserActivity extends Activity implements VeloVideoBridge.Vid
             cur.title = "";
             cur.loading = false;
             cur.pendingHttpUpgradeHost = null;
+            cur.lastBackAtMs = 0L;
+            cur.lastBackFromUrl = null;
             translate.resetTabTranslation(cur, false);
             if (cur.webView != null) {
                 cur.webView.stopLoading();
+                cur.webView.clearHistory();
                 VeloVideoBridge.onMainFrameNavigation(cur.webView, "about:blank");
                 cur.webView.loadUrl("about:blank");
                 cur.webView.onPause();
                 cur.webView.setVisibility(View.GONE);
+                cur.clearHistoryAfterNextPage = true;
             }
             ntpView.rebuild();
             showBars(false);
@@ -1807,6 +1811,13 @@ public class VeloBrowserActivity extends Activity implements VeloVideoBridge.Vid
             bars.refreshToolbarForActiveTab();
             return;
         }
+
+        boolean leavingNtp = cur.isNtp();
+        if (leavingNtp && cur.webView != null) {
+            cur.clearHistoryAfterNextPage = true;
+        }
+        cur.lastBackAtMs = 0L;
+        cur.lastBackFromUrl = null;
 
         if (url.regionMatches(true, 0, "http://", 0, 7)) {
             if (isHostAllowedCleartext(url)) {
@@ -2522,8 +2533,13 @@ public class VeloBrowserActivity extends Activity implements VeloVideoBridge.Vid
         }
         BrowserTab cur = activeTab();
         if (cur != null && !cur.isNtp() && cur.webView != null) {
-            if (cur.webView.canGoBack()) {
+            int steps = BrowserTabGestures.backStepsFor(cur);
+            if (steps == -1 && cur.webView.canGoBack()) {
                 cur.webView.goBack();
+                return;
+            }
+            if (steps < -1 && cur.webView.canGoBackOrForward(steps)) {
+                cur.webView.goBackOrForward(steps);
                 return;
             }
             openUrlInCurrentTab(UrlClassifier.NTP_URL);
@@ -2535,6 +2551,25 @@ public class VeloBrowserActivity extends Activity implements VeloVideoBridge.Vid
             return;
         }
         super.onBackPressed();
+    }
+
+    /** Navigates back one real page in {@code cur}, skipping about:blank / redirects, or returns to Home. */
+    void navigateBackOrHome(BrowserTab cur) {
+        if (cur == null || cur.isNtp()) {
+            return;
+        }
+        if (cur.webView != null) {
+            int steps = BrowserTabGestures.backStepsFor(cur);
+            if (steps == -1 && cur.webView.canGoBack()) {
+                cur.webView.goBack();
+                return;
+            }
+            if (steps < -1 && cur.webView.canGoBackOrForward(steps)) {
+                cur.webView.goBackOrForward(steps);
+                return;
+            }
+        }
+        openUrlInCurrentTab(UrlClassifier.NTP_URL);
     }
 
     @Override
@@ -2715,8 +2750,8 @@ public class VeloBrowserActivity extends Activity implements VeloVideoBridge.Vid
         }
         if (!pip.isInPipCompat()) {
             pip.endPipPresentation();
-            if (!isIncognitoMode() && activeCustomVideoView == null) {
-                VeloUpdateManager.autoCheckForUpdates(this);
+            if (!isIncognitoMode()) {
+                VeloUpdateJob.cancel(this);
             }
         } else {
             pipGuardsMayBeArmed = true;

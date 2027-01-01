@@ -43,13 +43,13 @@ public final class VeloDefaultBrowser {
     }
 
     public static String subtitle(Context ctx) {
-        return isDefault(ctx) ? "Đang dùng Velo làm trình duyệt mặc định"
-                : "Mở mọi liên kết web bằng Velo • Chạm để chọn";
+        return isDefault(ctx) ? "Đang dùng K34 làm trình duyệt mặc định"
+                : "Mở mọi liên kết web bằng K34 • Chạm để chọn";
     }
 
     public static void request(Activity a) {
         if (isDefault(a)) {
-            Toast.makeText(a, "Velo đã là trình duyệt mặc định", Toast.LENGTH_SHORT).show();
+            Toast.makeText(a, "K34 đã là trình duyệt mặc định", Toast.LENGTH_SHORT).show();
             return;
         }
         if (Build.VERSION.SDK_INT >= 29) {
@@ -87,7 +87,7 @@ public final class VeloDefaultBrowser {
         for (Intent i : tries) {
             try {
                 a.startActivity(i);
-                Toast.makeText(a, "Chọn Ứng dụng trình duyệt → Velo", Toast.LENGTH_LONG).show();
+                Toast.makeText(a, "Chọn Ứng dụng trình duyệt → K34", Toast.LENGTH_LONG).show();
                 return;
             } catch (ActivityNotFoundException | SecurityException e) {
                 // try the next screen

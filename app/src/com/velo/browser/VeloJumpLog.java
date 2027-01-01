@@ -24,7 +24,7 @@ final class VeloJumpLog {
     }
 
     static String dump(String version) {
-        StringBuilder b = new StringBuilder("Velo " + version + " - nhật ký chuyển trang\n");
+        StringBuilder b = new StringBuilder("K34 " + version + " - nhật ký chuyển trang\n");
         synchronized (LINES) {
             if (LINES.isEmpty()) {
                 b.append("(trống)\n");

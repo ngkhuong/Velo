@@ -72,7 +72,7 @@ public final class OverflowMenu {
             "Lưu ngoại tuyến",
             "Ẩn phần tử",
             "Âm thanh",
-            "Trợ lý Velo",
+            "Trợ lý K34",
             "Bản máy tính",
             "Làm tối trang web",
             "Lá chắn",

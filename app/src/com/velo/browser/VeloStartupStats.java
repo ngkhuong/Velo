@@ -86,7 +86,7 @@ final class VeloStartupStats {
         String list = ctx.getApplicationContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE)
                 .getString(KEY_RECENT, "");
         if (list.isEmpty()) {
-            return "Chưa đo · mở lại Velo sau khi đóng hẳn để đo";
+            return "Chưa đo · mở lại K34 sau khi đóng hẳn để đo";
         }
         String[] parts = list.split(",");
         String last = parts[parts.length - 1].trim();

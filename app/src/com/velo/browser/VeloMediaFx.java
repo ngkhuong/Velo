@@ -360,7 +360,7 @@ public final class VeloMediaFx {
 
         LinearLayout dspCol = new LinearLayout(act);
         dspCol.setOrientation(LinearLayout.VERTICAL);
-        dspCol.addView(VeloTheme.text(act, "Âm thanh Velo (XEQ Equalizer)", 14.5f,
+        dspCol.addView(VeloTheme.text(act, "Âm thanh K34 (XEQ Equalizer)", 14.5f,
                 VeloTheme.textPrimary(act, incognito), true));
         final TextView dspSub = VeloTheme.text(act, VeloAudioDsp.summaryLine(act), 12f,
                 VeloAudioDsp.isEnabled(act) ? 0xFF00D4C8 : VeloTheme.textSecondary(act, incognito), false);

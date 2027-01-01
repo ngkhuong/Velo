@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Velo</string>
+    <string name="app_name">K34</string>
     <string name="shortcut_youtube">YouTube</string>
-    <string name="assistant_name">Trợ lý Velo</string>
-    <string name="assistant_short">Velo AI</string>
+    <string name="assistant_name">Trợ lý K34</string>
+    <string name="assistant_short">K34 AI</string>
 </resources>

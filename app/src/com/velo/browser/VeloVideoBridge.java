@@ -1573,7 +1573,7 @@ public final class VeloVideoBridge {
         sub.setPadding(0, VeloTheme.dp(act, 4), 0, VeloTheme.dp(act, 12));
         sheet.addView(sub);
 
-        sheet.addView(actionRow(act, incognito, dark, VeloIcons.EQ, "Âm thanh Velo (XEQ)",
+        sheet.addView(actionRow(act, incognito, dark, VeloIcons.EQ, "Âm thanh K34 (XEQ)",
                 VeloAudioDsp.summaryLine(act),
                 new View.OnClickListener() {
                     @Override

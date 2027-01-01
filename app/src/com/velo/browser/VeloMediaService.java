@@ -680,7 +680,7 @@ public final class VeloMediaService extends Service {
     private Notification buildNotification(Info info) {
         Notification.Builder b = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
                 ? new Notification.Builder(this, CHANNEL_ID) : new Notification.Builder(this);
-        String title = !TextUtils.isEmpty(info.title) ? info.title : "Velo";
+        String title = !TextUtils.isEmpty(info.title) ? info.title : "K34";
         String host = UrlClassifier.extractHost(info.pageUrl);
         b.setSmallIcon(info.playing ? android.R.drawable.ic_media_play : android.R.drawable.ic_media_pause)
                 .setContentTitle(title)

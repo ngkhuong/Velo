@@ -735,8 +735,8 @@ public final class VeloYoutubeExtractor {
     }
 
     /** Bot check and the tab is not signed in to YouTube: the TV client works only with a sign-in. */
-    static final String SIGN_IN_HINT = "YouTube đang chặn mạng này (chống robot). Đăng nhập YouTube trong Velo "
-            + "(m.youtube.com) rồi bấm tải lại: Velo sẽ tải bằng phiên đăng nhập của bạn.";
+    static final String SIGN_IN_HINT = "YouTube đang chặn mạng này (chống robot). Đăng nhập YouTube trong K34 "
+            + "(m.youtube.com) rồi bấm tải lại: K34 sẽ tải bằng phiên đăng nhập của bạn.";
 
     static final String TV_CLIENT_UA = "Mozilla/5.0 (ChromiumStylePlatform) Cobalt/Version";
     static final String TV_CLIENT_VERSION = "5.20260707";

@@ -254,13 +254,13 @@ final class VeloClearData {
     static String exitSubtitle(Context ctx) {
         switch (exitMode(ctx)) {
             case EXIT_HISTORY:
-                return "Đóng Velo sẽ xoá lịch sử duyệt web.";
+                return "Đóng K34 sẽ xoá lịch sử duyệt web.";
             case EXIT_COOKIES_CACHE:
-                return "Đóng Velo sẽ xoá cookie, dữ liệu trang và bộ nhớ đệm (bạn sẽ bị đăng xuất khỏi các trang).";
+                return "Đóng K34 sẽ xoá cookie, dữ liệu trang và bộ nhớ đệm (bạn sẽ bị đăng xuất khỏi các trang).";
             case EXIT_ALL:
-                return "Đóng Velo sẽ xoá lịch sử, cookie, dữ liệu trang và bộ nhớ đệm. Tab đang mở được giữ.";
+                return "Đóng K34 sẽ xoá lịch sử, cookie, dữ liệu trang và bộ nhớ đệm. Tab đang mở được giữ.";
             default:
-                return "Không tự xoá gì khi đóng Velo.";
+                return "Không tự xoá gì khi đóng K34.";
         }
     }
 

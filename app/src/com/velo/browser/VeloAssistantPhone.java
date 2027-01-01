@@ -436,7 +436,7 @@ final class VeloAssistantPhone {
             android.content.ClipboardManager cm =
                     (android.content.ClipboardManager) ctx.getSystemService(Context.CLIPBOARD_SERVICE);
             if (cm != null) {
-                cm.setPrimaryClip(android.content.ClipData.newPlainText("Velo", text));
+                cm.setPrimaryClip(android.content.ClipData.newPlainText("K34", text));
             }
         } catch (RuntimeException e) {
             VeloLog.w(TAG, "clipboard", e);

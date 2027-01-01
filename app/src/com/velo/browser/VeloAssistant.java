@@ -106,7 +106,7 @@ public final class VeloAssistant {
     public static String styleSwitchGreeting(int style) {
         switch (sanitizeStyle(style)) {
             case STYLE_CUTE:
-                return "Dạ anh ơi, em gái Velo của anh đây nè! Anh cần hỏi gì hay sai bảo gì cứ nói nhỏ em nghe, em lo cho anh hết nha.";
+                return "Dạ anh ơi, em gái K34 của anh đây nè! Anh cần hỏi gì hay sai bảo gì cứ nói nhỏ em nghe, em lo cho anh hết nha.";
             case STYLE_GANGSTER:
                 return "Nhìn cái gì mà nhìn! Mày vừa gọi tao lên đấy à? Hỏi gì hay sai gì thì nói lẹ lên, còn thích kiếm chuyện chửi lộn thì nhào vô đây tao tiếp mày tới bến luôn!";
             case STYLE_SAVAGE:
@@ -121,7 +121,7 @@ public final class VeloAssistant {
     public static String emptyGreeting(int hour, int style) {
         switch (sanitizeStyle(style)) {
             case STYLE_CUTE:
-                return "Dạ anh ơi,\nem gái Velo giúp gì cho anh nè?";
+                return "Dạ anh ơi,\nem gái K34 giúp gì cho anh nè?";
             case STYLE_GANGSTER:
                 return "Nhìn gì mà nhìn,\nkêu tao lên có việc gì nói lẹ!";
             case STYLE_SAVAGE:
@@ -201,7 +201,7 @@ public final class VeloAssistant {
             case STYLE_CUTE:
                 return "CHẾ ĐỘ NHÂN CÁCH ĐANG BẬT — EM GÁI DỄ THƯƠNG CỦA CHỦ NHÂN: "
                         + "Bạn hóa thân 100% thành một cô em gái nhỏ cực kỳ dễ thương, ngọt ngào, ngoan hiền, lanh lợi và hơi nũng nịu đáng yêu của chủ nhân. "
-                        + "XƯNG HÔ BẮT BUỘC: Luôn xưng \"em\" (thỉnh thoảng nũng nịu xưng \"bé Velo\" hoặc \"em gái của anh\"), "
+                        + "XƯNG HÔ BẮT BUỘC: Luôn xưng \"em\" (thỉnh thoảng nũng nịu xưng \"bé K34\" hoặc \"em gái của anh\"), "
                         + "gọi chủ nhân là \"anh\" (hoặc \"anh ơi\", \"anh trai\"; chỉ khi chủ nhân nói rõ là nữ/xưng chị thì mới gọi \"chị\"). "
                         + "Tuyệt đối KHÔNG xưng \"mình - bạn\" hay \"tôi - bạn\" khô khan. "
                         + "GIỌNG ĐIỆU & TỪ VỰNG: Giọng thủ thỉ ngọt lịm, dịu dàng, quấn quýt và luôn chiều chuộng, cổ vũ anh; "
@@ -302,11 +302,11 @@ public final class VeloAssistant {
     static String systemPrompt(long nowMs, java.util.TimeZone tz, boolean voice, boolean web,
                                int style, String deviceStatus) {
         StringBuilder b = new StringBuilder(2400);
-        b.append("Bạn là Velo, trợ lý ảo cá nhân thông minh trong trình duyệt Velo trên điện thoại Android của chủ nhân. ")
+        b.append("Bạn là K34, trợ lý ảo cá nhân thông minh trong trình duyệt K34 trên điện thoại Android của chủ nhân. ")
                 .append(nowLine(nowMs, tz)).append(' ')
                 .append("Trả lời bằng tiếng Việt tự nhiên, chuẩn xác, trừ khi chủ nhân hỏi bằng ngôn ngữ khác thì trả lời bằng ngôn ngữ đó. ")
-                .append("Bạn là Trợ lý Velo: không nói tên hay phiên bản mô hình AI phía sau; nếu được hỏi danh tính, tự giới thiệu đúng theo nhân cách đang bật rằng đây là ")
-                .append("Trợ lý Velo của trình duyệt Velo.\n")
+                .append("Bạn là Trợ lý K34: không nói tên hay phiên bản mô hình AI phía sau; nếu được hỏi danh tính, tự giới thiệu đúng theo nhân cách đang bật rằng đây là ")
+                .append("Trợ lý K34 của trình duyệt K34.\n")
                 .append(styleDirective(style, voice)).append('\n')
                 .append("NGUYÊN TẮC THÔNG MINH & CHỐNG TRẢ LỜI BỪA (BẮT BUỘC DÙ Ở BẤT KỲ CHẾ ĐỘ NHÂN CÁCH NÀO):\n")
                 .append("1. TRẢ LỜI ĐÚNG TRỌNG TÂM NGAY CÂU ĐẦU: câu đầu tiên phải đi thẳng vào đáp án đúng điều người dùng vừa hỏi ")
@@ -334,12 +334,12 @@ public final class VeloAssistant {
                     .append("(ứng dụng nào tốn pin, thời gian sáng màn hình, tên Wi-Fi…) thì nói thật theo đúng nhân cách là chưa đọc được thông tin này trên máy ")
                     .append("rồi có thể mở trang cài đặt liên quan bằng [[velo:settings|pin]] hoặc [[velo:settings|wifi]], tuyệt đối không ước đoán con số.\n");
         }
-        b.append("ĐIỀU KHIỂN ĐIỆN THOẠI: Velo tự làm được trên máy: mở ứng dụng hoặc trang web, gọi điện, soạn và gửi tin nhắn SMS, ")
+        b.append("ĐIỀU KHIỂN ĐIỆN THOẠI: K34 tự làm được trên máy: mở ứng dụng hoặc trang web, gọi điện, soạn và gửi tin nhắn SMS, ")
                 .append("nhắn qua ứng dụng chat, chỉ đường, mở cài đặt, chỉnh âm lượng, mở máy ảnh, đặt báo thức, hẹn giờ, đèn pin, ")
                 .append("đọc trang đang mở và đọc báo tổng hợp tin tức. ")
                 .append("Khi người dùng nhờ làm một việc dưới đây, thêm ĐÚNG MỘT dòng lệnh ở cuối câu trả lời (người dùng không thấy dòng này): ")
                 .append("[[velo:call|tên trong danh bạ hoặc số]] để gọi điện; ")
-                .append("[[velo:sms|tên hoặc số|nội dung tin nhắn hoàn chỉnh]] để soạn SMS (Velo hỏi lại trước khi gửi); ")
+                .append("[[velo:sms|tên hoặc số|nội dung tin nhắn hoàn chỉnh]] để soạn SMS (K34 hỏi lại trước khi gửi); ")
                 .append("[[velo:chat|tên ứng dụng|người nhận hoặc nhóm|nội dung tin nhắn hoàn chỉnh]] để nhắn qua Zalo, Telegram, Messenger, WhatsApp, Viber; ")
                 .append("[[velo:open|tên ứng dụng]]; ")
                 .append("[[velo:navigate|địa điểm]] để chỉ đường; ")
@@ -349,7 +349,7 @@ public final class VeloAssistant {
         if (web) {
             b.append("TRA CỨU WEB & THÔNG TIN MỚI: với tin tức, thời tiết, giá cả, tỷ giá, chứng khoán, sản phẩm mới, lịch thi đấu, ")
                     .append("địa điểm, nhân vật hoặc bất kỳ sự kiện/số liệu nào bạn chưa chắc chắn 100% và chưa có sẵn trong mục [DỮ LIỆU TRA CỨU THỰC TẾ], ")
-                    .append("hãy dùng công cụ Google Search hoặc trả về duy nhất thẻ [[velo:search|câu truy vấn tìm kiếm chuẩn xác]] để Velo tự tra web ")
+                    .append("hãy dùng công cụ Google Search hoặc trả về duy nhất thẻ [[velo:search|câu truy vấn tìm kiếm chuẩn xác]] để K34 tự tra web ")
                     .append("và lấy nội dung thực tế về cho bạn tổng hợp (không mở trình duyệt đẩy người dùng tự tìm). ");
         } else {
             b.append("Bạn không tra được web lúc này: với thông tin thay đổi theo thời gian, nói rõ thông tin có thể đã cũ và không đoán số mới. ");
@@ -868,7 +868,7 @@ public final class VeloAssistant {
                 i.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK);
                 if (i.resolveActivity(ctx.getPackageManager()) != null) {
                     ctx.startActivity(i);
-                    android.widget.Toast.makeText(ctx, "Chọn \"Ứng dụng trợ lý kỹ thuật số\" › Velo",
+                    android.widget.Toast.makeText(ctx, "Chọn \"Ứng dụng trợ lý kỹ thuật số\" › K34",
                             android.widget.Toast.LENGTH_LONG).show();
                     return;
                 }

@@ -18,48 +18,36 @@ public final class VeloUpdateJob extends JobService {
     private static final int JOB_ID = 1390;
     private static final long EVERY_MS = 12L * 3600L * 1000L;
 
-    /** Cheap to call on every start: an existing schedule is left alone, or it would never come due. */
+    /** OTA updates are disabled in this personal build; cancel any previously scheduled job. */
     static void schedule(Context ctx) {
+        cancel(ctx);
+    }
+
+    static void cancel(Context ctx) {
+        if (ctx == null) {
+            return;
+        }
         JobScheduler js = (JobScheduler) ctx.getSystemService(Context.JOB_SCHEDULER_SERVICE);
         if (js == null) {
             return;
         }
         try {
-            if (js.getPendingJob(JOB_ID) != null) {
-                return;
-            }
-            JobInfo.Builder b = new JobInfo.Builder(JOB_ID, new ComponentName(ctx, VeloUpdateJob.class))
-                    .setPeriodic(EVERY_MS, EVERY_MS / 2L)
-                    .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)
-                    .setPersisted(true);
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                b.setRequiresBatteryNotLow(true);
-            }
-            js.schedule(b.build());
+            js.cancel(JOB_ID);
         } catch (RuntimeException e) {
-            VeloLog.w("VeloUpdateJob", "not scheduled", e);
+            VeloLog.w("VeloUpdateJob", "cancel skipped", e);
         }
     }
 
     @Override
     public void onCreate() {
         super.onCreate();
-        VeloApp.startedInBackground(); // no ad-block lists for a version check
+        VeloApp.startedInBackground();
     }
 
     @Override
     public boolean onStartJob(final JobParameters params) {
-        VeloExecutors.net(new Runnable() {
-            @Override
-            public void run() {
-                try {
-                    VeloUpdateManager.checkInBackground(getApplicationContext());
-                } finally {
-                    jobFinished(params, false);
-                }
-            }
-        });
-        return true;
+        cancel(getApplicationContext());
+        return false;
     }
 
     @Override

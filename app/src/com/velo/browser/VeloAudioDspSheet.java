@@ -326,7 +326,7 @@ public final class VeloAudioDspSheet {
             top.setOrientation(LinearLayout.HORIZONTAL);
             top.setGravity(Gravity.CENTER_VERTICAL);
             heroOrb = new VeloAssistantFx.Orb(act, VeloAssistantFx.PALETTE_SOUND, false);
-            heroOrb.setContentDescription("Bật hoặc tắt Âm thanh Velo XEQ");
+            heroOrb.setContentDescription("Bật hoặc tắt Âm thanh K34 XEQ");
             heroOrb.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
@@ -338,7 +338,7 @@ public final class VeloAudioDspSheet {
             LinearLayout col = new LinearLayout(act);
             col.setOrientation(LinearLayout.VERTICAL);
             col.setPadding(dp(10), 0, dp(8), 0);
-            TextView title = VeloTheme.text(act, "Âm thanh Velo", 18f, fg(), true);
+            TextView title = VeloTheme.text(act, "Âm thanh K34", 18f, fg(), true);
             title.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
             VeloAssistantFx.gradientText(title, dark ? new int[]{0xFFB9A6FF, 0xFF7FE8F0, 0xFF5FF0D8}
                     : new int[]{0xFF6A45F0, 0xFF3D7BFF, 0xFF00A89E});
@@ -350,7 +350,7 @@ public final class VeloAudioDspSheet {
             top.addView(col, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
 
             master = new GlowSwitch(act, dark, true);
-            master.setContentDescription("Công tắc Âm thanh Velo XEQ");
+            master.setContentDescription("Công tắc Âm thanh K34 XEQ");
             master.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
@@ -400,7 +400,7 @@ public final class VeloAudioDspSheet {
         void toggleMaster() {
             st.enabled = !st.enabled;
             commit(true);
-            Toast.makeText(act, st.enabled ? "Đã bật Âm thanh Velo (XEQ)" : "Đã tắt chỉnh âm XEQ",
+            Toast.makeText(act, st.enabled ? "Đã bật Âm thanh K34 (XEQ)" : "Đã tắt chỉnh âm XEQ",
                     Toast.LENGTH_SHORT).show();
         }
 
@@ -1227,7 +1227,7 @@ public final class VeloAudioDspSheet {
             heroOrb.setState(st.enabled ? VeloAssistantFx.Orb.SPEAK : VeloAssistantFx.Orb.OFF);
             master.setChecked(st.enabled);
             if (st.enabled) {
-                heroSub.setText("XEQ Engine đang chạy cho video & nhạc trong Velo");
+                heroSub.setText("XEQ Engine đang chạy cho video & nhạc trong K34");
                 heroSub.setTextColor(dark ? 0xFF7FF0E6 : 0xFF00897F);
             } else {
                 heroSub.setText("Đang tắt \u2022 chạm quả cầu để bật XEQ");

@@ -55,6 +55,7 @@ public final class VeloIcons {
     public static final String DOWNLOAD = VeloVideoGlyphs.DOWNLOAD;
     public static final String SHARE = "M17.4 8.6a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6.6 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM17.4 21.4a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM9.3 10.8l5.4-3M9.3 13.2l5.4 3";
     public static final String STAR = "M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z";
+    public static final String HEART = "M12 20.2l-1.2-1.1C6.4 15.2 3.6 12.6 3.6 9.4 3.6 6.8 5.6 4.8 8.2 4.8c1.5 0 2.9.7 3.8 1.8.9-1.1 2.3-1.8 3.8-1.8 2.6 0 4.6 2 4.6 4.6 0 3.2-2.8 5.8-7.2 9.7z";
     public static final String CLOCK = "M12 3.6a8.4 8.4 0 1 0 0 16.8 8.4 8.4 0 0 0 0-16.8zM12 7.2V12l3.4 2";
     public static final String MOON = "M20.2 14.6A8.6 8.6 0 0 1 9.4 3.8 8.6 8.6 0 1 0 20.2 14.6z";
     public static final String INCOGNITO = "M4 10.5h16M6.5 10.5L8.4 5h7.2l1.9 5.5M8.2 15.5a2.6 2.6 0 1 0 0 5.2 2.6 2.6 0 0 0 0-5.2zM15.8 15.5a2.6 2.6 0 1 0 0 5.2 2.6 2.6 0 0 0 0-5.2zM10.8 18h2.4";
@@ -133,6 +134,7 @@ public final class VeloIcons {
         m.put("SHARE", SHARE);
         m.put("TRANSLATE", TRANSLATE);
         m.put("STAR", STAR);
+        m.put("HEART", HEART);
         m.put("CLOCK", CLOCK);
         m.put("MOON", MOON);
         m.put("INCOGNITO", INCOGNITO);

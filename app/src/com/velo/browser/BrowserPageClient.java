@@ -311,6 +311,10 @@ final class BrowserPageClient extends WebViewClient {
     public void onPageCommitVisible(WebView view, String url) {
         super.onPageCommitVisible(view, url);
         if (!TextUtils.isEmpty(url) && !url.startsWith("about:") && !url.startsWith("data:")) {
+            if (tab.clearHistoryAfterNextPage && !tab.isNtp()) {
+                tab.clearHistoryAfterNextPage = false;
+                view.clearHistory();
+            }
             ui.pageScripts.applyDesktopViewport(view, tab);
             if ("accounts.google.com".equals(UrlClassifier.extractHost(url))) {
                 view.evaluateJavascript(VeloGoogleSyncManager.buildUaDataShim(
@@ -379,6 +383,10 @@ final class BrowserPageClient extends WebViewClient {
             return;
         }
         if (!TextUtils.isEmpty(url) && !url.startsWith("about:") && !url.startsWith("data:")) {
+            if (tab.clearHistoryAfterNextPage && !tab.isNtp()) {
+                tab.clearHistoryAfterNextPage = false;
+                view.clearHistory();
+            }
             if (url.startsWith("https://")) {
                 tab.pendingHttpUpgradeHost = null;
             }

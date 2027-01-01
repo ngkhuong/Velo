@@ -822,7 +822,7 @@ public final class TabSwitcherView extends LinearLayout {
             int sz = VeloTheme.dp(ctx, 44);
             badge.setBounds(0, 0, sz, sz);
             hostLbl.setCompoundDrawables(null, badge, null, null);
-            hostLbl.setText(ntp ? "Trang chủ Velo" : UrlClassifier.formatDisplayHost(m.url));
+            hostLbl.setText(ntp ? "Trang chủ K34" : UrlClassifier.formatDisplayHost(m.url));
         }
 
         private void bindHeaderIcon(Context ctx, TabCardModel m) {

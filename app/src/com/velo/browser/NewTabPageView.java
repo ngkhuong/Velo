@@ -203,42 +203,7 @@ public final class NewTabPageView extends ScrollView {
         syncTilt(breathing);
     }
 
-    /** "Ủng hộ" chip shown to the left of the Google account chip; opens the VietQR sheet. */
-    private View buildDonateChip(final Context ctx, boolean dark) {
-        LinearLayout chip = new LinearLayout(ctx);
-        chip.setTag("ntp_donate_btn");
-        chip.setOrientation(LinearLayout.HORIZONTAL);
-        chip.setGravity(Gravity.CENTER_VERTICAL);
-        chip.setPadding(VeloTheme.dp(ctx, 4), VeloTheme.dp(ctx, 4), VeloTheme.dp(ctx, 12), VeloTheme.dp(ctx, 4));
-        chip.setBackground(VeloTheme.ripple(ctx, VeloTheme.surface(ctx, false), 18f, dark));
-        View heart = new View(ctx);
-        android.graphics.drawable.LayerDrawable bg = new android.graphics.drawable.LayerDrawable(
-                new android.graphics.drawable.Drawable[]{
-                        VeloTheme.rounded(ctx, dark ? 0xFF4A2230 : 0xFFFDE4EA, 13f, 0, 0),
-                        VeloIcons.stroke(ctx, VeloDonate.HEART_ICON, 16, dark ? 0xFFFF8FA8 : 0xFFE5486B)});
-        int in = VeloTheme.dp(ctx, 5);
-        bg.setLayerInset(1, in, in, in, in);
-        heart.setBackground(bg);
-        chip.addView(heart, new LinearLayout.LayoutParams(VeloTheme.dp(ctx, 26), VeloTheme.dp(ctx, 26)));
-        TextView tv = VeloTheme.text(ctx, "Ủng hộ", 12.5f, VeloTheme.textPrimary(ctx, false), true);
-        tv.setPadding(VeloTheme.dp(ctx, 8), 0, 0, 0);
-        chip.addView(tv);
-        chip.setContentDescription("Ủng hộ tác giả");
-        chip.setOnClickListener(new OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                VeloDonate.show(ctx, false);
-            }
-        });
-        VeloMotion.pressFeedback(chip);
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        lp.rightMargin = VeloTheme.dp(ctx, 8);
-        chip.setLayoutParams(lp);
-        return chip;
-    }
-
-    private void buildNormalBody(final Context ctx, boolean dark) {
+    private void buildNormalBody(final Context ctx, final boolean dark) {
         // Top row: account chip (right)
         LinearLayout topAccountRow = new LinearLayout(ctx);
         topAccountRow.setOrientation(LinearLayout.HORIZONTAL);
@@ -291,38 +256,74 @@ public final class NewTabPageView extends ScrollView {
             }
         });
         VeloMotion.pressFeedback(gChip);
-        topAccountRow.addView(buildDonateChip(ctx, dark));
         topAccountRow.addView(gChip);
         container.addView(topAccountRow, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
-        // Brand: the "VELO" letters only (vector, assets/velo_wordmark.svg), in the theme's text colour.
-        LinearLayout brandRow = new LinearLayout(ctx);
-        brandRow.setOrientation(LinearLayout.HORIZONTAL);
-        brandRow.setGravity(Gravity.CENTER);
-        android.widget.ImageView mark = new android.widget.ImageView(ctx);
-        int wmTop = VeloTheme.textPrimary(ctx, incognito);
-        int wmBottom = PageTint.blend(wmTop, VeloTheme.accent(ctx, incognito), 0.35f);
-        wordmarkDrawable = VeloWordmark.drawable(ctx, wmTop, wmBottom);
-        mark.setImageDrawable(wordmarkDrawable);
-        mark.setOnClickListener(new OnClickListener() {
+        // Modern K34 / BROWSER typography wordmark
+        LinearLayout brandCol = new LinearLayout(ctx);
+        brandCol.setOrientation(LinearLayout.VERTICAL);
+        brandCol.setGravity(Gravity.CENTER_HORIZONTAL);
+        brandCol.setContentDescription("K34 Browser");
+
+        final TextView k34Title = new TextView(ctx) {
+            private final int cStart = dark ? 0xFF7CB6FF : 0xFF0A24C8;
+            private final int cMid = dark ? 0xFF38D4FF : 0xFF1464F6;
+            private final int cEnd = dark ? 0xFF7CEEFF : 0xFF00B8FF;
+
             @Override
-            public void onClick(View v) {
-                shimmerWordmark(true);
+            protected void onSizeChanged(int w, int h, int ow, int oh) {
+                super.onSizeChanged(w, h, ow, oh);
+                if (w > 0 && h > 0) {
+                    getPaint().setShader(new android.graphics.LinearGradient(
+                            0f, 0f, w, h,
+                            new int[]{cStart, cMid, cEnd},
+                            new float[]{0f, 0.55f, 1f},
+                            android.graphics.Shader.TileMode.CLAMP));
+                }
+            }
+        };
+        k34Title.setText("K34");
+        k34Title.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 52f);
+        k34Title.setTypeface(android.graphics.Typeface.create("sans-serif-black", android.graphics.Typeface.BOLD));
+        k34Title.setTextColor(dark ? 0xFF7CB6FF : 0xFF0A24C8);
+        k34Title.setLetterSpacing(0.04f);
+        k34Title.setIncludeFontPadding(false);
+        k34Title.setGravity(Gravity.CENTER);
+        brandCol.addView(k34Title, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+
+        TextView subTitle = VeloTheme.text(ctx, "BROWSER", 12f,
+                dark ? 0xB8C7D6F5 : 0xB0334466, true);
+        subTitle.setLetterSpacing(0.46f);
+        subTitle.setGravity(Gravity.CENTER);
+        LinearLayout.LayoutParams subLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        subLp.topMargin = VeloTheme.dp(ctx, 2);
+        brandCol.addView(subTitle, subLp);
+
+        brandCol.setOnClickListener(new OnClickListener() {
+            @Override
+            public void onClick(final View v) {
+                if (VeloMotion.enabled(ctx)) {
+                    v.animate().scaleX(0.95f).scaleY(0.95f).setDuration(90L)
+                            .withEndAction(new Runnable() {
+                                @Override
+                                public void run() {
+                                    v.animate().scaleX(1f).scaleY(1f).setDuration(180L).start();
+                                }
+                            }).start();
+                }
             }
         });
-        mark.setScaleType(android.widget.ImageView.ScaleType.FIT_CENTER);
-        mark.setContentDescription("Velo");
-        int wmW = VeloTheme.dp(ctx, 176);
-        brandRow.addView(mark, new LinearLayout.LayoutParams(wmW, Math.round(wmW / VeloWordmark.aspect(ctx))));
-        logoView = mark;
+        logoView = brandCol;
         LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        blp.topMargin = VeloTheme.dp(ctx, 30);
-        blp.bottomMargin = VeloTheme.dp(ctx, 30);
-        container.addView(brandRow, blp);
-        tiltFar = brandRow;
-        shimmerPending = true;
+        blp.topMargin = VeloTheme.dp(ctx, 28);
+        blp.bottomMargin = VeloTheme.dp(ctx, 26);
+        container.addView(brandCol, blp);
+        tiltFar = brandCol;
+        shimmerPending = false;
 
         container.addView(buildSearchCapsule(ctx, dark));
 
@@ -653,7 +654,7 @@ public final class NewTabPageView extends ScrollView {
             ImageView orb = new ImageView(ctx);
             orb.setImageDrawable(VeloAssistantFx.avatar(ctx, 26, VeloAssistantFx.PALETTE_ASSISTANT));
             orb.setScaleType(ImageView.ScaleType.CENTER);
-            orb.setContentDescription("Trợ lý Velo");
+            orb.setContentDescription("Trợ lý K34");
             orb.setBackground(VeloTheme.ripple(ctx, 0, 99f, dark));
             orb.setOnClickListener(new OnClickListener() {
                 @Override

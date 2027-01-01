@@ -297,7 +297,7 @@ final class VeloAssistantEar implements RecognitionListener {
             case SpeechRecognizer.ERROR_CLIENT:
                 return null;
             case SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS:
-                return "Velo cần quyền micro để nghe bạn nói.";
+                return "K34 cần quyền micro để nghe bạn nói.";
             case SpeechRecognizer.ERROR_NETWORK:
             case SpeechRecognizer.ERROR_NETWORK_TIMEOUT:
                 return "Mạng yếu nên chưa nhận được giọng nói. Thử lại nhé.";
