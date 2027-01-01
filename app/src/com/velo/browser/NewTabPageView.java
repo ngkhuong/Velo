@@ -266,30 +266,32 @@ public final class NewTabPageView extends ScrollView {
         brandCol.setGravity(Gravity.CENTER_HORIZONTAL);
         brandCol.setContentDescription("K34 Browser");
 
-        final TextView k34Title = new TextView(ctx) {
-            private final int cStart = dark ? 0xFF7CB6FF : 0xFF0A24C8;
-            private final int cMid = dark ? 0xFF38D4FF : 0xFF1464F6;
-            private final int cEnd = dark ? 0xFF7CEEFF : 0xFF00B8FF;
-
+        final int cStart = dark ? 0xFF7CB6FF : 0xFF0A24C8;
+        final int cMid = dark ? 0xFF38D4FF : 0xFF1464F6;
+        final int cEnd = dark ? 0xFF7CEEFF : 0xFF00B8FF;
+        final TextView k34Title = new TextView(ctx);
+        k34Title.setText("K34");
+        k34Title.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 52f);
+        k34Title.setTypeface(android.graphics.Typeface.create("sans-serif-black", android.graphics.Typeface.BOLD));
+        k34Title.setTextColor(cStart);
+        k34Title.setLetterSpacing(0.04f);
+        k34Title.setIncludeFontPadding(false);
+        k34Title.setGravity(Gravity.CENTER);
+        k34Title.addOnLayoutChangeListener(new OnLayoutChangeListener() {
             @Override
-            protected void onSizeChanged(int w, int h, int ow, int oh) {
-                super.onSizeChanged(w, h, ow, oh);
-                if (w > 0 && h > 0) {
-                    getPaint().setShader(new android.graphics.LinearGradient(
+            public void onLayoutChange(View v, int l, int t, int r, int b, int ol, int ot, int or, int ob) {
+                int w = r - l;
+                int h = b - t;
+                if (w > 0 && h > 0 && (w != (or - ol) || h != (ob - ot) || k34Title.getPaint().getShader() == null)) {
+                    k34Title.getPaint().setShader(new android.graphics.LinearGradient(
                             0f, 0f, w, h,
                             new int[]{cStart, cMid, cEnd},
                             new float[]{0f, 0.55f, 1f},
                             android.graphics.Shader.TileMode.CLAMP));
+                    k34Title.invalidate();
                 }
             }
-        };
-        k34Title.setText("K34");
-        k34Title.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 52f);
-        k34Title.setTypeface(android.graphics.Typeface.create("sans-serif-black", android.graphics.Typeface.BOLD));
-        k34Title.setTextColor(dark ? 0xFF7CB6FF : 0xFF0A24C8);
-        k34Title.setLetterSpacing(0.04f);
-        k34Title.setIncludeFontPadding(false);
-        k34Title.setGravity(Gravity.CENTER);
+        });
         brandCol.addView(k34Title, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
