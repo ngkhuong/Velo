@@ -69,7 +69,7 @@ final class BrowserBars {
         ui.topToolbar.setPadding(ui.dp(4), ui.dp(6), ui.dp(4), ui.dp(6));
 
         ui.homeBtn = new ImageView(ui);
-        int hp = ui.dp(10);
+        int hp = ui.dp(8);
         ui.homeBtn.setPadding(hp, hp, hp, hp);
         ui.homeBtn.setContentDescription("Trang chủ");
         ui.homeBtn.setOnClickListener(new View.OnClickListener() {
@@ -78,14 +78,14 @@ final class BrowserBars {
                 ui.openUrlInCurrentTab(UrlClassifier.NTP_URL);
             }
         });
-        ui.topToolbar.addView(ui.homeBtn, new LinearLayout.LayoutParams(ui.dp(44), ui.dp(44)));
+        ui.topToolbar.addView(ui.homeBtn, new LinearLayout.LayoutParams(ui.dp(38), ui.dp(38)));
 
         // 40dp Omnibox Pill
         ui.omniboxPill = new LinearLayout(ui);
         ui.omniboxPill.setTag("velo_omnibox_pill");
         ui.omniboxPill.setOrientation(LinearLayout.HORIZONTAL);
         ui.omniboxPill.setGravity(Gravity.CENTER_VERTICAL);
-        ui.omniboxPill.setMinimumHeight(ui.dp(40));
+        ui.omniboxPill.setMinimumHeight(ui.dp(36));
         ui.omniboxPill.setPadding(ui.dp(5), 0, ui.dp(3), 0);
 
         ui.siteInfoBtn = new ImageView(ui);
@@ -103,17 +103,17 @@ final class BrowserBars {
                 }
             }
         });
-        ui.omniboxPill.addView(ui.siteInfoBtn, new LinearLayout.LayoutParams(ui.dp(32), ui.dp(32)));
+        ui.omniboxPill.addView(ui.siteInfoBtn, new LinearLayout.LayoutParams(ui.dp(28), ui.dp(28)));
 
         // host (bold, start-aligned) over the tab position dots; the neighbour's host slides in on a swipe
-        ui.omniboxText = VeloTheme.text(ui, "Tìm kiếm hoặc nhập địa chỉ web", 14.5f,
+        ui.omniboxText = VeloTheme.text(ui, "Tìm kiếm hoặc nhập địa chỉ web", 12.5f,
                 VeloTheme.textSecondary(ui, inc), true);
         ui.omniboxText.setTag("velo_omnibox_text");
         ui.omniboxText.setSingleLine(true);
         ui.omniboxText.setEllipsize(TextUtils.TruncateAt.END);
         ui.omniboxText.setGravity(Gravity.START | Gravity.CENTER_VERTICAL);
         ui.omniboxText.setIncludeFontPadding(false);
-        ui.omniboxGhostText = VeloTheme.text(ui, "", 14.5f, VeloTheme.textPrimary(ui, inc), true);
+        ui.omniboxGhostText = VeloTheme.text(ui, "", 12.5f, VeloTheme.textPrimary(ui, inc), true);
         ui.omniboxGhostText.setSingleLine(true);
         ui.omniboxGhostText.setEllipsize(TextUtils.TruncateAt.END);
         ui.omniboxGhostText.setGravity(Gravity.START | Gravity.CENTER_VERTICAL);
@@ -150,7 +150,7 @@ final class BrowserBars {
                 ui.island.openAudioDspStudio();
             }
         });
-        LinearLayout.LayoutParams dspLp = new LinearLayout.LayoutParams(ui.dp(30), ui.dp(30));
+        LinearLayout.LayoutParams dspLp = new LinearLayout.LayoutParams(ui.dp(26), ui.dp(26));
         dspLp.rightMargin = ui.dp(3);
         ui.omniboxPill.addView(ui.dspBarBtn, dspLp);
 
@@ -169,12 +169,12 @@ final class BrowserBars {
                         ui.activeCustomVideoView);
             }
         });
-        ui.omniboxPill.addView(ui.videoChipBtn, new LinearLayout.LayoutParams(ui.dp(30), ui.dp(30)));
+        ui.omniboxPill.addView(ui.videoChipBtn, new LinearLayout.LayoutParams(ui.dp(26), ui.dp(26)));
 
         // Reload / stop inside the address pill (one tap, no menu trip)
         ui.pillReloadBtn = new ImageView(ui);
         ui.pillReloadBtn.setTag("velo_pill_reload");
-        int prp = ui.dp(8);
+        int prp = ui.dp(5);
         ui.pillReloadBtn.setPadding(prp, prp, prp, prp);
         ui.pillReloadBtn.setContentDescription("Tải lại");
         ui.pillReloadBtn.setVisibility(View.GONE);
@@ -195,7 +195,7 @@ final class BrowserBars {
                 }
             }
         });
-        ui.omniboxPill.addView(ui.pillReloadBtn, new LinearLayout.LayoutParams(ui.dp(32), ui.dp(32)));
+        ui.omniboxPill.addView(ui.pillReloadBtn, new LinearLayout.LayoutParams(ui.dp(28), ui.dp(28)));
         ui.omniboxPill.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -215,7 +215,7 @@ final class BrowserBars {
         ui.capsuleFrame.setTag("velo_capsule");
         ui.capsuleFrame.addView(ui.omniboxPill, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-        LinearLayout.LayoutParams pillLp = new LinearLayout.LayoutParams(0, ui.dp(44), 1f);
+        LinearLayout.LayoutParams pillLp = new LinearLayout.LayoutParams(0, ui.dp(38), 1f);
         pillLp.leftMargin = ui.dp(2);
         pillLp.rightMargin = ui.dp(4);
         ui.topToolbar.addView(ui.capsuleFrame, pillLp);
@@ -224,9 +224,9 @@ final class BrowserBars {
         ui.tabCounterBtn = new FrameLayout(ui);
         ui.tabCounterBtn.setTag("velo_tab_switcher_btn");
         ui.tabCounterBtn.setContentDescription("Chuyển tab");
-        ui.tabCounterBox = VeloTheme.text(ui, "1", 10.5f, VeloTheme.textPrimary(ui, inc), true);
+        ui.tabCounterBox = VeloTheme.text(ui, "1", 9.5f, VeloTheme.textPrimary(ui, inc), true);
         ui.tabCounterBox.setGravity(Gravity.CENTER);
-        FrameLayout.LayoutParams boxLp = new FrameLayout.LayoutParams(ui.dp(19), ui.dp(19), Gravity.CENTER);
+        FrameLayout.LayoutParams boxLp = new FrameLayout.LayoutParams(ui.dp(17), ui.dp(17), Gravity.CENTER);
         ui.tabCounterBtn.addView(ui.tabCounterBox, boxLp);
         ui.tabCounterBtn.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -244,10 +244,10 @@ final class BrowserBars {
         // [count | +]: the tab count opens the switcher, "+" opens a new tab (hold: more ways to open one)
         ui.newTabBtn = new ImageView(ui);
         ui.newTabBtn.setTag("velo_new_tab_btn");
-        int ntp = ui.dp(10);
+        int ntp = ui.dp(8);
         ui.newTabBtn.setPadding(ntp, ntp, ntp, ntp);
         ui.newTabBtn.setContentDescription("Tab mới");
-        ui.newTabBtn.setImageDrawable(VeloIcons.stroke(ui, VeloIcons.PLUS, 20, Color.WHITE));
+        ui.newTabBtn.setImageDrawable(VeloIcons.stroke(ui, VeloIcons.PLUS, 17, Color.WHITE));
         ui.newTabBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -706,9 +706,9 @@ final class BrowserBars {
         List<LinearLayout.LayoutParams> lps = new ArrayList<>();
         if (VeloConfig.isShowBackButton(ui)) {
             items.add(ui.homeBtn);
-            lps.add(new LinearLayout.LayoutParams(ui.dp(44), ui.dp(48)));
+            lps.add(new LinearLayout.LayoutParams(ui.dp(38), ui.dp(48)));
         }
-        LinearLayout.LayoutParams pillLp = new LinearLayout.LayoutParams(0, ui.dp(44), 1f);
+        LinearLayout.LayoutParams pillLp = new LinearLayout.LayoutParams(0, ui.dp(38), 1f);
         pillLp.leftMargin = ui.dp(2);
         pillLp.rightMargin = ui.dp(2);
         ui.capsuleFrame.setMinimumWidth(ui.dp(112));
@@ -716,9 +716,9 @@ final class BrowserBars {
         lps.add(pillLp);
         placeTabCounter(false);
         items.add(ui.tabCounterBtn);
-        lps.add(new LinearLayout.LayoutParams(ui.dp(44), ui.dp(48)));
+        lps.add(new LinearLayout.LayoutParams(ui.dp(38), ui.dp(48)));
         items.add(ui.newTabBtn);
-        lps.add(new LinearLayout.LayoutParams(ui.dp(44), ui.dp(48)));
+        lps.add(new LinearLayout.LayoutParams(ui.dp(38), ui.dp(48)));
         items.add(ui.menuBtn);
         lps.add(new LinearLayout.LayoutParams(ui.dp(48), ui.dp(48)));
         if (left) {
@@ -769,7 +769,7 @@ final class BrowserBars {
             }
             if (ui.newTabBtn.getParent() != ui.tabSplitBtn) {
                 detachFromParent(ui.newTabBtn);
-                int ntp = ui.dp(10);
+                int ntp = ui.dp(8);
                 ui.newTabBtn.setPadding(ntp, ntp, ntp, ntp);
                 ui.tabSplitBtn.addView(ui.newTabBtn, new LinearLayout.LayoutParams(ui.dp(42), ui.dp(40)));
             }
