@@ -60,13 +60,15 @@ final class BrowserBars {
         ui.mainBarsColumn = new LinearLayout(ui);
         ui.mainBarsColumn.setOrientation(LinearLayout.VERTICAL);
 
-        // 1. Compact Top Toolbar
+        // 1. Compact Floating Liquid Glass Top Toolbar
         ui.topToolbar = new LinearLayout(ui);
         ui.topToolbar.setTag("velo_top_toolbar");
         ui.topToolbar.setOrientation(LinearLayout.HORIZONTAL);
         ui.topToolbar.setGravity(Gravity.CENTER_VERTICAL);
-        ui.topToolbar.setMinimumHeight(ui.dp(46));
-        ui.topToolbar.setPadding(ui.dp(4), ui.dp(4), ui.dp(4), ui.dp(4));
+        ui.topToolbar.setClipChildren(false);
+        ui.topToolbar.setClipToPadding(false);
+        ui.topToolbar.setMinimumHeight(ui.dp(48));
+        ui.topToolbar.setPadding(ui.dp(8), ui.dp(5), ui.dp(8), ui.dp(5));
 
         ui.homeBtn = new ImageView(ui);
         int hp = ui.dp(11);
@@ -292,8 +294,9 @@ final class BrowserBars {
         ui.tabSplitBtn.setTag("velo_tab_split");
         ui.tabSplitBtn.setOrientation(LinearLayout.HORIZONTAL);
         ui.tabSplitBtn.setGravity(Gravity.CENTER_VERTICAL);
-        ui.tabSplitShape = VeloGlass.pane(ui, VeloGlass.pick(ui, 99f, 20f), 0).clear();
+        ui.tabSplitShape = VeloGlass.pane(ui, 99f, 0).forceGlass().clear().elevated();
         ui.tabSplitBtn.setBackground(ui.tabSplitShape);
+        ui.tabSplitBtn.setElevation(ui.dp(3));
         ui.tabSplitBtn.addView(ui.tabCounterBtn, new LinearLayout.LayoutParams(ui.dp(34), ui.dp(34)));
         ui.tabSplitDivider = new View(ui);
         LinearLayout.LayoutParams divLp = new LinearLayout.LayoutParams(Math.max(1, ui.dp(1)), ui.dp(16));
@@ -447,8 +450,10 @@ final class BrowserBars {
         ui.bottomNavToolbar.setTag("velo_bottom_nav_toolbar");
         ui.bottomNavToolbar.setOrientation(LinearLayout.HORIZONTAL);
         ui.bottomNavToolbar.setGravity(Gravity.CENTER_VERTICAL);
-        ui.bottomNavToolbar.setMinimumHeight(ui.dp(44));
-        ui.bottomNavToolbar.setPadding(ui.dp(4), ui.dp(2), ui.dp(4), ui.dp(2));
+        ui.bottomNavToolbar.setClipChildren(false);
+        ui.bottomNavToolbar.setClipToPadding(false);
+        ui.bottomNavToolbar.setMinimumHeight(ui.dp(46));
+        ui.bottomNavToolbar.setPadding(ui.dp(8), ui.dp(4), ui.dp(8), ui.dp(4));
 
         ui.navBackBtn = new ImageView(ui);
         int nbp = ui.dp(10);
@@ -702,21 +707,34 @@ final class BrowserBars {
         List<LinearLayout.LayoutParams> lps = new ArrayList<>();
         if (VeloConfig.isShowBackButton(ui)) {
             items.add(ui.homeBtn);
-            lps.add(new LinearLayout.LayoutParams(ui.dp(38), ui.dp(40)));
+            LinearLayout.LayoutParams hlp = new LinearLayout.LayoutParams(ui.dp(38), ui.dp(40));
+            hlp.leftMargin = ui.dp(1);
+            hlp.rightMargin = ui.dp(2);
+            lps.add(hlp);
         }
-        LinearLayout.LayoutParams pillLp = new LinearLayout.LayoutParams(0, ui.dp(36), 1f);
-        pillLp.leftMargin = ui.dp(2);
-        pillLp.rightMargin = ui.dp(2);
+        LinearLayout.LayoutParams pillLp = new LinearLayout.LayoutParams(0, ui.dp(38), 1f);
+        pillLp.leftMargin = ui.dp(3);
+        pillLp.rightMargin = ui.dp(3);
         ui.capsuleFrame.setMinimumWidth(ui.dp(112));
         items.add(ui.capsuleFrame);
         lps.add(pillLp);
         placeTabCounter(false);
         items.add(ui.tabCounterBtn);
-        lps.add(new LinearLayout.LayoutParams(ui.dp(38), ui.dp(40)));
+        LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(ui.dp(38), ui.dp(40));
+        tlp.leftMargin = ui.dp(2);
+        tlp.rightMargin = ui.dp(2);
+        lps.add(tlp);
         items.add(ui.newTabBtn);
-        lps.add(new LinearLayout.LayoutParams(ui.dp(38), ui.dp(40)));
+        LinearLayout.LayoutParams nlp = new LinearLayout.LayoutParams(ui.dp(38), ui.dp(40));
+        nlp.leftMargin = ui.dp(2);
+        nlp.rightMargin = ui.dp(1);
+        lps.add(nlp);
         items.add(ui.menuBtn);
         lps.add(new LinearLayout.LayoutParams(ui.dp(48), ui.dp(48)));
+        ui.homeBtn.setElevation(ui.dp(2.5f));
+        ui.tabCounterBtn.setElevation(ui.dp(2.5f));
+        ui.newTabBtn.setElevation(ui.dp(2.5f));
+        ui.menuBtn.setElevation(ui.dp(3f));
         if (left) {
             Collections.reverse(items);
             Collections.reverse(lps);
@@ -905,9 +923,9 @@ final class BrowserBars {
                         ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
             }
         }
-        ui.topToolbar.setPadding(ui.dp(4), ui.dp(4), ui.dp(4), ui.dp(4));
-        ui.bottomNavToolbar.setPadding(merged && !yt ? ui.dp(4) : ui.dp(6), ui.dp(merged && !yt ? 2 : 3),
-                merged && !yt ? ui.dp(4) : ui.dp(6), ui.dp(merged && !yt ? 2 : 3));
+        ui.topToolbar.setPadding(ui.dp(8), ui.dp(5), ui.dp(8), ui.dp(5));
+        ui.bottomNavToolbar.setPadding(merged && !yt ? ui.dp(8) : ui.dp(8), ui.dp(merged && !yt ? 4 : 4),
+                merged && !yt ? ui.dp(8) : ui.dp(8), ui.dp(merged && !yt ? 4 : 4));
         ui.viewportContainer.setPadding(0, 0, 0, 0);
         ui.ytStatusSpacer.setPadding(0, 0, 0, 0);
         WindowInsetsApplier.applySplitBrowserBarsInsets(ui.rootStack, (yt || merged) ? ui.ytStatusSpacer : ui.topToolbar,

@@ -55,7 +55,7 @@ public final class VeloTheme {
     static final int GLASS_DARK_SECONDARY = 0xFFC6CBD9;
     static final int GLASS_DARK_ACCENT = 0xFFB3C2FF;
 
-    private static volatile int forcedThemeMode = 0; // 0=System, 1=Light, 2=Dark
+    private static volatile int forcedThemeMode = 1; // 0=System, 1=Light (default), 2=Dark
     private static volatile Typeface cachedRegular;
     private static volatile Typeface cachedMedium;
 

@@ -417,7 +417,8 @@ public class Velo139Test {
             int a = m.indexOf("browser." + s + "\"");
             assert a > 0 && m.substring(a, m.indexOf("/>", a)).contains("dataSync") : s;
         }
-        assert m.contains("FOREGROUND_SERVICE_DATA_SYNC") && m.contains("RECEIVE_BOOT_COMPLETED")
+        assert m.contains("FOREGROUND_SERVICE_DATA_SYNC")
+                && !m.contains("REQUEST_INSTALL_PACKAGES")
                 && m.contains("BIND_JOB_SERVICE");
         String js = Velo113FeaturesTest.src("VeloVideoScriptBuilder.java");
         assert js.contains("function absU(u){if(!u)return '';") : "an empty address became the page's own";

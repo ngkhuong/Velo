@@ -132,7 +132,7 @@ public final class VeloConfig {
     }
 
     public static int getThemeMode(Context ctx) {
-        return prefs(ctx).getInt(KEY_THEME_MODE, 0);
+        return prefs(ctx).getInt(KEY_THEME_MODE, 1); // default to Light theme
     }
 
     public static void setThemeMode(Context ctx, int mode) {

@@ -524,7 +524,7 @@ final class CapsuleBar {
             text.setTypeface(boldTypeface());
             dim.setTextSize(10.5f * density);
             dim.setFontFeatureSettings("tnum");
-            bg = VeloGlass.pane(ctx, 99f, 0);
+            bg = VeloGlass.pane(ctx, 99f, 0).forceGlass().elevated();
             waves = new BarWaves(this, new BarWaves.Water[]{bg}, BarWaves.CALM_FRAME_MS, new BarWaves.Stage() {
                 @Override
                 public boolean inFront() {
@@ -537,7 +537,7 @@ final class CapsuleBar {
                 }
             });
             setBackground(bg);
-            setElevation(3f * density);
+            setElevation(5f * density);
             setClickable(true);
             setFocusable(true);
             rimPaint.setStyle(Paint.Style.STROKE);
@@ -599,8 +599,10 @@ final class CapsuleBar {
             }
             this.fillColor = fillColor;
             this.textColor = textColor;
-            bg.floating(PageTint.luminance(textColor) > 0.4 ? VeloGlass.DARK : VeloGlass.LIGHT).setTint(
-                    VeloGlass.pick(getContext(), (fillColor & 0x00FFFFFF) | 0x8C000000, fillColor));
+            // Always bright crystal Liquid Glass regardless of theme mode
+            bg.floating(VeloGlass.LIGHT)
+                    .setTint(0xA6FFFFFF);
+            bg.outline(Math.max(1f, 0.9f * density), 0x260F172A);
             rimTrack.setColor(alpha(textColor, 0x22));
             text.setColor(textColor);
             dim.setColor(alpha(textColor, 0xA6));

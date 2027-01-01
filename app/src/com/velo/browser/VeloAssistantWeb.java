@@ -254,7 +254,7 @@ public final class VeloAssistantWeb {
                     + "viet giup|soan giup|dat cau|viet code|viet ham|tinh nham)\\b");
 
     private static final Pattern CASUAL_OR_SELF = Pattern.compile(
-            "^(?:(ban|em|may|velo|tro ly|anh|chi|thieu gia|bon thieu gia|bo may|tao)\\s+"
+            "^(?:(ban|em|may|k34|velo|tro ly|anh|chi|thieu gia|bon thieu gia|bo may|tao)\\s+"
                     + "(la ai|ten gi|ten la gi|biet lam gi|lam duoc gi|bao nhieu tuoi|o dau)\\b|"
                     + "(chao|xin chao|alo|hi|hello|hey|cam on)\\b)|"
                     + "\\bhom nay\\s+(an gi|nau gi|mac gi|lam gi|minh buon|chan qua|met qua|vui qua)\\b");
@@ -371,7 +371,7 @@ public final class VeloAssistantWeb {
         }
 
         // 3. General factual / web search queries (skip pure creative / local translation / identity & casual chat)
-        String cleanF = f.replaceAll("^(velo oi|hey velo|cho minh hoi|cho hoi|hoi|giup minh|lam on)\\s*,?\\s*", "");
+        String cleanF = f.replaceAll("^(k34 oi|hey k34|velo oi|hey velo|cho minh hoi|cho hoi|hoi|giup minh|lam on)\\s*,?\\s*", "");
         if (CASUAL_OR_SELF.matcher(cleanF).find()) {
             return new Plan(NONE);
         }
@@ -566,7 +566,7 @@ public final class VeloAssistantWeb {
 
     static String cleanSearchQuery(String orig) {
         String s = orig.trim().replaceAll("[?!.]+$", "").trim();
-        s = s.replaceAll("(?i)^(velo ơi|hey velo|cho mình hỏi|cho hỏi|giúp mình|làm ơn)\\s*,?\\s*", "");
+        s = s.replaceAll("(?i)^(k34 ơi|hey k34|velo ơi|hey velo|cho mình hỏi|cho hỏi|giúp mình|làm ơn)\\s*,?\\s*", "");
         s = s.replaceAll("(?i)^(hãy\\s+)?(tìm kiếm|tìm hiểu về|tìm hiểu|tra cứu|tìm giúp mình|tìm cho mình|tìm)\\s+", "");
         s = s.replaceAll("(?i)\\s+(giúp mình|cho mình|nhé|nha|với|ạ)$", "").trim();
         return s.isEmpty() ? orig.trim() : s;

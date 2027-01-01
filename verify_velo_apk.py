@@ -44,7 +44,7 @@ def main():
             version = f.read().strip()
     expected_vcode = str(compute_version_code(version))
 
-    apk = os.path.join(ROOT, "out", f"Velo-{version}-vi.apk")
+    apk = os.path.join(ROOT, "out", f"K34-Browser-{version}.apk")
     assert os.path.isfile(apk), f"Missing built APK: {apk}"
     bt = find_build_tools()
     aapt2 = os.path.join(bt, "aapt2")
@@ -61,7 +61,7 @@ def main():
     assert f"versionName='{version}'" in badging, f"versionName mismatch in badging:\n{badging[:400]}"
     assert f"versionCode='{expected_vcode}'" in badging, f"versionCode mismatch in badging:\n{badging[:400]}"
     assert ("minSdkVersion:'24'" in badging or "sdkVersion:'24'" in badging), f"minSdkVersion must be 24:\n{badging[:400]}"
-    assert "application-label:'K34'" in badging, f"Label must be K34:\n{badging[:400]}"
+    assert "application-label:'K34 Browser'" in badging, f"Label must be K34 Browser:\n{badging[:400]}"
     print(f"[Gate 2/8 PASS] Identity & version synced: com.velo.browser v{version} (code={expected_vcode}, minSdk=24)")
 
     # Gate 3: Pure native lightweight footprint (< 5.00 MB hard requirement, zero legacy/Firebase/Kotlin bloat)

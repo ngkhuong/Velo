@@ -50,7 +50,7 @@ final class BarChip extends Drawable implements Drawable.Callback {
         rim.setStrokeWidth(Math.max(1f, 0.9f * density));
         fill.setColor(0xFFFFFFFF);
         rim.setColor(0);
-        glass = mask || !VeloGlass.on(ctx) ? null : VeloGlass.pane(ctx, 99f, 0).clear();
+        glass = mask ? null : VeloGlass.pane(ctx, 99f, 0).forceGlass().clear().elevated();
         if (glass != null) {
             glass.setCallback(this);
         }
@@ -58,14 +58,14 @@ final class BarChip extends Drawable implements Drawable.Callback {
 
     /** Clear lens for a button drawn in the bar's ink colour {@code fg}. */
     static BarChip tone(Context ctx, int fg) {
-        BarChip c = new BarChip(ctx, 32f * ctx.getResources().getDisplayMetrics().density, false);
+        BarChip c = new BarChip(ctx, 34f * ctx.getResources().getDisplayMetrics().density, false);
         c.setInk(fg);
         return c;
     }
 
     /** Coloured lens for the main button. */
     static BarChip hero(Context ctx, boolean dark) {
-        BarChip c = new BarChip(ctx, 32f * ctx.getResources().getDisplayMetrics().density, false);
+        BarChip c = new BarChip(ctx, 34f * ctx.getResources().getDisplayMetrics().density, false);
         c.hero = true;
         if (c.glass == null) {
             c.gradient = dark ? HERO_DARK : HERO_LIGHT;
@@ -99,7 +99,10 @@ final class BarChip extends Drawable implements Drawable.Callback {
             return;
         }
         if (glass != null) {
+            boolean lightInk = PageTint.luminance(fg) > 0.4;
+            glass.floating(lightInk ? VeloGlass.DARK : VeloGlass.LIGHT);
             glass.setTint(glassTint(fg));
+            glass.outline(Math.max(1f, 0.85f * density), lightInk ? 0x33FFFFFF : 0x1E0F172A);
         } else if (fill.getColor() != fillTone(fg)) {
             fill.setColor(fillTone(fg));
             rim.setColor(rimTone(fg));

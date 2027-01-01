@@ -447,8 +447,8 @@ final class BrowserMediaIsland {
             return;
         }
         boolean inc = ui.isIncognitoMode();
-        boolean dark = VeloTheme.isDark(ui, inc);
-        ui.readingIsland.setColors(dark ? 0xF0ECEEF3 : 0xF0171A22, dark ? 0xFF15171D : 0xFFF4F5F8);
+        // Always bright luminous Liquid Glass pill with crisp dark text across all themes
+        ui.readingIsland.setColors(0xA6FFFFFF, 0xFF141824);
         if (isBackgroundReaderActive()) {
             boolean playing = ui.pageReader.isPlaying();
             int accent = VeloTheme.accent(ui, inc);
@@ -485,7 +485,7 @@ final class BrowserMediaIsland {
         BrowserTab cur = ui.activeTab();
         String host = cur == null || cur.isNtp() ? "Tab m\u1edbi" : UrlClassifier.formatDisplayHost(cur.url);
         int dot = cur != null && cur.pageTint != 0 && !inc
-                ? VeloMotionSpec.photonTone(cur.pageTint, VeloTheme.accent(ui, inc), dark)
+                ? VeloMotionSpec.photonTone(cur.pageTint, VeloTheme.LIGHT_ACCENT, false)
                 : VeloMotionSpec.badgeColor(UrlClassifier.extractHost(cur != null ? cur.url : ""));
         ui.readingIsland.setContent(host, ui.activeTabIndex, ui.tabs.size(), dot);
         ui.readingIsland.setProgress(cur == null || cur.isNtp() ? -1f : VeloMotionSpec.readFraction(cur.readPermille));

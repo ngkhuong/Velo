@@ -41,11 +41,12 @@ final class BrowserBarColors {
         int sec = VeloTheme.textSecondary(ui, inc);
 
         ui.rootStack.setBackgroundColor(VeloTheme.bg(ui, inc));
-        // compact capsule: a long lens over the bar's picture, full radius
-        ui.omniboxPillShape = VeloGlass.pane(ui, VeloGlass.pick(ui, 99f, 20f), pillFill(pageTint().pillColor()));
+        // iOS-style floating Liquid Glass capsule pill in every theme mode
+        ui.omniboxPillShape = VeloGlass.pane(ui, 99f, pillFill(pageTint().pillColor())).forceGlass().elevated();
         applyPillStroke();
         ui.omniboxPill.setBackground(new android.graphics.drawable.RippleDrawable(
                 android.content.res.ColorStateList.valueOf(dark ? 0x22FFFFFF : 0x14000000), ui.omniboxPillShape, null));
+        ui.capsuleFrame.setElevation(ui.dp(3));
         // bar / pill / divider backgrounds, status bar, then icons and text
         pageTint().reapply();
         applyBarForeground();
@@ -171,13 +172,13 @@ final class BrowserBarColors {
         ui.omniboxText.setTextColor(cur == null || cur.isNtp() ? sec : fg);
         boolean split = ui.tabCounterBtn.getParent() == ui.tabSplitBtn;
         if (split) {
-            // default look: the split button is the bar's ink colour with the bar colour cut out of it
-            boolean liquid = VeloGlass.on(ui);
-            int ink = liquid ? fg : bar | 0xFF000000;
-            ui.tabSplitShape.setTint(liquid ? BarChip.glassTint(fg) : fg);
-            ui.tabCounterBox.setTextColor(ink);
-            tintIcon(ui.newTabBtn, ink);
-            ui.tabSplitDivider.setBackgroundColor(CapsuleBar.alpha(ink, 0x40));
+            boolean lightInk = PageTint.luminance(fg) > 0.4;
+            ui.tabSplitShape.floating(lightInk ? VeloGlass.DARK : VeloGlass.LIGHT);
+            ui.tabSplitShape.setTint(BarChip.glassTint(fg));
+            ui.tabSplitShape.outline(Math.max(1f, ui.dp(0.85f)), lightInk ? 0x33FFFFFF : 0x1E0F172A);
+            ui.tabCounterBox.setTextColor(fg);
+            tintIcon(ui.newTabBtn, fg);
+            ui.tabSplitDivider.setBackgroundColor(CapsuleBar.alpha(fg, 0x30));
         } else {
             ui.tabCounterBox.setTextColor(fg);
             tintIcon(ui.newTabBtn, fg);
@@ -201,9 +202,10 @@ final class BrowserBarColors {
             ui.ytStatusSpacer.setBackgroundColor(bar);
         }
         if (ui.omniboxPillShape != null) {
+            ui.omniboxPillShape.floating(pageTint().barDark() ? VeloGlass.DARK : VeloGlass.LIGHT);
             ui.omniboxPillShape.setTint(pillFill(pill));
         }
-        int hairline = (divider & 0x00FFFFFF) | 0x99000000;
+        int hairline = (divider & 0x00FFFFFF) | 0x26000000;
         ui.toolbarBottomDivider.setBackgroundColor(hairline);
         if (ui.bottomToolbarTopDivider != null) {
             ui.bottomToolbarTopDivider.setBackgroundColor(hairline);
@@ -269,13 +271,15 @@ final class BrowserBarColors {
     }
 
     private int pillFill(int pill) {
-        return VeloGlass.on(ui) ? (pill & 0x00FFFFFF) | 0x7A000000 : pill;
+        boolean darkBar = pageTint().barDark();
+        return darkBar ? ((pill & 0x00FFFFFF) | 0x7A000000) : 0x9EFFFFFF;
     }
 
-    /** Default look: a hairline round the address pill (the glass one has its own lit rim). */
+    /** Crisp specular glass rim around the floating address pill across all themes. */
     private void applyPillStroke() {
-        if (ui.omniboxPillShape != null && !VeloGlass.on(ui)) {
-            ui.omniboxPillShape.outline(Math.max(1, ui.dp(0.8f)), pageTint().barDark() ? 0x1FFFFFFF : 0x14000000);
+        if (ui.omniboxPillShape != null) {
+            ui.omniboxPillShape.outline(Math.max(1, ui.dp(0.9f)),
+                    pageTint().barDark() ? 0x38FFFFFF : 0x220F172A);
         }
     }
 
@@ -334,10 +338,10 @@ final class BrowserBarColors {
             ui.tabCounterBox.setLayoutParams(new FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
                     ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.CENTER));
             ui.tabCounterBox.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 11.5f);
-            ui.tabCounterBtn.setBackground(VeloTheme.ripple(ui, Color.TRANSPARENT, 20f, dark == VeloGlass.on(ui)));
+            ui.tabCounterBtn.setBackground(VeloTheme.ripple(ui, Color.TRANSPARENT, 20f, dark));
             ui.newTabBtn.setScaleType(ImageView.ScaleType.FIT_CENTER);
-            ui.newTabBtn.setImageDrawable(VeloIcons.stroke(ui, VeloIcons.PLUS, 16, Color.WHITE));
-            ui.newTabBtn.setBackground(VeloTheme.ripple(ui, Color.TRANSPARENT, 20f, dark == VeloGlass.on(ui)));
+            ui.newTabBtn.setImageDrawable(VeloIcons.stroke(ui, VeloIcons.PLUS, 16, pri));
+            ui.newTabBtn.setBackground(VeloTheme.ripple(ui, Color.TRANSPARENT, 20f, dark));
         } else {
             tabCounterFrame = VeloTheme.rounded(ui, Color.TRANSPARENT, 5.5f, Math.max(2, ui.dp(1.6f)), pri);
             ui.tabCounterBox.setBackground(tabCounterFrame);

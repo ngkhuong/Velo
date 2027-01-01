@@ -1,4 +1,4 @@
-name: Build & Release Velo Browser APK
+name: Build & Release K34 Browser APK
 
 on:
   push:
@@ -64,7 +64,7 @@ jobs:
           fi
           echo "should_release=${SHOULD_RELEASE}" >> "$GITHUB_OUTPUT"
 
-      - name: Build pure native Velo APK & run 9 TDD test suites
+      - name: Build pure native K34 Browser APK & run TDD test suites
         env:
           VELO_VERSION: ${{ steps.meta.outputs.version }}
           VELO_KEYSTORE_BASE64: ${{ secrets.VELO_KEYSTORE_BASE64 }}
@@ -81,17 +81,17 @@ jobs:
       - name: Upload APK CI artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Velo-${{ steps.meta.outputs.version }}-vi
-          path: out/Velo-${{ steps.meta.outputs.version }}-vi.apk
+          name: K34-Browser-${{ steps.meta.outputs.version }}
+          path: out/K34-Browser-${{ steps.meta.outputs.version }}.apk
 
       - name: Publish or update GitHub Release
         if: steps.meta.outputs.should_release == 'true'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.meta.outputs.tag }}
-          name: Velo Browser v${{ steps.meta.outputs.version }}
+          name: K34 Browser v${{ steps.meta.outputs.version }}
           target_commitish: ${{ github.sha }}
           body_path: CHANGELOG.md
           draft: false
           prerelease: false
-          files: out/Velo-${{ steps.meta.outputs.version }}-vi.apk
+          files: out/K34-Browser-${{ steps.meta.outputs.version }}.apk

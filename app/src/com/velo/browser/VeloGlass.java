@@ -774,9 +774,10 @@ final class VeloGlass {
         private final Paint edge = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final RectF box = new RectF();
         private final Matrix matrix = new Matrix();
-        private final Object lens;
-        /** Default look: just the tint as a plain rounded shape. */
-        private final boolean solid;
+        private Object lens;
+        /** Default look: just the tint as a plain rounded shape unless forceGlass() is called. */
+        private boolean solid;
+        private boolean elevatedShadow;
         private BitmapShader still;
         private Bitmap stillOf;
         private int tint;
@@ -812,6 +813,24 @@ final class VeloGlass {
                 this.mode = mode;
                 invalidateSelf();
             }
+            return this;
+        }
+
+        /** Always render with Liquid Glass refraction & rim regardless of Settings look toggle. */
+        Pane forceGlass() {
+            if (solid) {
+                solid = false;
+                if (lens == null) {
+                    lens = newShader(LENS);
+                }
+                invalidateSelf();
+            }
+            return this;
+        }
+
+        /** Adds a subtle floating shadow alpha to the view outline (iOS Liquid Glass cards/pills). */
+        Pane elevated() {
+            elevatedShadow = true;
             return this;
         }
 
@@ -1039,12 +1058,12 @@ final class VeloGlass {
             canvas.drawRoundRect(box.left + in, box.top + in, box.right - in, box.bottom - in, corner, corner, edge);
         }
 
-        /** Clips children to the glass; no shadow, it would show through. */
+        /** Clips children to the glass; elevated glass casts a soft diffused shadow. */
         @Override
         public void getOutline(Outline outline) {
             setBox(getBounds());
             outline.setRoundRect(Math.round(box.left), Math.round(box.top), Math.round(box.right), Math.round(box.bottom), corner());
-            outline.setAlpha(solid && Color.alpha(tint) == 255 ? 1f : 0f);
+            outline.setAlpha(elevatedShadow ? 0.35f : (solid && Color.alpha(tint) == 255 ? 1f : 0f));
         }
 
         @Override

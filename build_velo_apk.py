@@ -297,8 +297,8 @@ def main():
         zf.write(dex_path, "classes.dex", compress_type=zipfile.ZIP_DEFLATED)
 
     print("[5/5] Zipaligning & signing APK...", flush=True)
-    aligned_apk = os.path.join(build_dir, "velo-aligned.apk")
-    out_apk = os.path.join(out_dir, f"Velo-{version}-vi.apk")
+    aligned_apk = os.path.join(build_dir, "k34-browser-aligned.apk")
+    out_apk = os.path.join(out_dir, f"K34-Browser-{version}.apk")
     run([zipalign, "-f", "-p", "4", unsigned_apk, aligned_apk])
 
     ks_path, ks_alias, ks_pass, key_pass, sign_mode = resolve_signing_credentials(build_dir)
