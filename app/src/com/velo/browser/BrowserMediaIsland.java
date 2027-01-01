@@ -114,10 +114,10 @@ final class BrowserMediaIsland {
         if (ui.dspBarBtn != null) {
             int ic = dspOn ? 0xFF00E0C8 : VeloTheme.accent(ui, inc);
             int bg = dspOn ? (dark ? 0x387C5CFF : 0x247C5CFF) : VeloTheme.accentSoft(ui, inc);
-            ui.dspBarBtn.setImageDrawable(VeloIcons.chipLayer(ui, VeloIcons.EQ, 30, 6, ic, bg));
+            ui.dspBarBtn.setImageDrawable(VeloIcons.chipLayer(ui, VeloIcons.EQ, 24, 5, ic, bg));
         }
         if (ui.ytDspBtn != null) {
-            ui.ytDspBtn.setImageDrawable(VeloIcons.stroke(ui, VeloIcons.EQ, 20,
+            ui.ytDspBtn.setImageDrawable(VeloIcons.stroke(ui, VeloIcons.EQ, 16,
                     dspOn ? 0xFF00E0C8 : barForeground));
         }
     }

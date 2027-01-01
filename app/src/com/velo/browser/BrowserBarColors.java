@@ -51,7 +51,7 @@ final class BrowserBarColors {
         applyBarForeground();
         updateSystemBars();
 
-        ui.videoChipBtn.setImageDrawable(VeloIcons.chipLayer(ui, VeloIcons.VIDEO, 30, 6,
+        ui.videoChipBtn.setImageDrawable(VeloIcons.chipLayer(ui, VeloIcons.VIDEO, 24, 5,
                 acc, VeloTheme.accentSoft(ui, inc)));
         ui.island.styleDspToolbarIcons(pageTint().shownForeground());
 
@@ -182,7 +182,7 @@ final class BrowserBarColors {
             ui.tabCounterBox.setTextColor(fg);
             tintIcon(ui.newTabBtn, fg);
             if (tabCounterFrame != null) {
-                tabCounterFrame.setStroke(Math.max(2, ui.dp(1.7f)), fg);
+                tabCounterFrame.setStroke(Math.max(2, ui.dp(1.5f)), fg);
             }
         }
         if (ui.tabDots != null) {
@@ -238,7 +238,7 @@ final class BrowserBarColors {
     }
 
     private void styleBarButton(ImageView b, String icon, int fg, boolean dark) {
-        b.setImageDrawable(VeloIcons.stroke(ui, icon, 17, fg, 2.1f));
+        b.setImageDrawable(VeloIcons.stroke(ui, icon, 16, fg, 1.9f));
         b.setBackground(chipFor(fg, dark));
         VeloMotion.pressFeedback(b); // same listener each time: a soft press-in
     }
@@ -316,7 +316,7 @@ final class BrowserBarColors {
         }
         styleBarButton(ui.homeBtn, VeloIcons.HOME, pri, dark);
         ui.menuBtn.setScaleType(ImageView.ScaleType.CENTER);
-        ui.menuBtn.setImageDrawable(VeloIcons.stroke(ui, VeloIcons.MORE_VERT, 18, Color.WHITE, 2.4f));
+        ui.menuBtn.setImageDrawable(VeloIcons.stroke(ui, VeloIcons.MORE_VERT, 17, Color.WHITE, 2.2f));
         ui.menuBtn.setColorFilter(dark ? BarChip.HERO_ICON_DARK : BarChip.HERO_ICON_LIGHT,
                 android.graphics.PorterDuff.Mode.SRC_IN);
         ui.menuBtn.setBackground(BarChip.pressable(ui, BarChip.hero(ui, dark), dark));
@@ -333,20 +333,20 @@ final class BrowserBarColors {
             ui.tabCounterBox.setBackground(null);
             ui.tabCounterBox.setLayoutParams(new FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
                     ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.CENTER));
-            ui.tabCounterBox.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 13.5f);
+            ui.tabCounterBox.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 11.5f);
             ui.tabCounterBtn.setBackground(VeloTheme.ripple(ui, Color.TRANSPARENT, 20f, dark == VeloGlass.on(ui)));
             ui.newTabBtn.setScaleType(ImageView.ScaleType.FIT_CENTER);
-            ui.newTabBtn.setImageDrawable(VeloIcons.stroke(ui, VeloIcons.PLUS, 20, Color.WHITE));
+            ui.newTabBtn.setImageDrawable(VeloIcons.stroke(ui, VeloIcons.PLUS, 16, Color.WHITE));
             ui.newTabBtn.setBackground(VeloTheme.ripple(ui, Color.TRANSPARENT, 20f, dark == VeloGlass.on(ui)));
         } else {
-            tabCounterFrame = VeloTheme.rounded(ui, Color.TRANSPARENT, 6.5f, Math.max(2, ui.dp(1.9f)), pri);
+            tabCounterFrame = VeloTheme.rounded(ui, Color.TRANSPARENT, 5.5f, Math.max(2, ui.dp(1.6f)), pri);
             ui.tabCounterBox.setBackground(tabCounterFrame);
-            ui.tabCounterBox.setLayoutParams(new FrameLayout.LayoutParams(ui.dp(20), ui.dp(20), Gravity.CENTER));
-            ui.tabCounterBox.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 10.5f);
+            ui.tabCounterBox.setLayoutParams(new FrameLayout.LayoutParams(ui.dp(17), ui.dp(17), Gravity.CENTER));
+            ui.tabCounterBox.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 9.5f);
             ui.tabCounterBox.setTypeface(android.graphics.Typeface.create("sans-serif-medium", android.graphics.Typeface.BOLD));
             ui.tabCounterBtn.setBackground(chipFor(pri, dark));
             ui.newTabBtn.setScaleType(ImageView.ScaleType.CENTER);
-            ui.newTabBtn.setImageDrawable(VeloIcons.stroke(ui, VeloIcons.PLUS, 20, pri, 2.1f));
+            ui.newTabBtn.setImageDrawable(VeloIcons.stroke(ui, VeloIcons.PLUS, 16, pri, 1.9f));
             ui.newTabBtn.setBackground(chipFor(pri, dark));
         }
         styleBarButton(ui.ytSearchBtn, VeloIcons.SEARCH, pri, dark);

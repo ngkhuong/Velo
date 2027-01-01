@@ -10,8 +10,6 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.webkit.ValueCallback;
-import android.widget.CheckBox;
-import android.widget.CompoundButton;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -54,10 +52,10 @@ public final class SiteCardMenu {
         public boolean webDark;
         /** (1.1.6) The site has its own dark choice (differs from "Làm tối trang web"). */
         public boolean webDarkSite;
-        /** (1.1.6) Text size of the site in %. */
+        /** (1.1.6) Text size of the site (or global when {@link #textZoomAllPages} is true) in %. */
         public int textZoom = 100;
-        /** Whether text zoom applies globally across all pages. */
-        public boolean textZoomGlobal;
+        /** Whether text size adjustment applies to all pages. */
+        public boolean textZoomAllPages;
         public boolean certAccepted;
         public String translateTarget = "vi";
         /** Title of a tab closed in the last minutes (offered as "Mở lại"), or null. */
@@ -88,8 +86,8 @@ public final class SiteCardMenu {
         /** (1.1.6) Text size one step bigger (+1), smaller (-1) or back to 100 % (0); returns the new %. */
         int changeTextZoom(int dir);
 
-        /** Applies text zoom globally across all pages when true, or per-site when false. */
-        void setTextZoomGlobal(boolean enabled);
+        /** Toggles applying text size changes to all pages; returns the effective % for the active page. */
+        int setTextZoomAllPages(boolean all);
 
         /** Runs {@link #PROBE_JS} in the page; {@code cb} gets the raw result or null. */
         void probePage(ValueCallback<String> cb);
@@ -778,23 +776,22 @@ public final class SiteCardMenu {
             return box;
         }
 
-        /** (1.1.6) "Cỡ chữ": A−  [ 110% ]  A+  [x Mọi trang] ; tapping the value goes back to 100 %. */
+        /** (1.1.6) "Cỡ chữ": A−  [ 110% ]  A+ ; tapping the value goes back to 100 %, "Mọi trang" applies to all sites. */
         View textSizeRow() {
+            LinearLayout wrap = new LinearLayout(ctx);
+            wrap.setOrientation(LinearLayout.VERTICAL);
+
             LinearLayout row = new LinearLayout(ctx);
             row.setOrientation(LinearLayout.HORIZONTAL);
             row.setGravity(Gravity.CENTER_VERTICAL);
             row.setPadding(dp(4), dp(VeloGlass.pick(ctx, 12f, 8f)), 0, dp(2));
-
             TextView label = VeloTheme.text(ctx, "Cỡ chữ", 12.5f, textSec, false);
             row.addView(label, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-
-            final TextView value = VeloTheme.text(ctx, st.textZoom + "%", 13.5f,
-                    st.textZoom == 100 ? textPri : accent, true);
+            final TextView value = VeloTheme.text(ctx, st.textZoom + "%", 13.5f, st.textZoom == 100 ? textPri : accent, true);
             value.setGravity(Gravity.CENTER);
-            value.setMinWidth(dp(54));
+            value.setMinWidth(dp(62));
             value.setMinHeight(dp(44));
             value.setContentDescription("Cỡ chữ " + st.textZoom + " phần trăm, chạm để về mặc định");
-
             final View minus = zoomButton("A−", 13f, -1, value);
             final View plus = zoomButton("A+", 15f, 1, value);
             value.setOnClickListener(new View.OnClickListener() {
@@ -804,39 +801,60 @@ public final class SiteCardMenu {
                     v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
                 }
             });
-
-            row.addView(minus, new LinearLayout.LayoutParams(dp(42), dp(36)));
+            row.addView(minus, new LinearLayout.LayoutParams(dp(48), dp(36)));
             row.addView(value);
-            row.addView(plus, new LinearLayout.LayoutParams(dp(42), dp(36)));
+            row.addView(plus, new LinearLayout.LayoutParams(dp(48), dp(36)));
+            wrap.addView(row);
 
-            final CheckBox allPages = new CheckBox(ctx);
-            allPages.setText("Mọi trang");
-            allPages.setTextSize(11.5f);
-            allPages.setSingleLine(true);
-            allPages.setChecked(st.textZoomGlobal);
-            allPages.setTextColor(st.textZoomGlobal ? accent : textSec);
-            allPages.setButtonTintList(android.content.res.ColorStateList.valueOf(
-                    st.textZoomGlobal ? accent : textSec));
-            allPages.setPadding(dp(2), 0, dp(4), 0);
-            allPages.setMinHeight(dp(36));
-            allPages.setContentDescription("Áp dụng cỡ chữ cho tất cả các trang");
-            allPages.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+            final LinearLayout allRow = new LinearLayout(ctx);
+            allRow.setOrientation(LinearLayout.HORIZONTAL);
+            allRow.setGravity(Gravity.CENTER_VERTICAL);
+            allRow.setPadding(dp(4), dp(2), dp(8), dp(2));
+            allRow.setMinimumHeight(dp(36));
+            allRow.setBackground(VeloTheme.ripple(ctx, Color.TRANSPARENT, 12f, dark));
+            final FrameLayout checkBox = new FrameLayout(ctx);
+            final ImageView checkIcon = new ImageView(ctx);
+            checkIcon.setScaleType(ImageView.ScaleType.CENTER);
+            checkBox.addView(checkIcon, new FrameLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+            allRow.addView(checkBox, new LinearLayout.LayoutParams(dp(18), dp(18)));
+            final TextView allLabel = VeloTheme.text(ctx, "Mọi trang", 12f, textSec, false);
+            LinearLayout.LayoutParams allLp = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            allLp.leftMargin = dp(8);
+            allRow.addView(allLabel, allLp);
+            paintAllPagesCheck(allRow, checkBox, checkIcon, allLabel, st.textZoomAllPages);
+            allRow.setOnClickListener(new View.OnClickListener() {
                 @Override
-                public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
-                    st.textZoomGlobal = isChecked;
-                    allPages.setTextColor(isChecked ? accent : textSec);
-                    allPages.setButtonTintList(android.content.res.ColorStateList.valueOf(
-                            isChecked ? accent : textSec));
-                    host.setTextZoomGlobal(isChecked);
-                    buttonView.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
+                public void onClick(View v) {
+                    boolean nextAll = !st.textZoomAllPages;
+                    st.textZoomAllPages = nextAll;
+                    paintAllPagesCheck(allRow, checkBox, checkIcon, allLabel, nextAll);
+                    applyZoom(host.setTextZoomAllPages(nextAll), value);
+                    v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
                 }
             });
-            LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(
+            VeloMotion.pressFeedback(allRow);
+            LinearLayout.LayoutParams rowLp = new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            clp.leftMargin = dp(4);
-            row.addView(allPages, clp);
+            rowLp.bottomMargin = dp(2);
+            wrap.addView(allRow, rowLp);
+            return wrap;
+        }
 
-            return row;
+        void paintAllPagesCheck(View allRow, FrameLayout box, ImageView tick, TextView label, boolean on) {
+            box.setBackground(on
+                    ? VeloTheme.rounded(ctx, accent, 5.5f, 0, 0)
+                    : VeloTheme.rounded(ctx, Color.TRANSPARENT, 5.5f, Math.max(2, dp(1.5f)), textSec));
+            tick.setImageDrawable(on
+                    ? VeloIcons.stroke(ctx, VeloIcons.CHECK, 13, dark ? 0xFF0D1330 : Color.WHITE, 2.4f)
+                    : null);
+            label.setTextColor(on ? accent : textSec);
+            label.setTypeface(on ? VeloTheme.medium() : VeloTheme.regular());
+            allRow.setContentDescription("Mọi trang: " + (on ? "áp dụng cỡ chữ cho mọi trang" : "chỉ áp dụng cho trang này"));
+            if (android.os.Build.VERSION.SDK_INT >= 30) {
+                allRow.setStateDescription(on ? "Đã chọn" : "Chưa chọn");
+            }
         }
 
         View zoomButton(String text, float size, final int dir, final TextView value) {

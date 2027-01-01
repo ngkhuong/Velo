@@ -44,7 +44,7 @@ final class BarChip extends Drawable implements Drawable.Callback {
     private BarChip(Context ctx, float diameterPx, boolean mask) {
         density = ctx.getResources().getDisplayMetrics().density;
         diameter = diameterPx;
-        haloPx = 2.5f * density;
+        haloPx = 2.0f * density;
         halo.setStyle(Paint.Style.FILL);
         rim.setStyle(Paint.Style.STROKE);
         rim.setStrokeWidth(Math.max(1f, 0.9f * density));
@@ -58,14 +58,14 @@ final class BarChip extends Drawable implements Drawable.Callback {
 
     /** Clear lens for a button drawn in the bar's ink colour {@code fg}. */
     static BarChip tone(Context ctx, int fg) {
-        BarChip c = new BarChip(ctx, 40f * ctx.getResources().getDisplayMetrics().density, false);
+        BarChip c = new BarChip(ctx, 32f * ctx.getResources().getDisplayMetrics().density, false);
         c.setInk(fg);
         return c;
     }
 
     /** Coloured lens for the main button. */
     static BarChip hero(Context ctx, boolean dark) {
-        BarChip c = new BarChip(ctx, 38f * ctx.getResources().getDisplayMetrics().density, false);
+        BarChip c = new BarChip(ctx, 32f * ctx.getResources().getDisplayMetrics().density, false);
         c.hero = true;
         if (c.glass == null) {
             c.gradient = dark ? HERO_DARK : HERO_LIGHT;

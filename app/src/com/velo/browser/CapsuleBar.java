@@ -136,9 +136,9 @@ final class CapsuleBar {
         TabDots(Context ctx) {
             super(ctx);
             float d = ctx.getResources().getDisplayMetrics().density;
-            dot = 5f * d;
-            longDot = 14f * d;
-            gap = 3f * d;
+            dot = 4f * d;
+            longDot = 11f * d;
+            gap = 2.5f * d;
             setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
         }
 
@@ -520,9 +520,9 @@ final class CapsuleBar {
         Island(Context ctx) {
             super(ctx);
             density = ctx.getResources().getDisplayMetrics().density;
-            text.setTextSize(12.5f * density);
+            text.setTextSize(11f * density);
             text.setTypeface(boldTypeface());
-            dim.setTextSize(12f * density);
+            dim.setTextSize(10.5f * density);
             dim.setFontFeatureSettings("tnum");
             bg = VeloGlass.pane(ctx, 99f, 0);
             waves = new BarWaves(this, new BarWaves.Water[]{bg}, BarWaves.CALM_FRAME_MS, new BarWaves.Stage() {
@@ -698,7 +698,7 @@ final class CapsuleBar {
             float lead = mediaMode ? 15f * density : 8f * density;
             float w = pad + lead + 7f * density + hostWidth + posWidth + pad;
             setMeasuredDimension(resolveSize(Math.round(w), widthMeasureSpec),
-                    resolveSize(Math.round((mediaMode ? 30f : 28f) * density), heightMeasureSpec));
+                    resolveSize(Math.round((mediaMode ? 26f : 24f) * density), heightMeasureSpec));
         }
 
         @Override

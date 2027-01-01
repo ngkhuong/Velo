@@ -60,16 +60,16 @@ final class BrowserBars {
         ui.mainBarsColumn = new LinearLayout(ui);
         ui.mainBarsColumn.setOrientation(LinearLayout.VERTICAL);
 
-        // 1. 56dp Top Toolbar
+        // 1. Compact Top Toolbar
         ui.topToolbar = new LinearLayout(ui);
         ui.topToolbar.setTag("velo_top_toolbar");
         ui.topToolbar.setOrientation(LinearLayout.HORIZONTAL);
         ui.topToolbar.setGravity(Gravity.CENTER_VERTICAL);
-        ui.topToolbar.setMinimumHeight(ui.dp(52));
-        ui.topToolbar.setPadding(ui.dp(4), ui.dp(6), ui.dp(4), ui.dp(6));
+        ui.topToolbar.setMinimumHeight(ui.dp(46));
+        ui.topToolbar.setPadding(ui.dp(4), ui.dp(4), ui.dp(4), ui.dp(4));
 
         ui.homeBtn = new ImageView(ui);
-        int hp = ui.dp(8);
+        int hp = ui.dp(11);
         ui.homeBtn.setPadding(hp, hp, hp, hp);
         ui.homeBtn.setContentDescription("Trang chủ");
         ui.homeBtn.setOnClickListener(new View.OnClickListener() {
@@ -80,7 +80,7 @@ final class BrowserBars {
         });
         ui.topToolbar.addView(ui.homeBtn, new LinearLayout.LayoutParams(ui.dp(38), ui.dp(38)));
 
-        // 40dp Omnibox Pill
+        // Compact Omnibox Pill
         ui.omniboxPill = new LinearLayout(ui);
         ui.omniboxPill.setTag("velo_omnibox_pill");
         ui.omniboxPill.setOrientation(LinearLayout.HORIZONTAL);
@@ -103,7 +103,7 @@ final class BrowserBars {
                 }
             }
         });
-        ui.omniboxPill.addView(ui.siteInfoBtn, new LinearLayout.LayoutParams(ui.dp(28), ui.dp(28)));
+        ui.omniboxPill.addView(ui.siteInfoBtn, new LinearLayout.LayoutParams(ui.dp(26), ui.dp(26)));
 
         // host (bold, start-aligned) over the tab position dots; the neighbour's host slides in on a swipe
         ui.omniboxText = VeloTheme.text(ui, "Tìm kiếm hoặc nhập địa chỉ web", 12.5f,
@@ -135,7 +135,7 @@ final class BrowserBars {
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         LinearLayout.LayoutParams dotsLp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        dotsLp.topMargin = ui.dp(4);
+        dotsLp.topMargin = ui.dp(3);
         addressColumn.addView(ui.tabDots, dotsLp);
         ui.omniboxPill.addView(addressColumn, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
 
@@ -150,7 +150,7 @@ final class BrowserBars {
                 ui.island.openAudioDspStudio();
             }
         });
-        LinearLayout.LayoutParams dspLp = new LinearLayout.LayoutParams(ui.dp(26), ui.dp(26));
+        LinearLayout.LayoutParams dspLp = new LinearLayout.LayoutParams(ui.dp(24), ui.dp(24));
         dspLp.rightMargin = ui.dp(3);
         ui.omniboxPill.addView(ui.dspBarBtn, dspLp);
 
@@ -169,12 +169,12 @@ final class BrowserBars {
                         ui.activeCustomVideoView);
             }
         });
-        ui.omniboxPill.addView(ui.videoChipBtn, new LinearLayout.LayoutParams(ui.dp(26), ui.dp(26)));
+        ui.omniboxPill.addView(ui.videoChipBtn, new LinearLayout.LayoutParams(ui.dp(24), ui.dp(24)));
 
         // Reload / stop inside the address pill (one tap, no menu trip)
         ui.pillReloadBtn = new ImageView(ui);
         ui.pillReloadBtn.setTag("velo_pill_reload");
-        int prp = ui.dp(5);
+        int prp = ui.dp(6);
         ui.pillReloadBtn.setPadding(prp, prp, prp, prp);
         ui.pillReloadBtn.setContentDescription("Tải lại");
         ui.pillReloadBtn.setVisibility(View.GONE);
@@ -195,7 +195,7 @@ final class BrowserBars {
                 }
             }
         });
-        ui.omniboxPill.addView(ui.pillReloadBtn, new LinearLayout.LayoutParams(ui.dp(28), ui.dp(28)));
+        ui.omniboxPill.addView(ui.pillReloadBtn, new LinearLayout.LayoutParams(ui.dp(26), ui.dp(26)));
         ui.omniboxPill.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -215,7 +215,7 @@ final class BrowserBars {
         ui.capsuleFrame.setTag("velo_capsule");
         ui.capsuleFrame.addView(ui.omniboxPill, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-        LinearLayout.LayoutParams pillLp = new LinearLayout.LayoutParams(0, ui.dp(38), 1f);
+        LinearLayout.LayoutParams pillLp = new LinearLayout.LayoutParams(0, ui.dp(36), 1f);
         pillLp.leftMargin = ui.dp(2);
         pillLp.rightMargin = ui.dp(4);
         ui.topToolbar.addView(ui.capsuleFrame, pillLp);
@@ -244,10 +244,10 @@ final class BrowserBars {
         // [count | +]: the tab count opens the switcher, "+" opens a new tab (hold: more ways to open one)
         ui.newTabBtn = new ImageView(ui);
         ui.newTabBtn.setTag("velo_new_tab_btn");
-        int ntp = ui.dp(8);
+        int ntp = ui.dp(9);
         ui.newTabBtn.setPadding(ntp, ntp, ntp, ntp);
         ui.newTabBtn.setContentDescription("Tab mới");
-        ui.newTabBtn.setImageDrawable(VeloIcons.stroke(ui, VeloIcons.PLUS, 17, Color.WHITE));
+        ui.newTabBtn.setImageDrawable(VeloIcons.stroke(ui, VeloIcons.PLUS, 16, Color.WHITE));
         ui.newTabBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -294,18 +294,18 @@ final class BrowserBars {
         ui.tabSplitBtn.setGravity(Gravity.CENTER_VERTICAL);
         ui.tabSplitShape = VeloGlass.pane(ui, VeloGlass.pick(ui, 99f, 20f), 0).clear();
         ui.tabSplitBtn.setBackground(ui.tabSplitShape);
-        ui.tabSplitBtn.addView(ui.tabCounterBtn, new LinearLayout.LayoutParams(ui.dp(40), ui.dp(40)));
+        ui.tabSplitBtn.addView(ui.tabCounterBtn, new LinearLayout.LayoutParams(ui.dp(34), ui.dp(34)));
         ui.tabSplitDivider = new View(ui);
-        LinearLayout.LayoutParams divLp = new LinearLayout.LayoutParams(Math.max(1, ui.dp(1)), ui.dp(20));
+        LinearLayout.LayoutParams divLp = new LinearLayout.LayoutParams(Math.max(1, ui.dp(1)), ui.dp(16));
         ui.tabSplitBtn.addView(ui.tabSplitDivider, divLp);
-        ui.tabSplitBtn.addView(ui.newTabBtn, new LinearLayout.LayoutParams(ui.dp(42), ui.dp(40)));
+        ui.tabSplitBtn.addView(ui.newTabBtn, new LinearLayout.LayoutParams(ui.dp(36), ui.dp(34)));
         ui.topToolbar.addView(ui.tabSplitBtn, new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(40)));
+                ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(34)));
 
         // 3-Dot Vertical Overflow Button `⋮`
         ui.menuBtn = new ImageView(ui);
         ui.menuBtn.setTag("velo_menu_btn");
-        int mp = ui.dp(9);
+        int mp = ui.dp(8);
         ui.menuBtn.setPadding(mp, mp, mp, mp);
         ui.menuBtn.setContentDescription("Tùy chọn khác");
         ui.menuBtn.setOnClickListener(new View.OnClickListener() {
@@ -314,7 +314,7 @@ final class BrowserBars {
                 ui.menus.openOverflowMenu();
             }
         });
-        ui.topToolbar.addView(ui.menuBtn, new LinearLayout.LayoutParams(ui.dp(40), ui.dp(44)));
+        ui.topToolbar.addView(ui.menuBtn, new LinearLayout.LayoutParams(ui.dp(38), ui.dp(38)));
 
         ui.mainBarsColumn.addView(ui.topToolbar, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
@@ -447,11 +447,11 @@ final class BrowserBars {
         ui.bottomNavToolbar.setTag("velo_bottom_nav_toolbar");
         ui.bottomNavToolbar.setOrientation(LinearLayout.HORIZONTAL);
         ui.bottomNavToolbar.setGravity(Gravity.CENTER_VERTICAL);
-        ui.bottomNavToolbar.setMinimumHeight(ui.dp(50));
+        ui.bottomNavToolbar.setMinimumHeight(ui.dp(44));
         ui.bottomNavToolbar.setPadding(ui.dp(4), ui.dp(2), ui.dp(4), ui.dp(2));
 
         ui.navBackBtn = new ImageView(ui);
-        int nbp = ui.dp(11);
+        int nbp = ui.dp(10);
         ui.navBackBtn.setPadding(nbp, nbp, nbp, nbp);
         ui.navBackBtn.setContentDescription("Quay lại trang trước");
         ui.navBackBtn.setOnClickListener(new View.OnClickListener() {
@@ -541,7 +541,7 @@ final class BrowserBars {
         // YouTube app mode: the address bar is hidden, so the bottom bar also offers search / address entry
         ui.ytSearchBtn = new ImageView(ui);
         ui.ytSearchBtn.setTag("velo_yt_search_btn");
-        int ysp = ui.dp(11);
+        int ysp = ui.dp(10);
         ui.ytSearchBtn.setPadding(ysp, ysp, ysp, ysp);
         ui.ytSearchBtn.setContentDescription("Tìm kiếm hoặc nhập địa chỉ");
         ui.ytSearchBtn.setOnClickListener(new View.OnClickListener() {
@@ -706,9 +706,9 @@ final class BrowserBars {
         List<LinearLayout.LayoutParams> lps = new ArrayList<>();
         if (VeloConfig.isShowBackButton(ui)) {
             items.add(ui.homeBtn);
-            lps.add(new LinearLayout.LayoutParams(ui.dp(38), ui.dp(48)));
+            lps.add(new LinearLayout.LayoutParams(ui.dp(38), ui.dp(40)));
         }
-        LinearLayout.LayoutParams pillLp = new LinearLayout.LayoutParams(0, ui.dp(38), 1f);
+        LinearLayout.LayoutParams pillLp = new LinearLayout.LayoutParams(0, ui.dp(36), 1f);
         pillLp.leftMargin = ui.dp(2);
         pillLp.rightMargin = ui.dp(2);
         ui.capsuleFrame.setMinimumWidth(ui.dp(112));
@@ -716,9 +716,9 @@ final class BrowserBars {
         lps.add(pillLp);
         placeTabCounter(false);
         items.add(ui.tabCounterBtn);
-        lps.add(new LinearLayout.LayoutParams(ui.dp(38), ui.dp(48)));
+        lps.add(new LinearLayout.LayoutParams(ui.dp(38), ui.dp(40)));
         items.add(ui.newTabBtn);
-        lps.add(new LinearLayout.LayoutParams(ui.dp(38), ui.dp(48)));
+        lps.add(new LinearLayout.LayoutParams(ui.dp(38), ui.dp(40)));
         items.add(ui.menuBtn);
         lps.add(new LinearLayout.LayoutParams(ui.dp(48), ui.dp(48)));
         if (left) {
@@ -765,13 +765,13 @@ final class BrowserBars {
         if (inSplit) {
             if (ui.tabCounterBtn.getParent() != ui.tabSplitBtn) {
                 detachFromParent(ui.tabCounterBtn);
-                ui.tabSplitBtn.addView(ui.tabCounterBtn, 0, new LinearLayout.LayoutParams(ui.dp(40), ui.dp(40)));
+                ui.tabSplitBtn.addView(ui.tabCounterBtn, 0, new LinearLayout.LayoutParams(ui.dp(34), ui.dp(34)));
             }
             if (ui.newTabBtn.getParent() != ui.tabSplitBtn) {
                 detachFromParent(ui.newTabBtn);
-                int ntp = ui.dp(8);
+                int ntp = ui.dp(9);
                 ui.newTabBtn.setPadding(ntp, ntp, ntp, ntp);
-                ui.tabSplitBtn.addView(ui.newTabBtn, new LinearLayout.LayoutParams(ui.dp(42), ui.dp(40)));
+                ui.tabSplitBtn.addView(ui.newTabBtn, new LinearLayout.LayoutParams(ui.dp(36), ui.dp(34)));
             }
         } else {
             detachFromParent(ui.tabCounterBtn);
@@ -834,14 +834,14 @@ final class BrowserBars {
                 Collections.reverse(Arrays.asList(order)); // 1.3.0: menu under the left thumb here too
             }
             for (View b : order) {
-                ui.bottomNavToolbar.addView(wrapBottomSlot(b, ui.dp(42), ui.dp(44)), new LinearLayout.LayoutParams(slotLp));
+                ui.bottomNavToolbar.addView(wrapBottomSlot(b, ui.dp(36), ui.dp(38)), new LinearLayout.LayoutParams(slotLp));
             }
         } else if (merged) {
             // One bar at the bottom: capsule | [count | +] | Menu (status bar gets a plain spacer)
             addMergedBarItems(ui.bottomNavToolbar);
         } else if (bottom) {
             // Top bar: the full-width capsule only
-            LinearLayout.LayoutParams pillLp = new LinearLayout.LayoutParams(0, ui.dp(42), 1f);
+            LinearLayout.LayoutParams pillLp = new LinearLayout.LayoutParams(0, ui.dp(34), 1f);
             pillLp.leftMargin = ui.dp(8);
             pillLp.rightMargin = ui.dp(8);
             ui.topToolbar.addView(ui.capsuleFrame, pillLp);
@@ -853,13 +853,13 @@ final class BrowserBars {
                     0, ViewGroup.LayoutParams.WRAP_CONTENT, 1.6f);
             List<View> slots = new ArrayList<>();
             List<LinearLayout.LayoutParams> slotLps = new ArrayList<>();
-            slots.add(wrapBottomSlot(ui.homeBtn, ui.dp(42), ui.dp(42)));
+            slots.add(wrapBottomSlot(ui.homeBtn, ui.dp(38), ui.dp(38)));
             slotLps.add(new LinearLayout.LayoutParams(slotLp));
-            slots.add(wrapBottomSlot(ui.navForwardBtn, ui.dp(42), ui.dp(42)));
+            slots.add(wrapBottomSlot(ui.navForwardBtn, ui.dp(38), ui.dp(38)));
             slotLps.add(new LinearLayout.LayoutParams(slotLp));
-            slots.add(wrapBottomSlot(ui.tabSplitBtn, ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(40)));
+            slots.add(wrapBottomSlot(ui.tabSplitBtn, ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(34)));
             slotLps.add(splitSlotLp);
-            slots.add(wrapBottomSlot(ui.menuBtn, ui.dp(42), ui.dp(42)));
+            slots.add(wrapBottomSlot(ui.menuBtn, ui.dp(38), ui.dp(38)));
             slotLps.add(new LinearLayout.LayoutParams(slotLp));
             if (VeloConfig.isLeftHanded(ui)) {
                 Collections.reverse(slots);
@@ -909,9 +909,9 @@ final class BrowserBars {
                         ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
             }
         }
-        ui.topToolbar.setPadding(ui.dp(6), ui.dp(6), ui.dp(6), ui.dp(6));
-        ui.bottomNavToolbar.setPadding(merged && !yt ? ui.dp(6) : ui.dp(8), ui.dp(merged && !yt ? 6 : 4),
-                merged && !yt ? ui.dp(6) : ui.dp(8), ui.dp(merged && !yt ? 6 : 4));
+        ui.topToolbar.setPadding(ui.dp(4), ui.dp(4), ui.dp(4), ui.dp(4));
+        ui.bottomNavToolbar.setPadding(merged && !yt ? ui.dp(4) : ui.dp(6), ui.dp(merged && !yt ? 2 : 3),
+                merged && !yt ? ui.dp(4) : ui.dp(6), ui.dp(merged && !yt ? 2 : 3));
         ui.viewportContainer.setPadding(0, 0, 0, 0);
         ui.ytStatusSpacer.setPadding(0, 0, 0, 0);
         WindowInsetsApplier.applySplitBrowserBarsInsets(ui.rootStack, (yt || merged) ? ui.ytStatusSpacer : ui.topToolbar,
@@ -981,7 +981,7 @@ final class BrowserBars {
             ui.omniboxText.setText("Tìm kiếm hoặc nhập địa chỉ web");
             ui.omniboxText.setTextColor(barSec);
             setSiteIcon("ntp:" + inc, VeloIcons.stroke(ui,
-                    inc ? VeloIcons.INCOGNITO : VeloIcons.SEARCH, 17, barSec), true);
+                    inc ? VeloIcons.INCOGNITO : VeloIcons.SEARCH, 14, barSec), true);
             ui.videoChipBtn.setVisibility(View.GONE);
             ui.island.refreshDspUiControls();
             ui.pillReloadBtn.setVisibility(View.GONE);
@@ -995,7 +995,7 @@ final class BrowserBars {
         if (!reloadKey.equals(pillReloadKey)) {
             pillReloadKey = reloadKey;
             ui.pillReloadBtn.setImageDrawable(VeloIcons.stroke(ui, cur.loading ? VeloIcons.CLOSE : VeloIcons.REFRESH,
-                    18, barSec));
+                    14, barSec));
             ui.pillReloadBtn.setContentDescription(cur.loading ? "Dừng tải" : "Tải lại");
         }
 
@@ -1021,12 +1021,12 @@ final class BrowserBars {
         String url = cur.url != null ? cur.url : "";
         String host = UrlClassifier.extractHost(url);
         if (url.startsWith("http://")) {
-            setSiteIcon("http:" + host, VeloIcons.stroke(ui, VeloIcons.WARNING, 17, 0xFFE5484D), true);
+            setSiteIcon("http:" + host, VeloIcons.stroke(ui, VeloIcons.WARNING, 14, 0xFFE5484D), true);
             ui.siteInfoBtn.setContentDescription("Kết nối không an toàn. Thông tin trang");
             return;
         }
         if (!url.startsWith("https://") || host.isEmpty()) {
-            setSiteIcon("info:", VeloIcons.stroke(ui, VeloIcons.INFO, 17, barSec), true);
+            setSiteIcon("info:", VeloIcons.stroke(ui, VeloIcons.INFO, 14, barSec), true);
             ui.siteInfoBtn.setContentDescription("Thông tin trang");
             return;
         }
@@ -1050,7 +1050,7 @@ final class BrowserBars {
             return;
         }
         siteBadgeKey = key;
-        int pad = tinted ? ui.dp(7) : ui.dp(4);
+        int pad = tinted ? ui.dp(6) : ui.dp(4);
         ui.siteInfoBtn.setPadding(pad, pad, pad, pad);
         ui.siteInfoBtn.setImageDrawable(d);
         ui.siteInfoBtn.clearColorFilter();

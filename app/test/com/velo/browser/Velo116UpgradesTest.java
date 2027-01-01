@@ -31,6 +31,19 @@ public class Velo116UpgradesTest {
         assert VeloSiteRules.textZoom(null, "https://tuoitre.vn/") == 100 : "other site untouched";
         VeloSiteRules.setTextZoom(null, "https://vnexpress.net/", 100, true);
         assert VeloSiteRules.textZoom(null, "https://vnexpress.net/b") == 100 : "back to default drops the entry";
+        // "Mọi trang" applies text zoom globally across all sites, restoring per-site rules when off.
+        assert !VeloSiteRules.isTextZoomAllPages(null) : "all-pages zoom off by default";
+        VeloSiteRules.setTextZoom(null, "https://vnexpress.net/", 120, true);
+        VeloSiteRules.setTextZoomAllPages(null, true, 140, true);
+        assert VeloSiteRules.isTextZoomAllPages(null);
+        assert VeloSiteRules.textZoom(null, "https://vnexpress.net/b") == 140 : "global zoom overrides per-site";
+        assert VeloSiteRules.textZoom(null, "https://tuoitre.vn/") == 140 : "global zoom applies to every site";
+        VeloSiteRules.setGlobalTextZoom(null, 150, true);
+        assert VeloSiteRules.textZoom(null, "https://example.com/") == 150;
+        VeloSiteRules.setTextZoomAllPages(null, false, 150, true);
+        assert !VeloSiteRules.isTextZoomAllPages(null);
+        assert VeloSiteRules.textZoom(null, "https://vnexpress.net/b") == 120 : "per-site rule restored";
+        assert VeloSiteRules.textZoom(null, "https://tuoitre.vn/") == 100 : "other site back to default";
         assert VeloSiteRules.stepZoom(100, 1) == 110 && VeloSiteRules.stepZoom(100, -1) == 90;
         assert VeloSiteRules.stepZoom(200, 1) == 200 && VeloSiteRules.stepZoom(70, -1) == 70 : "clamped 70..200";
         assert VeloSiteRules.stepZoom(115, 1) == 130 || VeloSiteRules.stepZoom(115, 1) == 120;

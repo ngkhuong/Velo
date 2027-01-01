@@ -113,6 +113,8 @@ public final class VeloSiteRules {
         translate = new HashSet<String>();
         zoom = new java.util.HashMap<String, Integer>();
         dark = new java.util.HashMap<String, Integer>();
+        zoomAllPages = Boolean.FALSE;
+        globalZoom = Integer.valueOf(100);
         if (ctx != null) {
             prefs(ctx).edit().clear().apply();
         }
@@ -132,16 +134,61 @@ public final class VeloSiteRules {
     // ------------------------------------------------------------------ 1.1.6: text size + dark per site
 
     private static final String KEY_ZOOM = "text_zoom_sites_v116";
+    private static final String KEY_ZOOM_ALL = "text_zoom_all_pages";
+    private static final String KEY_ZOOM_GLOBAL = "text_zoom_global_value";
     private static final String KEY_DARK = "dark_sites_v116";
     static final int ZOOM_MIN = 70;
     static final int ZOOM_MAX = 200;
     static final int ZOOM_STEP = 10;
     private static java.util.Map<String, Integer> zoom;
     private static java.util.Map<String, Integer> dark;
+    private static Boolean zoomAllPages;
+    private static Integer globalZoom;
 
-    /** Text size (%) for the site, 100 = page default. */
+    /** Whether font size adjustments apply to all pages instead of per site. */
+    public static boolean isTextZoomAllPages(Context ctx) {
+        loadExtra(ctx);
+        return Boolean.TRUE.equals(zoomAllPages);
+    }
+
+    /** Global text size (%) used when "Mọi trang" is enabled; 100 = page default. */
+    public static int globalTextZoom(Context ctx) {
+        loadExtra(ctx);
+        return globalZoom == null ? 100 : clampZoom(globalZoom);
+    }
+
+    /** Enables or disables applying text size to all pages. When enabling, captures {@code currentZoom}. */
+    public static void setTextZoomAllPages(Context ctx, boolean all, int currentZoom, boolean incognito) {
+        loadExtra(ctx);
+        zoomAllPages = Boolean.valueOf(all);
+        if (all) {
+            globalZoom = Integer.valueOf(clampZoom(currentZoom));
+        }
+        if (!incognito && ctx != null) {
+            SharedPreferences.Editor ed = prefs(ctx).edit().putBoolean(KEY_ZOOM_ALL, all);
+            if (all) {
+                ed.putInt(KEY_ZOOM_GLOBAL, globalZoom);
+            }
+            ed.apply();
+        }
+    }
+
+    /** Stores the global text size (%) applied when "Mọi trang" is enabled. */
+    public static void setGlobalTextZoom(Context ctx, int z, boolean incognito) {
+        loadExtra(ctx);
+        int clamped = clampZoom(z);
+        globalZoom = Integer.valueOf(clamped);
+        if (!incognito && ctx != null) {
+            prefs(ctx).edit().putInt(KEY_ZOOM_GLOBAL, clamped).apply();
+        }
+    }
+
+    /** Text size (%) for the site (or the global value when "Mọi trang" is on), 100 = page default. */
     public static int textZoom(Context ctx, String url) {
         loadExtra(ctx);
+        if (Boolean.TRUE.equals(zoomAllPages)) {
+            return globalZoom == null ? 100 : clampZoom(globalZoom);
+        }
         Integer z = zoom.get(siteKey(url));
         return z == null ? 100 : clampZoom(z);
     }
@@ -232,15 +279,19 @@ public final class VeloSiteRules {
     static synchronized void resetExtraForTest() {
         zoom = new java.util.HashMap<String, Integer>();
         dark = new java.util.HashMap<String, Integer>();
+        zoomAllPages = Boolean.FALSE;
+        globalZoom = Integer.valueOf(100);
     }
 
     private static synchronized void loadExtra(Context ctx) {
-        if (zoom != null && dark != null) {
+        if (zoom != null && dark != null && zoomAllPages != null && globalZoom != null) {
             return;
         }
         if (ctx == null) {
             if (zoom == null) zoom = new java.util.HashMap<String, Integer>();
             if (dark == null) dark = new java.util.HashMap<String, Integer>();
+            if (zoomAllPages == null) zoomAllPages = Boolean.FALSE;
+            if (globalZoom == null) globalZoom = Integer.valueOf(100);
             return;
         }
         SharedPreferences p = prefs(ctx);
@@ -249,6 +300,12 @@ public final class VeloSiteRules {
         }
         if (dark == null) {
             dark = parseMap(p.getStringSet(KEY_DARK, Collections.<String>emptySet()));
+        }
+        if (zoomAllPages == null) {
+            zoomAllPages = Boolean.valueOf(p.getBoolean(KEY_ZOOM_ALL, false));
+        }
+        if (globalZoom == null) {
+            globalZoom = Integer.valueOf(clampZoom(p.getInt(KEY_ZOOM_GLOBAL, 100)));
         }
     }
 
